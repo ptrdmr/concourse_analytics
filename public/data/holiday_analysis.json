@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T04:32:59.692261",
+  "generatedAt": "2026-11-30T04:33:00.051854",
   "holidays": [
     {
       "name": "Black Friday",
@@ -1538,9 +1538,15 @@
           "year": 2026,
           "startDate": "2026-11-29",
           "endDate": "2026-11-29",
-          "revenue": 0.0,
-          "transactions": 0,
-          "byDepartment": {}
+          "revenue": 12224.47,
+          "transactions": 805,
+          "byDepartment": {
+            "Arcade": 975.0,
+            "Bar": 2206.0,
+            "Bowling": 4608.08,
+            "Food": 2252.8200000000006,
+            "Parties": 2182.57
+          }
         }
       ]
     },
