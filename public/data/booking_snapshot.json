@@ -1,5 +1,5 @@
 {
-  "pulledAt": "2026-11-30T04:35:57",
+  "pulledAt": "2026-12-01T04:35:57",
   "reservations": [
     {
       "id": 37008,
@@ -10716,7 +10716,8 @@
       "transactionId": null,
       "title": "NO RESERVATIONS",
       "parentId": 40899,
-      "txnIds": []
+      "txnIds": [],
+      "goneAt": "2026-12-01"
     },
     {
       "id": 40909,
@@ -10728,7 +10729,8 @@
       "transactionId": null,
       "title": "NO RESERVATIONS",
       "parentId": 40899,
-      "txnIds": []
+      "txnIds": [],
+      "goneAt": "2026-12-01"
     },
     {
       "id": 40910,
@@ -10740,7 +10742,8 @@
       "transactionId": null,
       "title": "NO RESERVATIONS",
       "parentId": 40899,
-      "txnIds": []
+      "txnIds": [],
+      "goneAt": "2026-12-01"
     },
     {
       "id": 40911,
@@ -10804,7 +10807,8 @@
       "transactionId": null,
       "title": "NO RESERVATIONS",
       "parentId": 40899,
-      "txnIds": []
+      "txnIds": [],
+      "goneAt": "2026-12-01"
     },
     {
       "id": 40916,
@@ -27175,7 +27179,8 @@
       "transactionId": null,
       "title": "Symantha Mccomb",
       "parentId": null,
-      "txnIds": []
+      "txnIds": [],
+      "goneAt": "2026-12-01"
     },
     {
       "id": 42582,
@@ -30347,12 +30352,15 @@
       "created": "2026-11-18T12:27:21",
       "event": "2026-12-04",
       "statusId": 2,
-      "type": "Undefined",
-      "accountId": null,
-      "transactionId": null,
-      "title": "Pair & Spare - Ignacia Miranda",
+      "type": "Pair and Spair",
+      "accountId": 12869,
+      "transactionId": 868142,
+      "title": "Legends FC",
       "parentId": null,
-      "txnIds": []
+      "txnIds": [
+        868141,
+        868142
+      ]
     },
     {
       "id": 42861,
@@ -31419,7 +31427,7 @@
       "id": 42947,
       "created": "2026-11-23T12:18:54",
       "event": "2026-12-03",
-      "statusId": 0,
+      "statusId": 2,
       "type": "Online Reservations",
       "accountId": 12790,
       "transactionId": 864989,
@@ -31479,7 +31487,7 @@
       "id": 42951,
       "created": "2026-11-23T13:34:55",
       "event": "2026-12-06",
-      "statusId": 0,
+      "statusId": 2,
       "type": "Online Reservations",
       "accountId": 12795,
       "transactionId": 865013,
@@ -31851,7 +31859,7 @@
       "id": 42978,
       "created": "2026-11-25T15:11:28",
       "event": "2026-12-06",
-      "statusId": 0,
+      "statusId": 2,
       "type": "Online Reservations",
       "accountId": 12815,
       "transactionId": 865944,
@@ -32800,6 +32808,486 @@
         868130,
         868131
       ]
+    },
+    {
+      "id": 43047,
+      "created": "2026-11-30T07:35:48",
+      "event": "2026-12-05",
+      "statusId": 0,
+      "type": "Online Reservations",
+      "accountId": 12865,
+      "transactionId": 868134,
+      "title": "Anthony Traboulsi",
+      "parentId": null,
+      "txnIds": [
+        868133,
+        868134
+      ]
+    },
+    {
+      "id": 43048,
+      "created": "2026-11-30T08:25:49",
+      "event": "2026-12-16",
+      "statusId": 0,
+      "type": "Online Reservations",
+      "accountId": 12866,
+      "transactionId": 868136,
+      "title": "Anthony Duarte",
+      "parentId": null,
+      "txnIds": [
+        868135,
+        868136
+      ]
+    },
+    {
+      "id": 43049,
+      "created": "2026-11-30T11:05:42",
+      "event": "2026-12-17",
+      "statusId": 2,
+      "type": "Undefined",
+      "accountId": null,
+      "transactionId": null,
+      "title": "Kingpin - St. Francis",
+      "parentId": null,
+      "txnIds": []
+    },
+    {
+      "id": 43050,
+      "created": "2026-11-30T11:51:51",
+      "event": "2026-12-11",
+      "statusId": 0,
+      "type": "summer party builder",
+      "accountId": 12867,
+      "transactionId": 868138,
+      "title": "Roberto Pineda",
+      "parentId": null,
+      "txnIds": [
+        868137,
+        868138
+      ]
+    },
+    {
+      "id": 43051,
+      "created": "2026-11-30T13:55:52",
+      "event": "2026-11-30",
+      "statusId": 2,
+      "type": "Online Reservations",
+      "accountId": 12868,
+      "transactionId": 868140,
+      "title": "Joel Lin",
+      "parentId": null,
+      "txnIds": [
+        868139,
+        868140
+      ]
+    },
+    {
+      "id": 43052,
+      "created": "2026-11-30T14:16:52",
+      "event": "2026-12-06",
+      "statusId": 0,
+      "type": "Online Reservations",
+      "accountId": 12870,
+      "transactionId": 868144,
+      "title": "Annie Lee",
+      "parentId": null,
+      "txnIds": [
+        868143,
+        868144
+      ]
+    },
+    {
+      "id": 43053,
+      "created": "2026-11-30T14:30:36",
+      "event": "2026-12-16",
+      "statusId": 2,
+      "type": "Undefined",
+      "accountId": null,
+      "transactionId": null,
+      "title": "JENNA HARRIS",
+      "parentId": null,
+      "txnIds": []
+    },
+    {
+      "id": 43054,
+      "created": "2026-11-30T14:31:57",
+      "event": "2026-12-05",
+      "statusId": 2,
+      "type": "Undefined",
+      "accountId": null,
+      "transactionId": null,
+      "title": "Jojo Lee",
+      "parentId": null,
+      "txnIds": []
+    },
+    {
+      "id": 43055,
+      "created": "2026-11-30T15:08:54",
+      "event": "2026-12-05",
+      "statusId": 0,
+      "type": "summer party builder",
+      "accountId": 12871,
+      "transactionId": 868147,
+      "title": "Ashleigh Rodriguez",
+      "parentId": null,
+      "txnIds": [
+        868146,
+        868147
+      ]
+    },
+    {
+      "id": 43056,
+      "created": "2026-11-30T15:58:11",
+      "event": "2026-12-01",
+      "statusId": 2,
+      "type": "Make-up/Pre-Bowl",
+      "accountId": null,
+      "transactionId": null,
+      "title": "Janan Olsen Big Ballers, Split Happens",
+      "parentId": null,
+      "txnIds": []
+    },
+    {
+      "id": 43057,
+      "created": "2026-11-30T16:05:53",
+      "event": "2026-12-11",
+      "statusId": 0,
+      "type": "Online Reservations",
+      "accountId": 12872,
+      "transactionId": 868158,
+      "title": "Winnie Becker",
+      "parentId": null,
+      "txnIds": [
+        868157,
+        868158
+      ]
+    },
+    {
+      "id": 43058,
+      "created": "2026-11-30T17:50:26",
+      "event": "2026-12-02",
+      "statusId": 2,
+      "type": "League",
+      "accountId": null,
+      "transactionId": null,
+      "title": "Cerra Villa",
+      "parentId": null,
+      "txnIds": []
+    },
+    {
+      "id": 43059,
+      "created": "2026-11-30T17:51:22",
+      "event": "2026-12-09",
+      "statusId": 2,
+      "type": "League",
+      "accountId": null,
+      "transactionId": null,
+      "title": "Cerra Villa",
+      "parentId": 43058,
+      "txnIds": []
+    },
+    {
+      "id": 43060,
+      "created": "2026-11-30T17:51:22",
+      "event": "2026-12-16",
+      "statusId": 2,
+      "type": "League",
+      "accountId": null,
+      "transactionId": null,
+      "title": "Cerra Villa",
+      "parentId": 43058,
+      "txnIds": []
+    },
+    {
+      "id": 43061,
+      "created": "2026-11-30T17:51:22",
+      "event": "2026-12-23",
+      "statusId": 2,
+      "type": "League",
+      "accountId": null,
+      "transactionId": null,
+      "title": "Cerra Villa",
+      "parentId": 43058,
+      "txnIds": []
+    },
+    {
+      "id": 43062,
+      "created": "2026-11-30T17:51:22",
+      "event": "2026-12-30",
+      "statusId": 2,
+      "type": "League",
+      "accountId": null,
+      "transactionId": null,
+      "title": "Cerra Villa",
+      "parentId": 43058,
+      "txnIds": []
+    },
+    {
+      "id": 43063,
+      "created": "2026-11-30T17:51:22",
+      "event": "2027-01-06",
+      "statusId": 2,
+      "type": "League",
+      "accountId": null,
+      "transactionId": null,
+      "title": "Cerra Villa",
+      "parentId": 43058,
+      "txnIds": []
+    },
+    {
+      "id": 43064,
+      "created": "2026-11-30T17:51:22",
+      "event": "2027-01-13",
+      "statusId": 2,
+      "type": "League",
+      "accountId": null,
+      "transactionId": null,
+      "title": "Cerra Villa",
+      "parentId": 43058,
+      "txnIds": []
+    },
+    {
+      "id": 43065,
+      "created": "2026-11-30T17:51:22",
+      "event": "2027-01-20",
+      "statusId": 2,
+      "type": "League",
+      "accountId": null,
+      "transactionId": null,
+      "title": "Cerra Villa",
+      "parentId": 43058,
+      "txnIds": []
+    },
+    {
+      "id": 43066,
+      "created": "2026-11-30T17:51:22",
+      "event": "2027-01-27",
+      "statusId": 2,
+      "type": "League",
+      "accountId": null,
+      "transactionId": null,
+      "title": "Cerra Villa",
+      "parentId": 43058,
+      "txnIds": []
+    },
+    {
+      "id": 43067,
+      "created": "2026-11-30T17:51:22",
+      "event": "2027-02-03",
+      "statusId": 2,
+      "type": "League",
+      "accountId": null,
+      "transactionId": null,
+      "title": "Cerra Villa",
+      "parentId": 43058,
+      "txnIds": []
+    },
+    {
+      "id": 43068,
+      "created": "2026-11-30T17:51:22",
+      "event": "2027-02-10",
+      "statusId": 2,
+      "type": "League",
+      "accountId": null,
+      "transactionId": null,
+      "title": "Cerra Villa",
+      "parentId": 43058,
+      "txnIds": []
+    },
+    {
+      "id": 43069,
+      "created": "2026-11-30T17:51:22",
+      "event": "2027-02-17",
+      "statusId": 2,
+      "type": "League",
+      "accountId": null,
+      "transactionId": null,
+      "title": "Cerra Villa",
+      "parentId": 43058,
+      "txnIds": []
+    },
+    {
+      "id": 43070,
+      "created": "2026-11-30T17:51:22",
+      "event": "2027-02-24",
+      "statusId": 2,
+      "type": "League",
+      "accountId": null,
+      "transactionId": null,
+      "title": "Cerra Villa",
+      "parentId": 43058,
+      "txnIds": []
+    },
+    {
+      "id": 43071,
+      "created": "2026-11-30T17:51:22",
+      "event": "2027-03-03",
+      "statusId": 2,
+      "type": "League",
+      "accountId": null,
+      "transactionId": null,
+      "title": "Cerra Villa",
+      "parentId": 43058,
+      "txnIds": []
+    },
+    {
+      "id": 43072,
+      "created": "2026-11-30T17:51:22",
+      "event": "2027-03-10",
+      "statusId": 2,
+      "type": "League",
+      "accountId": null,
+      "transactionId": null,
+      "title": "Cerra Villa",
+      "parentId": 43058,
+      "txnIds": []
+    },
+    {
+      "id": 43073,
+      "created": "2026-11-30T17:51:22",
+      "event": "2027-03-17",
+      "statusId": 2,
+      "type": "League",
+      "accountId": null,
+      "transactionId": null,
+      "title": "Cerra Villa",
+      "parentId": 43058,
+      "txnIds": []
+    },
+    {
+      "id": 43074,
+      "created": "2026-11-30T17:51:22",
+      "event": "2027-03-24",
+      "statusId": 2,
+      "type": "League",
+      "accountId": null,
+      "transactionId": null,
+      "title": "Cerra Villa",
+      "parentId": 43058,
+      "txnIds": []
+    },
+    {
+      "id": 43075,
+      "created": "2026-11-30T17:51:22",
+      "event": "2027-03-31",
+      "statusId": 2,
+      "type": "League",
+      "accountId": null,
+      "transactionId": null,
+      "title": "Cerra Villa",
+      "parentId": 43058,
+      "txnIds": []
+    },
+    {
+      "id": 43076,
+      "created": "2026-11-30T17:51:22",
+      "event": "2027-04-07",
+      "statusId": 2,
+      "type": "League",
+      "accountId": null,
+      "transactionId": null,
+      "title": "Cerra Villa",
+      "parentId": 43058,
+      "txnIds": []
+    },
+    {
+      "id": 43077,
+      "created": "2026-11-30T17:51:22",
+      "event": "2027-04-14",
+      "statusId": 2,
+      "type": "League",
+      "accountId": null,
+      "transactionId": null,
+      "title": "Cerra Villa",
+      "parentId": 43058,
+      "txnIds": []
+    },
+    {
+      "id": 43078,
+      "created": "2026-11-30T17:51:22",
+      "event": "2027-04-21",
+      "statusId": 2,
+      "type": "League",
+      "accountId": null,
+      "transactionId": null,
+      "title": "Cerra Villa",
+      "parentId": 43058,
+      "txnIds": []
+    },
+    {
+      "id": 43079,
+      "created": "2026-11-30T17:51:22",
+      "event": "2027-04-28",
+      "statusId": 2,
+      "type": "League",
+      "accountId": null,
+      "transactionId": null,
+      "title": "Cerra Villa",
+      "parentId": 43058,
+      "txnIds": []
+    },
+    {
+      "id": 43080,
+      "created": "2026-11-30T17:51:22",
+      "event": "2027-05-05",
+      "statusId": 2,
+      "type": "League",
+      "accountId": null,
+      "transactionId": null,
+      "title": "Cerra Villa",
+      "parentId": 43058,
+      "txnIds": []
+    },
+    {
+      "id": 43081,
+      "created": "2026-11-30T17:51:22",
+      "event": "2027-05-12",
+      "statusId": 2,
+      "type": "League",
+      "accountId": null,
+      "transactionId": null,
+      "title": "Cerra Villa",
+      "parentId": 43058,
+      "txnIds": []
+    },
+    {
+      "id": 43082,
+      "created": "2026-11-30T17:51:22",
+      "event": "2027-05-19",
+      "statusId": 2,
+      "type": "League",
+      "accountId": null,
+      "transactionId": null,
+      "title": "Cerra Villa",
+      "parentId": 43058,
+      "txnIds": []
+    },
+    {
+      "id": 43083,
+      "created": "2026-11-30T19:55:56",
+      "event": "2026-12-11",
+      "statusId": 0,
+      "type": "Online Reservations",
+      "accountId": 12873,
+      "transactionId": 868327,
+      "title": "Ashley Webb",
+      "parentId": null,
+      "txnIds": [
+        868326,
+        868327
+      ]
+    },
+    {
+      "id": 43084,
+      "created": "2026-11-30T20:29:19",
+      "event": "2026-11-05",
+      "statusId": 2,
+      "type": "Make-up/Pre-Bowl",
+      "accountId": null,
+      "transactionId": null,
+      "title": "Monday Night out (julie begen)",
+      "parentId": null,
+      "txnIds": []
     }
   ],
   "ledger": [
@@ -147924,6 +148412,97 @@
       "at": "2026-11-29T22:52:40",
       "amount": 245.14,
       "txnId": 868130
+    },
+    {
+      "id": 39031,
+      "accountId": 12865,
+      "at": "2026-11-30T07:35:49",
+      "amount": 367.71,
+      "txnId": 868133
+    },
+    {
+      "id": 39032,
+      "accountId": 12866,
+      "at": "2026-11-30T08:25:51",
+      "amount": 305.91,
+      "txnId": 868135
+    },
+    {
+      "id": 39033,
+      "accountId": 12867,
+      "at": "2026-11-30T11:51:52",
+      "amount": 838.45,
+      "txnId": 868137
+    },
+    {
+      "id": 39034,
+      "accountId": 12868,
+      "at": "2026-11-30T13:55:53",
+      "amount": 203.94,
+      "txnId": 868139
+    },
+    {
+      "id": 39035,
+      "accountId": 12869,
+      "at": "2026-11-30T14:12:31",
+      "amount": 401.7,
+      "txnId": 868141
+    },
+    {
+      "id": 39036,
+      "accountId": 12870,
+      "at": "2026-11-30T14:16:54",
+      "amount": 245.14,
+      "txnId": 868143
+    },
+    {
+      "id": 39037,
+      "accountId": 12871,
+      "at": "2026-11-30T15:08:55",
+      "amount": 401.7,
+      "txnId": 868146
+    },
+    {
+      "id": 39038,
+      "accountId": 12872,
+      "at": "2026-11-30T16:05:54",
+      "amount": 407.88,
+      "txnId": 868157
+    },
+    {
+      "id": 39039,
+      "accountId": 12868,
+      "at": "2026-11-30T19:33:21",
+      "amount": -203.94,
+      "txnId": 868140
+    },
+    {
+      "id": 39040,
+      "accountId": 12873,
+      "at": "2026-11-30T19:55:57",
+      "amount": 153.47,
+      "txnId": 868326
+    },
+    {
+      "id": 39041,
+      "accountId": 1,
+      "at": "2026-12-01T03:52:59",
+      "amount": -10.78,
+      "txnId": 868292
+    },
+    {
+      "id": 39042,
+      "accountId": 1,
+      "at": "2026-12-01T03:52:59",
+      "amount": -8.62,
+      "txnId": 868304
+    },
+    {
+      "id": 39043,
+      "accountId": 1,
+      "at": "2026-12-01T03:52:59",
+      "amount": -23.4,
+      "txnId": 868307
     }
   ],
   "accounts": [
@@ -190850,6 +191429,51 @@
     {
       "id": 12864,
       "name": "12/20/2026 Haley Struckhoff",
+      "collection": "Event"
+    },
+    {
+      "id": 12865,
+      "name": "12/5/2026 Anthony Traboulsi",
+      "collection": "Event"
+    },
+    {
+      "id": 12866,
+      "name": "12/16/2026 Anthony Duarte",
+      "collection": "Event"
+    },
+    {
+      "id": 12867,
+      "name": "12/11/2026 Roberto Pineda",
+      "collection": "Event"
+    },
+    {
+      "id": 12868,
+      "name": "11/30/2026 Joel Lin",
+      "collection": "Event"
+    },
+    {
+      "id": 12869,
+      "name": "Legends FC 12-04-26",
+      "collection": "Pair & Spare"
+    },
+    {
+      "id": 12870,
+      "name": "12/6/2026 Annie Lee",
+      "collection": "Event"
+    },
+    {
+      "id": 12871,
+      "name": "12/5/2026 Ashleigh Rodriguez",
+      "collection": "Event"
+    },
+    {
+      "id": 12872,
+      "name": "12/11/2026 Winnie Becker",
+      "collection": "Event"
+    },
+    {
+      "id": 12873,
+      "name": "12/11/2026 Ashley Webb",
       "collection": "Event"
     }
   ]
