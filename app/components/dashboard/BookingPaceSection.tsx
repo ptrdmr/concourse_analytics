@@ -92,18 +92,47 @@ function PaceChart({
   dayParties?: DayPartyLookup;
   onOpenDay?: (point: PacePoint) => void;
 }) {
+  const [pinned, setPinned] = useState<{ point: PacePoint; x: number; y: number } | null>(null);
   const tick = expanded ? 13 : 11;
   const axisInterval = grain === 'week'
     ? (expanded ? 2 : 'preserveStartEnd')
     : grain === 'month'
       ? (data.length > 18 && !expanded ? 'preserveStartEnd' : 0)
       : 'preserveStartEnd';
+
+  useEffect(() => {
+    setPinned(null);
+  }, [data]);
+
+  useEffect(() => {
+    if (!pinned) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setPinned(null);
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [pinned]);
+
+  const pinPayload = pinned ? seriesPayload(pinned.point, { focusKey, compareKey, aheadKey, focusName, compareName, aheadName, fullMonth }) : null;
+
   return (
     <>
       <h3 className={expanded ? 'text-lg font-semibold text-foreground' : 'text-sm font-medium text-foreground mb-3'}>{title}</h3>
-      <div className={expanded ? 'h-[calc(100vh-9rem)]' : 'h-64'}>
+      <div
+        className={`relative ${expanded ? 'h-[calc(100vh-9rem)]' : 'h-64'}`}
+        onMouseDown={dayParties ? (event) => event.stopPropagation() : undefined}
+        onClick={dayParties ? (event) => event.stopPropagation() : undefined}
+      >
         <ResponsiveContainer width="100%" height="100%">
-          <LineChart data={data} margin={{ top: 8, right: expanded ? 24 : 8, left: 0, bottom: 0 }}>
+          <LineChart
+            data={data}
+            margin={{ top: 8, right: expanded ? 24 : 8, left: 0, bottom: 0 }}
+            onClick={dayParties ? (state) => {
+              const point = state?.activePayload?.[0]?.payload as PacePoint | undefined;
+              if (!point?.focusDay || state.chartX == null || state.chartY == null) return;
+              setPinned({ point, x: state.chartX, y: state.chartY });
+            } : undefined}
+          >
             <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" />
             <XAxis
               dataKey="label"
@@ -114,13 +143,12 @@ function PaceChart({
             <YAxis tick={{ fill: '#a3a3a3', fontSize: tick }} width={expanded ? 72 : 44} tickFormatter={(v) => (formatAxis || formatValue)(Number(v))} />
             {dayParties ? (
               <Tooltip
-                wrapperStyle={{ pointerEvents: 'auto', zIndex: 30 }}
+                active={pinned ? false : undefined}
                 content={(props) => (
                   <DayPartiesTooltip
                     active={props.active}
                     payload={props.payload}
                     formatValue={formatValue}
-                    onOpenDay={onOpenDay}
                   />
                 )}
               />
@@ -143,9 +171,52 @@ function PaceChart({
             )}
           </LineChart>
         </ResponsiveContainer>
+        {pinned && pinPayload && (
+          <div
+            className="absolute z-40"
+            style={{ left: pinned.x, top: Math.max(8, pinned.y - 12), transform: 'translate(12px, -100%)' }}
+            onClick={(event) => event.stopPropagation()}
+          >
+            <DayPartiesTooltip
+              active
+              pinned
+              payload={pinPayload}
+              formatValue={formatValue}
+              onOpenDay={onOpenDay}
+            />
+          </div>
+        )}
       </div>
     </>
   );
+}
+
+function seriesPayload(
+  point: PacePoint,
+  series: {
+    focusKey: string;
+    compareKey: string;
+    aheadKey: string;
+    focusName: string;
+    compareName: string;
+    aheadName?: string;
+    fullMonth: boolean;
+  },
+) {
+  const rows: { name: string; value: number | null; color: string }[] = [
+    { name: series.focusName, value: point[series.focusKey as keyof PacePoint] as number | null, color: THIS_YEAR },
+    { name: series.compareName, value: point[series.compareKey as keyof PacePoint] as number | null, color: LAST_YEAR },
+  ];
+  if (series.fullMonth) {
+    rows.push({
+      name: series.aheadName || `${series.compareName} rest of month`,
+      value: point[series.aheadKey as keyof PacePoint] as number | null,
+      color: LAST_YEAR,
+    });
+  }
+  return rows
+    .filter((row) => row.value != null)
+    .map((row) => ({ ...row, payload: point }));
 }
 
 function PaceChartCard(props: {
@@ -199,7 +270,7 @@ function PaceChartCard(props: {
       >
         <PaceChart {...props} onOpenDay={props.dayParties ? setInspected : undefined} />
         <p className="text-xs text-muted mt-2">
-          {props.dayParties ? 'Hover a day to see who booked. Click the card to enlarge.' : 'Click to enlarge'}
+          {props.dayParties ? 'Hover a day, then click it to keep that day. Click here to enlarge.' : 'Click to enlarge'}
         </p>
       </div>
       {open && createPortal(
@@ -249,11 +320,13 @@ function DayPartiesTooltip({
   payload,
   formatValue,
   onOpenDay,
+  pinned = false,
 }: {
   active?: boolean;
   payload?: ReadonlyArray<{ name?: unknown; value?: unknown; color?: string; payload?: PacePoint }>;
   formatValue: (value: number) => string;
   onOpenDay?: (point: PacePoint) => void;
+  pinned?: boolean;
 }) {
   if (!active || !payload?.length) return null;
   const point = payload[0]?.payload;
@@ -272,7 +345,7 @@ function DayPartiesTooltip({
           <span className="ml-auto font-mono text-foreground">{formatValue(Number(item.value ?? 0))}</span>
         </div>
       ))}
-      {point.focusDay && onOpenDay && (
+      {pinned && point.focusDay && onOpenDay ? (
         <button
           type="button"
           className="mt-2 w-full rounded-md bg-white/10 px-2 py-1.5 text-foreground hover:bg-white/15"
@@ -283,6 +356,8 @@ function DayPartiesTooltip({
         >
           Parties booked this day
         </button>
+      ) : (
+        point.focusDay && <div className="mt-2 text-muted">Click to keep this day</div>
       )}
     </div>
   );
