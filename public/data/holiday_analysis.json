@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-25T04:32:57.360380",
+  "generatedAt": "2026-12-02T04:32:59.752445",
   "holidays": [
     {
       "name": "Black Friday",
@@ -48,9 +48,14 @@
           "year": 2026,
           "startDate": "2026-11-27",
           "endDate": "2026-11-27",
-          "revenue": 0.0,
-          "transactions": 0,
-          "byDepartment": {}
+          "revenue": 25869.84,
+          "transactions": 1913,
+          "byDepartment": {
+            "Bar": 5645.0,
+            "Bowling": 12357.5,
+            "Food": 4178.91,
+            "Parties": 3688.43
+          }
         }
       ]
     },
@@ -1473,9 +1478,14 @@
           "year": 2026,
           "startDate": "2026-11-28",
           "endDate": "2026-11-28",
-          "revenue": 0.0,
-          "transactions": 0,
-          "byDepartment": {}
+          "revenue": 26192.76,
+          "transactions": 1815,
+          "byDepartment": {
+            "Bar": 5843.5,
+            "Bowling": 10003.33,
+            "Food": 5173.269999999999,
+            "Parties": 5172.66
+          }
         }
       ]
     },
@@ -1528,9 +1538,15 @@
           "year": 2026,
           "startDate": "2026-11-29",
           "endDate": "2026-11-29",
-          "revenue": 0.0,
-          "transactions": 0,
-          "byDepartment": {}
+          "revenue": 12224.47,
+          "transactions": 805,
+          "byDepartment": {
+            "Arcade": 975.0,
+            "Bar": 2206.0,
+            "Bowling": 4608.08,
+            "Food": 2252.8200000000006,
+            "Parties": 2182.57
+          }
         }
       ]
     },

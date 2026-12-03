@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-11-25T04:35:54",
+  "generatedAt": "2026-12-02T04:36:02",
   "dateRange": [
     "2023-05-26",
-    "2026-11-23"
+    "2026-12-01"
   ],
   "types": [
     "Weekday Lane",
@@ -11763,6 +11763,46 @@
       "date": "2026-11-23",
       "type": "Sports Party",
       "count": 1
+    },
+    {
+      "date": "2026-11-24",
+      "type": "Weekday Lane",
+      "count": 3
+    },
+    {
+      "date": "2026-11-24",
+      "type": "General Lane Reservation",
+      "count": 2
+    },
+    {
+      "date": "2026-11-25",
+      "type": "Weekday Lane",
+      "count": 12
+    },
+    {
+      "date": "2026-11-27",
+      "type": "General Lane Reservation",
+      "count": 14
+    },
+    {
+      "date": "2026-11-28",
+      "type": "General Lane Reservation",
+      "count": 24
+    },
+    {
+      "date": "2026-11-29",
+      "type": "Sunday Lane",
+      "count": 9
+    },
+    {
+      "date": "2026-11-30",
+      "type": "Weekday Lane",
+      "count": 1
+    },
+    {
+      "date": "2026-12-01",
+      "type": "Weekday Lane",
+      "count": 2
     }
   ],
   "dailyTabs": [
@@ -16369,11 +16409,39 @@
     {
       "date": "2026-11-23",
       "tabs": 2
+    },
+    {
+      "date": "2026-11-24",
+      "tabs": 5
+    },
+    {
+      "date": "2026-11-25",
+      "tabs": 12
+    },
+    {
+      "date": "2026-11-27",
+      "tabs": 14
+    },
+    {
+      "date": "2026-11-28",
+      "tabs": 24
+    },
+    {
+      "date": "2026-11-29",
+      "tabs": 9
+    },
+    {
+      "date": "2026-11-30",
+      "tabs": 1
+    },
+    {
+      "date": "2026-12-01",
+      "tabs": 2
     }
   ],
   "validation": {
-    "distinctTabs": 11520,
-    "cellSum": 11578,
+    "distinctTabs": 11587,
+    "cellSum": 11645,
     "delta": 58
   }
 }
