@@ -1,5 +1,5 @@
 {
-  "pulledAt": "2026-12-02T04:36:02",
+  "pulledAt": "2026-12-03T04:36:05",
   "reservations": [
     {
       "id": 37008,
@@ -26184,7 +26184,8 @@
       "parentId": null,
       "txnIds": [
         854575,
-        854576
+        854576,
+        868826
       ]
     },
     {
@@ -30554,7 +30555,8 @@
       "transactionId": null,
       "title": "Kingpin - Ruth Laureano",
       "parentId": null,
-      "txnIds": []
+      "txnIds": [],
+      "goneAt": "2026-12-03"
     },
     {
       "id": 42876,
@@ -30670,7 +30672,8 @@
       "transactionId": null,
       "title": "Kingpin - Danielle Graniello",
       "parentId": null,
-      "txnIds": []
+      "txnIds": [],
+      "goneAt": "2026-12-03"
     },
     {
       "id": 42885,
@@ -31518,8 +31521,8 @@
       "id": 42953,
       "created": "2026-11-23T13:40:55",
       "event": "2026-12-05",
-      "statusId": 0,
-      "type": "summer party builder",
+      "statusId": 2,
+      "type": "Pair and Spair",
       "accountId": 12797,
       "transactionId": 865017,
       "title": "Erika Avina",
@@ -31923,7 +31926,8 @@
       "transactionId": null,
       "title": "Monique Flores - Strike Zone",
       "parentId": null,
-      "txnIds": []
+      "txnIds": [],
+      "goneAt": "2026-12-03"
     },
     {
       "id": 42985,
@@ -32154,7 +32158,8 @@
       "transactionId": null,
       "title": "Brenda Medina - Pair + Spare",
       "parentId": null,
-      "txnIds": []
+      "txnIds": [],
+      "goneAt": "2026-12-03"
     },
     {
       "id": 43001,
@@ -32919,14 +32924,15 @@
       "transactionId": null,
       "title": "Jojo Lee",
       "parentId": null,
-      "txnIds": []
+      "txnIds": [],
+      "goneAt": "2026-12-03"
     },
     {
       "id": 43055,
       "created": "2026-11-30T15:08:54",
       "event": "2026-12-05",
-      "statusId": 0,
-      "type": "summer party builder",
+      "statusId": 2,
+      "type": "Pair and Spair",
       "accountId": 12871,
       "transactionId": 868147,
       "title": "Ashleigh Rodriguez",
@@ -33313,7 +33319,7 @@
       "type": "Make-up/Pre-Bowl",
       "accountId": null,
       "transactionId": null,
-      "title": "Diane Robles M.N.O Team #22",
+      "title": "Diane Robles VB4$ Team #22",
       "parentId": null,
       "txnIds": []
     },
@@ -33399,6 +33405,240 @@
       "txnIds": [
         868770,
         868771
+      ]
+    },
+    {
+      "id": 43093,
+      "created": "2026-12-02T06:01:23",
+      "event": "2026-12-20",
+      "statusId": 0,
+      "type": "Online Reservations",
+      "accountId": 12879,
+      "transactionId": 868789,
+      "title": "Kathy Green",
+      "parentId": null,
+      "txnIds": [
+        868788,
+        868789
+      ]
+    },
+    {
+      "id": 43094,
+      "created": "2026-12-02T09:33:25",
+      "event": "2026-12-11",
+      "statusId": 0,
+      "type": "Online Reservations",
+      "accountId": 12880,
+      "transactionId": 868791,
+      "title": "Aileen Ignacio",
+      "parentId": null,
+      "txnIds": [
+        868790,
+        868791
+      ]
+    },
+    {
+      "id": 43095,
+      "created": "2026-12-02T09:42:26",
+      "event": "2026-12-09",
+      "statusId": 0,
+      "type": "Online Reservations",
+      "accountId": 12881,
+      "transactionId": 868793,
+      "title": "Sarena Anderson",
+      "parentId": null,
+      "txnIds": [
+        868792,
+        868793
+      ]
+    },
+    {
+      "id": 43096,
+      "created": "2026-12-02T09:56:25",
+      "event": "2026-12-06",
+      "statusId": 0,
+      "type": "Online Reservations",
+      "accountId": 12882,
+      "transactionId": 868795,
+      "title": "Scott Lee",
+      "parentId": null,
+      "txnIds": [
+        868794,
+        868795
+      ]
+    },
+    {
+      "id": 43097,
+      "created": "2026-12-02T10:46:04",
+      "event": "2026-12-13",
+      "statusId": 2,
+      "type": "Undefined",
+      "accountId": null,
+      "transactionId": null,
+      "title": "Lane Reservation - Zay Soe",
+      "parentId": null,
+      "txnIds": []
+    },
+    {
+      "id": 43098,
+      "created": "2026-12-02T10:47:18",
+      "event": "2026-12-13",
+      "statusId": 2,
+      "type": "Undefined",
+      "accountId": null,
+      "transactionId": null,
+      "title": "Supercharge - Jojo Lee",
+      "parentId": null,
+      "txnIds": []
+    },
+    {
+      "id": 43099,
+      "created": "2026-12-02T11:57:45",
+      "event": "2026-12-04",
+      "statusId": 2,
+      "type": "Pair and Spair",
+      "accountId": 12883,
+      "transactionId": 868812,
+      "title": "Andrew Kim",
+      "parentId": null,
+      "txnIds": [
+        868811,
+        868812
+      ]
+    },
+    {
+      "id": 43100,
+      "created": "2026-12-02T12:01:26",
+      "event": "2026-12-17",
+      "statusId": 0,
+      "type": "summer party builder",
+      "accountId": 12884,
+      "transactionId": 868814,
+      "title": "Ian Tafoya",
+      "parentId": null,
+      "txnIds": [
+        868813,
+        868814
+      ]
+    },
+    {
+      "id": 43101,
+      "created": "2026-12-02T12:23:37",
+      "event": "2026-12-18",
+      "statusId": 2,
+      "type": "Pair and Spair",
+      "accountId": 12885,
+      "transactionId": 868830,
+      "title": "Fedex",
+      "parentId": null,
+      "txnIds": [
+        868829,
+        868830
+      ]
+    },
+    {
+      "id": 43102,
+      "created": "2026-12-02T14:05:11",
+      "event": "2026-12-03",
+      "statusId": 2,
+      "type": "Undefined",
+      "accountId": null,
+      "transactionId": null,
+      "title": "VeroG",
+      "parentId": null,
+      "txnIds": []
+    },
+    {
+      "id": 43103,
+      "created": "2026-12-02T14:57:28",
+      "event": "2026-12-13",
+      "statusId": 0,
+      "type": "Online Reservations",
+      "accountId": 12886,
+      "transactionId": 868858,
+      "title": "Zay Soe",
+      "parentId": null,
+      "txnIds": [
+        868857,
+        868858
+      ]
+    },
+    {
+      "id": 43104,
+      "created": "2026-12-02T18:57:44",
+      "event": "2026-12-07",
+      "statusId": 2,
+      "type": "Make-up/Pre-Bowl",
+      "accountId": null,
+      "transactionId": null,
+      "title": "Thia Nguyen",
+      "parentId": null,
+      "txnIds": []
+    },
+    {
+      "id": 43105,
+      "created": "2026-12-02T19:16:06",
+      "event": "2026-12-03",
+      "statusId": 2,
+      "type": "Adult Party",
+      "accountId": null,
+      "transactionId": null,
+      "title": "New Reservation",
+      "parentId": null,
+      "txnIds": []
+    },
+    {
+      "id": 43106,
+      "created": "2026-12-02T19:16:11",
+      "event": "2026-12-03",
+      "statusId": 2,
+      "type": "Adult Party",
+      "accountId": null,
+      "transactionId": null,
+      "title": "New Reservation",
+      "parentId": null,
+      "txnIds": []
+    },
+    {
+      "id": 43107,
+      "created": "2026-12-02T19:16:15",
+      "event": "2026-12-03",
+      "statusId": 2,
+      "type": "Adult Party",
+      "accountId": null,
+      "transactionId": null,
+      "title": "New Reservation",
+      "parentId": null,
+      "txnIds": []
+    },
+    {
+      "id": 43108,
+      "created": "2026-12-02T21:19:34",
+      "event": "2026-12-05",
+      "statusId": 0,
+      "type": "Online Reservations",
+      "accountId": 12887,
+      "transactionId": 869240,
+      "title": "Milo Pablo",
+      "parentId": null,
+      "txnIds": [
+        869239,
+        869240
+      ]
+    },
+    {
+      "id": 43110,
+      "created": "2026-12-02T23:10:33",
+      "event": "2027-01-16",
+      "statusId": 0,
+      "type": "Supercharge",
+      "accountId": 12888,
+      "transactionId": 869280,
+      "title": "Lena Saca",
+      "parentId": null,
+      "txnIds": [
+        869279,
+        869280
       ]
     }
   ],
@@ -148671,6 +148911,90 @@
       "at": "2026-12-01T21:53:25",
       "amount": 101.97,
       "txnId": 868770
+    },
+    {
+      "id": 39052,
+      "accountId": 12879,
+      "at": "2026-12-02T06:01:24",
+      "amount": 245.14,
+      "txnId": 868788
+    },
+    {
+      "id": 39053,
+      "accountId": 12880,
+      "at": "2026-12-02T09:33:26",
+      "amount": 153.47,
+      "txnId": 868790
+    },
+    {
+      "id": 39054,
+      "accountId": 12881,
+      "at": "2026-12-02T09:42:27",
+      "amount": 407.88,
+      "txnId": 868792
+    },
+    {
+      "id": 39055,
+      "accountId": 12882,
+      "at": "2026-12-02T09:56:27",
+      "amount": 166.86,
+      "txnId": 868794
+    },
+    {
+      "id": 39056,
+      "accountId": 12883,
+      "at": "2026-12-02T11:58:06",
+      "amount": 602.55,
+      "txnId": 868811
+    },
+    {
+      "id": 39057,
+      "accountId": 12884,
+      "at": "2026-12-02T12:01:27",
+      "amount": 556.2,
+      "txnId": 868813
+    },
+    {
+      "id": 39058,
+      "accountId": 12587,
+      "at": "2026-12-02T12:21:46",
+      "amount": 1235.9,
+      "txnId": 868826
+    },
+    {
+      "id": 39059,
+      "accountId": 12885,
+      "at": "2026-12-02T12:24:20",
+      "amount": 427.35,
+      "txnId": 868829
+    },
+    {
+      "id": 39060,
+      "accountId": 12095,
+      "at": "2026-12-02T13:57:34",
+      "amount": -2795.62,
+      "txnId": 827152
+    },
+    {
+      "id": 39061,
+      "accountId": 12886,
+      "at": "2026-12-02T14:57:30",
+      "amount": 367.71,
+      "txnId": 868857
+    },
+    {
+      "id": 39062,
+      "accountId": 12887,
+      "at": "2026-12-02T21:19:35",
+      "amount": 460.41,
+      "txnId": 869239
+    },
+    {
+      "id": 39063,
+      "accountId": 12888,
+      "at": "2026-12-02T23:10:35",
+      "amount": 578.06,
+      "txnId": 869279
     }
   ],
   "accounts": [
@@ -191667,6 +191991,56 @@
     {
       "id": 12878,
       "name": "12/3/2026 Kirthi Marasinghe",
+      "collection": "Event"
+    },
+    {
+      "id": 12879,
+      "name": "12/20/2026 Kathy Green",
+      "collection": "Event"
+    },
+    {
+      "id": 12880,
+      "name": "12/11/2026 Aileen Ignacio",
+      "collection": "Event"
+    },
+    {
+      "id": 12881,
+      "name": "12/9/2026 Sarena Anderson",
+      "collection": "Event"
+    },
+    {
+      "id": 12882,
+      "name": "12/6/2026 Scott Lee",
+      "collection": "Event"
+    },
+    {
+      "id": 12883,
+      "name": "Andrew Kim 12-04-26",
+      "collection": "Pair & Spare"
+    },
+    {
+      "id": 12884,
+      "name": "12/17/2026 Ian Tafoya",
+      "collection": "Event"
+    },
+    {
+      "id": 12885,
+      "name": "Fedex 12-18-26",
+      "collection": "Pair & Spare"
+    },
+    {
+      "id": 12886,
+      "name": "12/13/2026 Zay Soe",
+      "collection": "Event"
+    },
+    {
+      "id": 12887,
+      "name": "12/5/2026 Milo Pablo",
+      "collection": "Event"
+    },
+    {
+      "id": 12888,
+      "name": "1/16/2027 Lena Saca",
       "collection": "Event"
     }
   ]
