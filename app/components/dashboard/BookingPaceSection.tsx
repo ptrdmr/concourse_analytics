@@ -32,6 +32,7 @@ import {
   targetGaps,
   yearsForMonth,
   type PaceGrain,
+  type PaceListRow,
   type PacePayment,
   type PacePoint,
   type TargetGap,
@@ -72,6 +73,8 @@ function PaceChart({
   formatValue,
   formatAxis,
   expanded = false,
+  dayParties,
+  onOpenDay,
 }: {
   title: string;
   data: PacePoint[];
@@ -86,6 +89,8 @@ function PaceChart({
   formatValue: (value: number) => string;
   formatAxis?: (value: number) => string;
   expanded?: boolean;
+  dayParties?: DayPartyLookup;
+  onOpenDay?: (point: PacePoint) => void;
 }) {
   const tick = expanded ? 13 : 11;
   const axisInterval = grain === 'week'
@@ -107,15 +112,29 @@ function PaceChart({
               minTickGap={grain === 'day' ? (expanded ? 8 : 24) : undefined}
             />
             <YAxis tick={{ fill: '#a3a3a3', fontSize: tick }} width={expanded ? 72 : 44} tickFormatter={(v) => (formatAxis || formatValue)(Number(v))} />
-            <Tooltip
-              formatter={(value, name) => [formatValue(Number(value ?? 0)), String(name)]}
-              labelFormatter={(label, items) => {
-                const row = items?.[0]?.payload as PacePoint | undefined;
-                return row?.hint || String(label ?? '');
-              }}
-              contentStyle={{ background: '#171717', border: '1px solid rgba(255,255,255,0.12)', borderRadius: 8 }}
-              labelStyle={{ color: '#a3a3a3', fontSize: 12 }}
-            />
+            {dayParties ? (
+              <Tooltip
+                wrapperStyle={{ pointerEvents: 'auto', zIndex: 30 }}
+                content={(props) => (
+                  <DayPartiesTooltip
+                    active={props.active}
+                    payload={props.payload}
+                    formatValue={formatValue}
+                    onOpenDay={onOpenDay}
+                  />
+                )}
+              />
+            ) : (
+              <Tooltip
+                formatter={(value, name) => [formatValue(Number(value ?? 0)), String(name)]}
+                labelFormatter={(label, items) => {
+                  const row = items?.[0]?.payload as PacePoint | undefined;
+                  return row?.hint || String(label ?? '');
+                }}
+                contentStyle={{ background: '#171717', border: '1px solid rgba(255,255,255,0.12)', borderRadius: 8 }}
+                labelStyle={{ color: '#a3a3a3', fontSize: 12 }}
+              />
+            )}
             <Legend />
             <Line type="monotone" dataKey={focusKey} name={focusName} stroke={THIS_YEAR} strokeWidth={expanded ? 2.5 : 2} dot={false} connectNulls={false} />
             <Line type="monotone" dataKey={compareKey} name={compareName} stroke={LAST_YEAR} strokeWidth={expanded ? 2.5 : 2} dot={false} connectNulls={false} />
@@ -142,13 +161,17 @@ function PaceChartCard(props: {
   grain?: PaceGrain;
   formatValue: (value: number) => string;
   formatAxis?: (value: number) => string;
+  dayParties?: DayPartyLookup;
 }) {
   const [open, setOpen] = useState(false);
+  const [inspected, setInspected] = useState<PacePoint | null>(null);
 
   useEffect(() => {
-    if (!open) return;
+    if (!open && !inspected) return;
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setOpen(false);
+      if (event.key !== 'Escape') return;
+      if (inspected) setInspected(null);
+      else setOpen(false);
     };
     document.addEventListener('keydown', onKey);
     const previous = document.body.style.overflow;
@@ -157,7 +180,7 @@ function PaceChartCard(props: {
       document.removeEventListener('keydown', onKey);
       document.body.style.overflow = previous;
     };
-  }, [open]);
+  }, [open, inspected]);
 
   return (
     <>
@@ -174,8 +197,10 @@ function PaceChartCard(props: {
           }
         }}
       >
-        <PaceChart {...props} />
-        <p className="text-xs text-muted mt-2">Click to enlarge</p>
+        <PaceChart {...props} onOpenDay={props.dayParties ? setInspected : undefined} />
+        <p className="text-xs text-muted mt-2">
+          {props.dayParties ? 'Hover a day to see who booked. Click the card to enlarge.' : 'Click to enlarge'}
+        </p>
       </div>
       {open && createPortal(
         <div className="fixed inset-0 z-[110] p-3 sm:p-6" role="dialog" aria-modal="true" aria-label={props.title}>
@@ -190,13 +215,161 @@ function PaceChartCard(props: {
               <X className="w-5 h-5" />
             </button>
             <div className="pr-12 flex-1 min-h-0">
-              <PaceChart {...props} expanded />
+              <PaceChart {...props} expanded onOpenDay={props.dayParties ? setInspected : undefined} />
             </div>
           </div>
         </div>,
         document.body,
       )}
+      {inspected && props.dayParties && (
+        <DayPartiesModal
+          point={inspected}
+          lookup={props.dayParties}
+          onClose={() => setInspected(null)}
+        />
+      )}
     </>
+  );
+}
+
+interface DayPartyLookup {
+  focusName: string;
+  compareName: string;
+  focusRows: PacePayment[];
+  compareRows: PacePayment[];
+}
+
+function bookedOn(rows: PacePayment[], day: string | undefined): PaceListRow[] {
+  if (!day) return [];
+  return listRows(rows).filter((row) => row.paid === day);
+}
+
+function DayPartiesTooltip({
+  active,
+  payload,
+  formatValue,
+  onOpenDay,
+}: {
+  active?: boolean;
+  payload?: ReadonlyArray<{ name?: unknown; value?: unknown; color?: string; payload?: PacePoint }>;
+  formatValue: (value: number) => string;
+  onOpenDay?: (point: PacePoint) => void;
+}) {
+  if (!active || !payload?.length) return null;
+  const point = payload[0]?.payload;
+  if (!point) return null;
+  return (
+    <div
+      className="rounded-lg border border-white/10 bg-[#171717] px-3 py-2 text-xs shadow-lg"
+      onClick={(event) => event.stopPropagation()}
+      onMouseDown={(event) => event.stopPropagation()}
+    >
+      <div className="text-muted mb-1">{point.hint || point.label}</div>
+      {payload.map((item) => (
+        <div key={String(item.name)} className="flex items-center gap-2 py-0.5">
+          <span className="inline-block w-2 h-2 rounded-full" style={{ background: item.color }} />
+          <span className="text-secondary">{String(item.name)}</span>
+          <span className="ml-auto font-mono text-foreground">{formatValue(Number(item.value ?? 0))}</span>
+        </div>
+      ))}
+      {point.focusDay && onOpenDay && (
+        <button
+          type="button"
+          className="mt-2 w-full rounded-md bg-white/10 px-2 py-1.5 text-foreground hover:bg-white/15"
+          onClick={(event) => {
+            event.stopPropagation();
+            onOpenDay(point);
+          }}
+        >
+          Parties booked this day
+        </button>
+      )}
+    </div>
+  );
+}
+
+function DayPartiesModal({
+  point,
+  lookup,
+  onClose,
+}: {
+  point: PacePoint;
+  lookup: DayPartyLookup;
+  onClose: () => void;
+}) {
+  const focus = bookedOn(lookup.focusRows, point.focusDay);
+  const compare = bookedOn(lookup.compareRows, point.compareDay);
+
+  return createPortal(
+    <div className="fixed inset-0 z-[120] p-3 sm:p-6 flex items-center justify-center" role="dialog" aria-modal="true" aria-label="Parties booked this day">
+      <div className="absolute inset-0 bg-black/75" onClick={onClose} aria-hidden="true" />
+      <div className="relative w-full max-w-3xl max-h-[85vh] overflow-hidden bg-[var(--color-card)] border border-[var(--color-border)] rounded-xl shadow-xl flex flex-col">
+        <div className="flex items-start justify-between gap-4 px-5 pt-5 pb-3">
+          <div>
+            <h3 className="text-lg font-semibold text-foreground">Parties booked {point.label}</h3>
+            <p className="text-xs text-muted mt-1">First deposit paid that day, for this event month.</p>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            className="p-2 rounded-lg text-secondary hover:text-foreground hover:bg-overlay/5"
+            aria-label="Close"
+          >
+            <X className="w-5 h-5" />
+          </button>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 px-5 pb-5 overflow-y-auto">
+          <PartyDayColumn
+            name={lookup.focusName}
+            date={point.focusDay}
+            color={THIS_YEAR}
+            rows={focus}
+          />
+          <PartyDayColumn
+            name={lookup.compareName}
+            date={point.compareDay}
+            color={LAST_YEAR}
+            rows={compare}
+          />
+        </div>
+      </div>
+    </div>,
+    document.body,
+  );
+}
+
+function PartyDayColumn({
+  name,
+  date,
+  color,
+  rows,
+}: {
+  name: string;
+  date?: string;
+  color: string;
+  rows: PaceListRow[];
+}) {
+  return (
+    <div className="min-w-0">
+      <div className="flex items-baseline gap-2 mb-2">
+        <span className="inline-block w-2.5 h-2.5 rounded-full" style={{ background: color }} />
+        <span className="text-sm font-medium text-foreground">{name}</span>
+        <span className="text-xs text-muted">{date ? shortDate(date) : ''}</span>
+        <span className="ml-auto text-xs text-muted">{rows.length}</span>
+      </div>
+      {rows.length === 0 ? (
+        <p className="text-sm text-muted">No parties booked this day.</p>
+      ) : (
+        <ul className="space-y-1.5">
+          {rows.map((row, index) => (
+            <li key={`${row.party}-${row.event}-${index}`} className="flex items-baseline justify-between gap-3 text-sm">
+              <span className="truncate text-foreground">{row.party}</span>
+              <span className="shrink-0 text-secondary">{row.type}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
   );
 }
 
@@ -296,6 +469,8 @@ export function BookingPaceSection() {
       groups,
       targets,
       list: listRows(focusRows),
+      focusRows,
+      compareRows: compareAll,
     };
   }, [data, focusMonth, focusYear, selectedCompare, fullMonth, grain, dayStart, dayEnd]);
 
@@ -506,6 +681,12 @@ export function BookingPaceSection() {
           fullMonth={showAhead}
           grain={grain}
           formatValue={(value) => formatNumber(value)}
+          dayParties={grain === 'day' ? {
+            focusName,
+            compareName,
+            focusRows: view.focusRows,
+            compareRows: view.compareRows,
+          } : undefined}
         />
       </div>
       <p className="text-xs text-muted -mt-2">

@@ -102,6 +102,8 @@ test('day grain stays inside the range and keeps earlier deposits in the total',
   assert.equal(point(points, '11/20').compareAheadDollars, null)
   assert.equal(point(points, '11/23').compareDollars, 120)
   assert.equal(point(points, '11/23').compareAheadDollars, 120)
+  assert.equal(point(points, '11/24').focusDay, '2026-11-24')
+  assert.equal(point(points, '11/24').compareDay, '2025-11-24')
   assert.equal(point(points, '11/24').focusDollars, null)
   assert.equal(point(points, '11/24').compareDollars, null)
   assert.equal(point(points, '11/24').compareAheadDollars, 120)

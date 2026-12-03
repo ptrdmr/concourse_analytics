@@ -45,6 +45,9 @@ export interface PacePoint {
   /** Comparison year after the same-point cutoff. Null up to that point, so a dashed line can start there. */
   compareAheadEvents: number | null;
   compareAheadDollars: number | null;
+  /** Day grain only. The focus-calendar day and the aligned day in the compare year. */
+  focusDay?: string;
+  compareDay?: string;
 }
 
 export type PaceGrain = 'day' | 'week' | 'month';
@@ -448,6 +451,8 @@ function buildDaySeries(
       compareCutoff,
       showAhead,
     );
+    point.focusDay = day;
+    point.compareDay = compareCut;
     if (hasPoint(point)) points.push(point);
   }
   return points;
