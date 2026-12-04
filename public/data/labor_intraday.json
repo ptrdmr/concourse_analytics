@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-03T04:37:30.660444-08:00",
+  "generatedAt": "2026-12-04T04:37:33.672624-08:00",
   "timezone": "America/Los_Angeles",
   "source": "punches+report",
   "slotResolution": 30,
   "dateRange": [
-    "2025-12-04",
-    "2026-12-03"
+    "2025-12-05",
+    "2026-12-04"
   ],
   "reconciliation": {
     "flaggedDays": [
@@ -232,15 +232,15 @@
         "targetCost": 7650.12
       },
       {
-        "date": "2026-12-03",
+        "date": "2026-12-04",
         "reason": "report_cost_no_punches",
-        "targetCost": 1429.81
+        "targetCost": 1149.07
       }
     ],
-    "mean": 1.6811,
+    "mean": 1.6807,
     "min": 0.2655,
     "max": 7.6896,
-    "stddev": 0.8162,
+    "stddev": 0.8163,
     "dayCount": 363
   },
   "roles": {
@@ -266,155 +266,6 @@
     "2910900": "General Manager"
   },
   "days": {
-    "2025-12-04": {
-      "factor": 1.5875,
-      "slots": {
-        "11": {
-          "cost": 6.11,
-          "headcount": 1
-        },
-        "12": {
-          "cost": 16.67,
-          "headcount": 1
-        },
-        "13": {
-          "cost": 16.67,
-          "headcount": 1
-        },
-        "14": {
-          "cost": 16.67,
-          "headcount": 1
-        },
-        "15": {
-          "cost": 16.67,
-          "headcount": 1
-        },
-        "16": {
-          "cost": 32.41,
-          "headcount": 2
-        },
-        "17": {
-          "cost": 44.45,
-          "headcount": 2
-        },
-        "18": {
-          "cost": 44.45,
-          "headcount": 2
-        },
-        "19": {
-          "cost": 44.45,
-          "headcount": 2
-        },
-        "20": {
-          "cost": 44.45,
-          "headcount": 2
-        },
-        "21": {
-          "cost": 44.45,
-          "headcount": 2
-        },
-        "22": {
-          "cost": 44.45,
-          "headcount": 2
-        },
-        "23": {
-          "cost": 44.45,
-          "headcount": 2
-        },
-        "24": {
-          "cost": 55.85,
-          "headcount": 3
-        },
-        "25": {
-          "cost": 47.62,
-          "headcount": 2
-        },
-        "26": {
-          "cost": 47.62,
-          "headcount": 2
-        },
-        "27": {
-          "cost": 47.62,
-          "headcount": 2
-        },
-        "28": {
-          "cost": 47.62,
-          "headcount": 2
-        },
-        "29": {
-          "cost": 47.62,
-          "headcount": 2
-        },
-        "30": {
-          "cost": 47.62,
-          "headcount": 2
-        },
-        "31": {
-          "cost": 47.62,
-          "headcount": 2
-        },
-        "32": {
-          "cost": 36.59,
-          "headcount": 3
-        },
-        "33": {
-          "cost": 37.31,
-          "headcount": 2
-        },
-        "34": {
-          "cost": 37.31,
-          "headcount": 2
-        },
-        "35": {
-          "cost": 37.31,
-          "headcount": 2
-        },
-        "36": {
-          "cost": 37.31,
-          "headcount": 2
-        },
-        "37": {
-          "cost": 37.31,
-          "headcount": 2
-        },
-        "38": {
-          "cost": 37.31,
-          "headcount": 2
-        },
-        "39": {
-          "cost": 37.31,
-          "headcount": 2
-        },
-        "40": {
-          "cost": 18.79,
-          "headcount": 2
-        },
-        "41": {
-          "cost": 17.46,
-          "headcount": 1
-        },
-        "42": {
-          "cost": 17.46,
-          "headcount": 1
-        },
-        "43": {
-          "cost": 17.46,
-          "headcount": 1
-        },
-        "44": {
-          "cost": 17.46,
-          "headcount": 1
-        },
-        "45": {
-          "cost": 17.46,
-          "headcount": 1
-        },
-        "46": {
-          "cost": 3.49,
-          "headcount": 1
-        }
-      }
-    },
     "2025-12-05": {
       "factor": 1.3393,
       "slots": {
@@ -52902,6 +52753,155 @@
         "46": {
           "cost": 11.37,
           "headcount": 4
+        }
+      }
+    },
+    "2026-12-03": {
+      "factor": 1.4535,
+      "slots": {
+        "12": {
+          "cost": 8.54,
+          "headcount": 1
+        },
+        "13": {
+          "cost": 17.08,
+          "headcount": 1
+        },
+        "14": {
+          "cost": 17.08,
+          "headcount": 1
+        },
+        "15": {
+          "cost": 17.08,
+          "headcount": 1
+        },
+        "16": {
+          "cost": 17.08,
+          "headcount": 1
+        },
+        "17": {
+          "cost": 20.47,
+          "headcount": 2
+        },
+        "18": {
+          "cost": 55.31,
+          "headcount": 3
+        },
+        "19": {
+          "cost": 81.03,
+          "headcount": 5
+        },
+        "20": {
+          "cost": 131.43,
+          "headcount": 7
+        },
+        "21": {
+          "cost": 131.84,
+          "headcount": 7
+        },
+        "22": {
+          "cost": 113.67,
+          "headcount": 7
+        },
+        "23": {
+          "cost": 88.23,
+          "headcount": 5
+        },
+        "24": {
+          "cost": 71.15,
+          "headcount": 4
+        },
+        "25": {
+          "cost": 71.15,
+          "headcount": 4
+        },
+        "26": {
+          "cost": 92.95,
+          "headcount": 5
+        },
+        "27": {
+          "cost": 87.72,
+          "headcount": 5
+        },
+        "28": {
+          "cost": 80.74,
+          "headcount": 5
+        },
+        "29": {
+          "cost": 84.36,
+          "headcount": 5
+        },
+        "30": {
+          "cost": 88.37,
+          "headcount": 6
+        },
+        "31": {
+          "cost": 111.68,
+          "headcount": 9
+        },
+        "32": {
+          "cost": 182.25,
+          "headcount": 12
+        },
+        "33": {
+          "cost": 188.73,
+          "headcount": 16
+        },
+        "34": {
+          "cost": 248.52,
+          "headcount": 19
+        },
+        "35": {
+          "cost": 272.34,
+          "headcount": 19
+        },
+        "36": {
+          "cost": 270.09,
+          "headcount": 19
+        },
+        "37": {
+          "cost": 257.96,
+          "headcount": 19
+        },
+        "38": {
+          "cost": 237.46,
+          "headcount": 19
+        },
+        "39": {
+          "cost": 259.82,
+          "headcount": 19
+        },
+        "40": {
+          "cost": 254.1,
+          "headcount": 19
+        },
+        "41": {
+          "cost": 236.3,
+          "headcount": 18
+        },
+        "42": {
+          "cost": 228.52,
+          "headcount": 18
+        },
+        "43": {
+          "cost": 234.42,
+          "headcount": 18
+        },
+        "44": {
+          "cost": 151.49,
+          "headcount": 17
+        },
+        "45": {
+          "cost": 122.12,
+          "headcount": 9
+        },
+        "46": {
+          "cost": 61.16,
+          "headcount": 7
+        },
+        "47": {
+          "cost": 4.09,
+          "headcount": 2
         }
       }
     }

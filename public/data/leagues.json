@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-03T04:37:10.938967",
-  "dataThrough": "2026-12-02",
+  "generatedAt": "2026-12-04T04:37:12.252503",
+  "dataThrough": "2026-12-03",
   "combined": [
     {
       "date": "2024-01-21",
@@ -18070,6 +18070,51 @@
       "quantity": 55.0,
       "payments": 55,
       "firstSlot": 39
+    },
+    {
+      "date": "2026-12-03",
+      "league": "River Magic",
+      "kind": "lineage",
+      "revenue": 3021.0,
+      "quantity": 159.0,
+      "payments": 131,
+      "firstSlot": 37
+    },
+    {
+      "date": "2026-12-03",
+      "league": "River Magic",
+      "kind": "prizeFund",
+      "revenue": 1749.0,
+      "quantity": 159.0,
+      "payments": 131,
+      "firstSlot": 37
+    },
+    {
+      "date": "2026-12-03",
+      "league": "River Magic",
+      "kind": "prizeFundGeneral",
+      "revenue": 1905.0,
+      "quantity": 61.0,
+      "payments": 61,
+      "firstSlot": 37
+    },
+    {
+      "date": "2026-12-03",
+      "league": "Silver & Gold",
+      "kind": "lineage",
+      "revenue": 286.0,
+      "quantity": 22.0,
+      "payments": 22,
+      "firstSlot": 22
+    },
+    {
+      "date": "2026-12-03",
+      "league": "Silver & Gold",
+      "kind": "prizeFund",
+      "revenue": 176.0,
+      "quantity": 22.0,
+      "payments": 22,
+      "firstSlot": 22
     }
   ],
   "voids": [
@@ -20501,6 +20546,27 @@
       "kind": "prizeFundGeneral",
       "count": 4.0,
       "value": 186.0
+    },
+    {
+      "date": "2026-12-03",
+      "league": "River Magic",
+      "kind": "lineage",
+      "count": 0.0,
+      "value": 646.0
+    },
+    {
+      "date": "2026-12-03",
+      "league": "River Magic",
+      "kind": "prizeFund",
+      "count": 0.0,
+      "value": 374.0
+    },
+    {
+      "date": "2026-12-03",
+      "league": "River Magic",
+      "kind": "prizeFundGeneral",
+      "count": 0.0,
+      "value": 50.0
     }
   ]
 }

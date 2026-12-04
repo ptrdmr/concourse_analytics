@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-03T04:37:35.231663-08:00",
+  "generatedAt": "2026-12-04T04:37:38.882651-08:00",
   "timezone": "America/Los_Angeles",
   "dateRange": [
-    "2025-12-04",
-    "2026-12-03"
+    "2025-12-05",
+    "2026-12-04"
   ],
   "roles": {
     "1918014": "Maintenace",
@@ -1199,6 +1199,20 @@
             "Manager": {
               "hours": 7.95,
               "laborCost": 238.5
+            }
+          }
+        },
+        "2026-12-03": {
+          "hours": 1.37,
+          "laborCost": 41.0,
+          "punches": 1,
+          "scheduledShifts": 0,
+          "lateMinutes": 0,
+          "noShow": 0,
+          "byRole": {
+            "Manager": {
+              "hours": 1.37,
+              "laborCost": 41.0
             }
           }
         }
@@ -4238,6 +4252,20 @@
               "laborCost": 111.17
             }
           }
+        },
+        "2026-12-03": {
+          "hours": 4.88,
+          "laborCost": 112.32,
+          "punches": 1,
+          "scheduledShifts": 0,
+          "lateMinutes": 0,
+          "noShow": 0,
+          "byRole": {
+            "League Support": {
+              "hours": 4.88,
+              "laborCost": 112.32
+            }
+          }
         }
       }
     },
@@ -5341,6 +5369,20 @@
               "laborCost": 123.37
             }
           }
+        },
+        "2026-12-03": {
+          "hours": 7.25,
+          "laborCost": 122.52,
+          "punches": 1,
+          "scheduledShifts": 0,
+          "lateMinutes": 0,
+          "noShow": 0,
+          "byRole": {
+            "Bartender": {
+              "hours": 7.25,
+              "laborCost": 122.52
+            }
+          }
         }
       }
     },
@@ -6401,6 +6443,20 @@
             "Front Desk": {
               "hours": 7.7,
               "laborCost": 169.4
+            }
+          }
+        },
+        "2026-12-03": {
+          "hours": 6.55,
+          "laborCost": 144.1,
+          "punches": 1,
+          "scheduledShifts": 0,
+          "lateMinutes": 0,
+          "noShow": 0,
+          "byRole": {
+            "Front Desk": {
+              "hours": 6.55,
+              "laborCost": 144.1
             }
           }
         }
@@ -7593,6 +7649,20 @@
               "laborCost": 106.67
             }
           }
+        },
+        "2026-12-03": {
+          "hours": 6.37,
+          "laborCost": 127.33,
+          "punches": 1,
+          "scheduledShifts": 0,
+          "lateMinutes": 0,
+          "noShow": 0,
+          "byRole": {
+            "Front Desk": {
+              "hours": 6.37,
+              "laborCost": 127.33
+            }
+          }
         }
       }
     },
@@ -8509,6 +8579,20 @@
               "laborCost": 100.38
             }
           }
+        },
+        "2026-12-03": {
+          "hours": 5.62,
+          "laborCost": 106.72,
+          "punches": 1,
+          "scheduledShifts": 0,
+          "lateMinutes": 0,
+          "noShow": 0,
+          "byRole": {
+            "Scoretech": {
+              "hours": 5.62,
+              "laborCost": 106.72
+            }
+          }
         }
       }
     },
@@ -8556,6 +8640,7 @@
       "name": "Amanda Siller",
       "roles": [
         "Bartender",
+        "Party Server",
         "Server"
       ],
       "wage": 16.9,
@@ -9525,6 +9610,20 @@
             "Server": {
               "hours": 5.55,
               "laborCost": 93.79
+            }
+          }
+        },
+        "2026-12-03": {
+          "hours": 5.15,
+          "laborCost": 87.03,
+          "punches": 1,
+          "scheduledShifts": 0,
+          "lateMinutes": 0,
+          "noShow": 0,
+          "byRole": {
+            "Party Server": {
+              "hours": 5.15,
+              "laborCost": 87.03
             }
           }
         }
@@ -10811,6 +10910,20 @@
               "laborCost": 152.0
             }
           }
+        },
+        "2026-12-03": {
+          "hours": 6.77,
+          "laborCost": 162.4,
+          "punches": 1,
+          "scheduledShifts": 0,
+          "lateMinutes": 0,
+          "noShow": 0,
+          "byRole": {
+            "Line": {
+              "hours": 6.77,
+              "laborCost": 162.4
+            }
+          }
         }
       }
     },
@@ -12076,6 +12189,20 @@
               "laborCost": 239.0
             }
           }
+        },
+        "2026-12-03": {
+          "hours": 8.15,
+          "laborCost": 244.5,
+          "punches": 2,
+          "scheduledShifts": 0,
+          "lateMinutes": 0,
+          "noShow": 0,
+          "byRole": {
+            "Kitchen Manager": {
+              "hours": 8.15,
+              "laborCost": 244.5
+            }
+          }
         }
       }
     },
@@ -13234,6 +13361,20 @@
             "Prep/Pizza": {
               "hours": 6.0,
               "laborCost": 144.0
+            }
+          }
+        },
+        "2026-12-03": {
+          "hours": 6.08,
+          "laborCost": 146.0,
+          "punches": 1,
+          "scheduledShifts": 0,
+          "lateMinutes": 0,
+          "noShow": 0,
+          "byRole": {
+            "Prep/Pizza": {
+              "hours": 6.08,
+              "laborCost": 146.0
             }
           }
         }
@@ -14408,20 +14549,6 @@
       "hiredAt": "2024-01-22T21:40:21+00:00",
       "active": true,
       "days": {
-        "2025-12-04": {
-          "hours": 7.0,
-          "laborCost": 154.0,
-          "punches": 1,
-          "scheduledShifts": 0,
-          "lateMinutes": 0,
-          "noShow": 0,
-          "byRole": {
-            "Maintenace": {
-              "hours": 7.0,
-              "laborCost": 154.0
-            }
-          }
-        },
         "2025-12-06": {
           "hours": 8.0,
           "laborCost": 176.0,
@@ -17207,6 +17334,29 @@
               "laborCost": 164.63
             }
           }
+        },
+        "2026-12-03": {
+          "hours": 6.48,
+          "laborCost": 142.63,
+          "punches": 1,
+          "scheduledShifts": 0,
+          "lateMinutes": 0,
+          "noShow": 0,
+          "byRole": {
+            "Mechanic": {
+              "hours": 6.48,
+              "laborCost": 142.63
+            }
+          }
+        },
+        "2025-12-04": {
+          "hours": 0.0,
+          "laborCost": 0.0,
+          "punches": 0,
+          "scheduledShifts": 1,
+          "lateMinutes": 0,
+          "noShow": 1,
+          "byRole": {}
         }
       }
     },
@@ -19704,6 +19854,20 @@
               "laborCost": 134.64
             }
           }
+        },
+        "2026-12-03": {
+          "hours": 6.85,
+          "laborCost": 115.76,
+          "punches": 1,
+          "scheduledShifts": 0,
+          "lateMinutes": 0,
+          "noShow": 0,
+          "byRole": {
+            "Bartender": {
+              "hours": 6.85,
+              "laborCost": 115.76
+            }
+          }
         }
       }
     },
@@ -20906,6 +21070,20 @@
               "laborCost": 159.17
             }
           }
+        },
+        "2026-12-03": {
+          "hours": 6.45,
+          "laborCost": 161.25,
+          "punches": 1,
+          "scheduledShifts": 0,
+          "lateMinutes": 0,
+          "noShow": 0,
+          "byRole": {
+            "Mechanic": {
+              "hours": 6.45,
+              "laborCost": 161.25
+            }
+          }
         }
       }
     },
@@ -20919,20 +21097,6 @@
       "hiredAt": "2024-01-22T21:40:24+00:00",
       "active": true,
       "days": {
-        "2025-12-04": {
-          "hours": 7.83,
-          "laborCost": 274.17,
-          "punches": 1,
-          "scheduledShifts": 0,
-          "lateMinutes": 0,
-          "noShow": 0,
-          "byRole": {
-            "Maintenace": {
-              "hours": 7.83,
-              "laborCost": 274.17
-            }
-          }
-        },
         "2025-12-05": {
           "hours": 8.13,
           "laborCost": 284.67,
@@ -24544,6 +24708,20 @@
               "laborCost": 283.5
             }
           }
+        },
+        "2026-12-03": {
+          "hours": 8.13,
+          "laborCost": 284.67,
+          "punches": 1,
+          "scheduledShifts": 0,
+          "lateMinutes": 0,
+          "noShow": 0,
+          "byRole": {
+            "Mechanic": {
+              "hours": 8.13,
+              "laborCost": 284.67
+            }
+          }
         }
       }
     },
@@ -24556,20 +24734,6 @@
       "hiredAt": "2024-01-22T21:40:24+00:00",
       "active": false,
       "days": {
-        "2025-12-04": {
-          "hours": 6.45,
-          "laborCost": 135.45,
-          "punches": 1,
-          "scheduledShifts": 0,
-          "lateMinutes": 0,
-          "noShow": 0,
-          "byRole": {
-            "Maintenace": {
-              "hours": 6.45,
-              "laborCost": 135.45
-            }
-          }
-        },
         "2025-12-05": {
           "hours": 6.28,
           "laborCost": 131.95,
@@ -25171,20 +25335,6 @@
       "hiredAt": "2024-01-22T21:40:24+00:00",
       "active": true,
       "days": {
-        "2025-12-04": {
-          "hours": 8.02,
-          "laborCost": 200.42,
-          "punches": 1,
-          "scheduledShifts": 0,
-          "lateMinutes": 0,
-          "noShow": 0,
-          "byRole": {
-            "Maintenace": {
-              "hours": 8.02,
-              "laborCost": 200.42
-            }
-          }
-        },
         "2025-12-05": {
           "hours": 8.18,
           "laborCost": 204.58,
@@ -32847,6 +32997,20 @@
               "laborCost": 57.52
             }
           }
+        },
+        "2026-12-03": {
+          "hours": 5.88,
+          "laborCost": 100.02,
+          "punches": 1,
+          "scheduledShifts": 0,
+          "lateMinutes": 0,
+          "noShow": 0,
+          "byRole": {
+            "Server": {
+              "hours": 5.88,
+              "laborCost": 100.02
+            }
+          }
         }
       }
     },
@@ -33584,6 +33748,20 @@
             "Bartender": {
               "hours": 5.47,
               "laborCost": 92.39
+            }
+          }
+        },
+        "2026-12-03": {
+          "hours": 6.08,
+          "laborCost": 102.81,
+          "punches": 1,
+          "scheduledShifts": 0,
+          "lateMinutes": 0,
+          "noShow": 0,
+          "byRole": {
+            "Bartender": {
+              "hours": 6.08,
+              "laborCost": 102.81
             }
           }
         }
@@ -36649,6 +36827,20 @@
               "laborCost": 106.72
             }
           }
+        },
+        "2026-12-03": {
+          "hours": 6.5,
+          "laborCost": 123.5,
+          "punches": 1,
+          "scheduledShifts": 0,
+          "lateMinutes": 0,
+          "noShow": 0,
+          "byRole": {
+            "Scoretech": {
+              "hours": 6.5,
+              "laborCost": 123.5
+            }
+          }
         }
       }
     },
@@ -37330,12 +37522,27 @@
               "laborCost": 98.86
             }
           }
+        },
+        "2026-12-03": {
+          "hours": 5.15,
+          "laborCost": 87.03,
+          "punches": 1,
+          "scheduledShifts": 0,
+          "lateMinutes": 0,
+          "noShow": 0,
+          "byRole": {
+            "Party Server": {
+              "hours": 5.15,
+              "laborCost": 87.03
+            }
+          }
         }
       }
     },
     "9613514": {
       "name": "Cristopher Bahena",
       "roles": [
+        "Dish/Prep",
         "Front Desk",
         "Scoretech"
       ],
@@ -38068,6 +38275,20 @@
             "Scoretech": {
               "hours": 5.3,
               "laborCost": 95.4
+            }
+          }
+        },
+        "2026-12-03": {
+          "hours": 5.08,
+          "laborCost": 91.5,
+          "punches": 1,
+          "scheduledShifts": 0,
+          "lateMinutes": 0,
+          "noShow": 0,
+          "byRole": {
+            "Dish/Prep": {
+              "hours": 5.08,
+              "laborCost": 91.5
             }
           }
         }
@@ -39027,6 +39248,20 @@
             "Scoretech": {
               "hours": 5.85,
               "laborCost": 105.3
+            }
+          }
+        },
+        "2026-12-03": {
+          "hours": 5.68,
+          "laborCost": 102.3,
+          "punches": 1,
+          "scheduledShifts": 0,
+          "lateMinutes": 0,
+          "noShow": 0,
+          "byRole": {
+            "Scoretech": {
+              "hours": 5.68,
+              "laborCost": 102.3
             }
           }
         }
@@ -43933,6 +44168,20 @@
               "laborCost": 137.47
             }
           }
+        },
+        "2026-12-03": {
+          "hours": 5.75,
+          "laborCost": 135.12,
+          "punches": 1,
+          "scheduledShifts": 0,
+          "lateMinutes": 0,
+          "noShow": 0,
+          "byRole": {
+            "Janitorial": {
+              "hours": 5.75,
+              "laborCost": 135.12
+            }
+          }
         }
       }
     },
@@ -44967,6 +45216,20 @@
             "Bartender": {
               "hours": 5.5,
               "laborCost": 92.95
+            }
+          }
+        },
+        "2026-12-03": {
+          "hours": 5.92,
+          "laborCost": 99.99,
+          "punches": 1,
+          "scheduledShifts": 0,
+          "lateMinutes": 0,
+          "noShow": 0,
+          "byRole": {
+            "Server": {
+              "hours": 5.92,
+              "laborCost": 99.99
             }
           }
         }
@@ -46363,6 +46626,20 @@
               "laborCost": 75.77
             }
           }
+        },
+        "2026-12-03": {
+          "hours": 5.77,
+          "laborCost": 97.46,
+          "punches": 1,
+          "scheduledShifts": 0,
+          "lateMinutes": 0,
+          "noShow": 0,
+          "byRole": {
+            "Cafe Front": {
+              "hours": 5.77,
+              "laborCost": 97.46
+            }
+          }
         }
       }
     },
@@ -47491,6 +47768,20 @@
             "Line": {
               "hours": 6.07,
               "laborCost": 133.47
+            }
+          }
+        },
+        "2026-12-03": {
+          "hours": 6.18,
+          "laborCost": 136.03,
+          "punches": 1,
+          "scheduledShifts": 0,
+          "lateMinutes": 0,
+          "noShow": 0,
+          "byRole": {
+            "Line": {
+              "hours": 6.18,
+              "laborCost": 136.03
             }
           }
         }
@@ -49282,6 +49573,20 @@
             "Cafe Front": {
               "hours": 5.03,
               "laborCost": 85.06
+            }
+          }
+        },
+        "2026-12-03": {
+          "hours": 5.22,
+          "laborCost": 88.16,
+          "punches": 1,
+          "scheduledShifts": 0,
+          "lateMinutes": 0,
+          "noShow": 0,
+          "byRole": {
+            "Cafe Front": {
+              "hours": 5.22,
+              "laborCost": 88.16
             }
           }
         }
