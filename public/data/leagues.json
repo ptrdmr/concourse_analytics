@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-06T04:37:15.031578",
-  "dataThrough": "2026-12-04",
+  "generatedAt": "2026-12-07T04:37:13.944850",
+  "dataThrough": "2026-12-06",
   "combined": [
     {
       "date": "2024-01-21",
@@ -18133,6 +18133,33 @@
       "quantity": 9.0,
       "payments": 9,
       "firstSlot": 21
+    },
+    {
+      "date": "2026-12-06",
+      "league": "Bowling 4 $'s",
+      "kind": "lineage",
+      "revenue": 1349.0,
+      "quantity": 71.0,
+      "payments": 71,
+      "firstSlot": 37
+    },
+    {
+      "date": "2026-12-06",
+      "league": "Bowling 4 $'s",
+      "kind": "prizeFund",
+      "revenue": 1065.0,
+      "quantity": 71.0,
+      "payments": 71,
+      "firstSlot": 37
+    },
+    {
+      "date": "2026-12-06",
+      "league": "Vegas or Bust",
+      "kind": "prizeFundGeneral",
+      "revenue": 16.0,
+      "quantity": 1.0,
+      "payments": 1,
+      "firstSlot": 38
     }
   ],
   "voids": [
@@ -20585,6 +20612,34 @@
       "kind": "prizeFundGeneral",
       "count": 0.0,
       "value": 50.0
+    },
+    {
+      "date": "2026-12-06",
+      "league": "Bowling 4 $'s",
+      "kind": "lineage",
+      "count": 0.0,
+      "value": 76.0
+    },
+    {
+      "date": "2026-12-06",
+      "league": "Bowling 4 $'s",
+      "kind": "prizeFund",
+      "count": 0.0,
+      "value": 60.0
+    },
+    {
+      "date": "2026-12-06",
+      "league": "Silver Striking Seniors",
+      "kind": "lineage",
+      "count": 0.0,
+      "value": 52.0
+    },
+    {
+      "date": "2026-12-06",
+      "league": "Silver Striking Seniors",
+      "kind": "prizeFund",
+      "count": 0.0,
+      "value": 32.0
     }
   ]
 }
