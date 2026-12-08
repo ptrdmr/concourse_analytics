@@ -1,5 +1,5 @@
 {
-  "pulledAt": "2026-12-07T04:36:04",
+  "pulledAt": "2026-12-08T04:36:02",
   "reservations": [
     {
       "id": 37008,
@@ -10839,7 +10839,8 @@
       "transactionId": null,
       "title": "NO RESERVATIONS",
       "parentId": 40899,
-      "txnIds": []
+      "txnIds": [],
+      "goneAt": "2026-12-08"
     },
     {
       "id": 40917,
@@ -10851,7 +10852,8 @@
       "transactionId": null,
       "title": "NO RESERVATIONS",
       "parentId": 40899,
-      "txnIds": []
+      "txnIds": [],
+      "goneAt": "2026-12-08"
     },
     {
       "id": 40918,
@@ -10939,7 +10941,8 @@
       "transactionId": null,
       "title": "NO RESERVATIONS",
       "parentId": 40899,
-      "txnIds": []
+      "txnIds": [],
+      "goneAt": "2026-12-08"
     },
     {
       "id": 40925,
@@ -13269,7 +13272,8 @@
       "parentId": null,
       "txnIds": [
         827142,
-        827143
+        827143,
+        871545
       ]
     },
     {
@@ -17726,7 +17730,8 @@
       "transactionId": null,
       "title": "New Reservation",
       "parentId": 41554,
-      "txnIds": []
+      "txnIds": [],
+      "goneAt": "2026-12-08"
     },
     {
       "id": 41557,
@@ -17738,7 +17743,8 @@
       "transactionId": null,
       "title": "New Reservation",
       "parentId": 41554,
-      "txnIds": []
+      "txnIds": [],
+      "goneAt": "2026-12-08"
     },
     {
       "id": 41558,
@@ -17750,7 +17756,8 @@
       "transactionId": null,
       "title": "New Reservation",
       "parentId": 41554,
-      "txnIds": []
+      "txnIds": [],
+      "goneAt": "2026-12-08"
     },
     {
       "id": 41559,
@@ -17762,7 +17769,8 @@
       "transactionId": null,
       "title": "New Reservation",
       "parentId": 41554,
-      "txnIds": []
+      "txnIds": [],
+      "goneAt": "2026-12-08"
     },
     {
       "id": 41560,
@@ -30506,7 +30514,8 @@
       "transactionId": null,
       "title": "Supercharge - Elizabeth Noland",
       "parentId": null,
-      "txnIds": []
+      "txnIds": [],
+      "goneAt": "2026-12-08"
     },
     {
       "id": 42869,
@@ -30518,19 +30527,23 @@
       "transactionId": null,
       "title": "Strike Zone - Jose Barba",
       "parentId": null,
-      "txnIds": []
+      "txnIds": [],
+      "goneAt": "2026-12-08"
     },
     {
       "id": 42870,
       "created": "2026-11-18T15:00:32",
       "event": "2026-12-18",
       "statusId": 2,
-      "type": "Undefined",
-      "accountId": null,
-      "transactionId": null,
-      "title": "Strike Zone - Robyn Polujancewicz",
+      "type": "Strikezone 4 Lane Suite",
+      "accountId": 12938,
+      "transactionId": 871576,
+      "title": "Infinity Solar",
       "parentId": null,
-      "txnIds": []
+      "txnIds": [
+        871575,
+        871576
+      ]
     },
     {
       "id": 42871,
@@ -31454,7 +31467,8 @@
       "transactionId": null,
       "title": "Strike zone - Schools First",
       "parentId": null,
-      "txnIds": []
+      "txnIds": [],
+      "goneAt": "2026-12-08"
     },
     {
       "id": 42946,
@@ -32223,14 +32237,17 @@
     {
       "id": 43002,
       "created": "2026-11-27T13:39:40",
-      "event": "2026-12-20",
+      "event": "2027-01-09",
       "statusId": 2,
-      "type": "Undefined",
-      "accountId": null,
-      "transactionId": null,
-      "title": "New Dimension General - Dawn",
+      "type": "Powerhouse 12 Lane Suite",
+      "accountId": 12932,
+      "transactionId": 871549,
+      "title": "New Dimension General",
       "parentId": null,
-      "txnIds": []
+      "txnIds": [
+        871548,
+        871549
+      ]
     },
     {
       "id": 43003,
@@ -32959,7 +32976,8 @@
       "transactionId": null,
       "title": "JENNA HARRIS",
       "parentId": null,
-      "txnIds": []
+      "txnIds": [],
+      "goneAt": "2026-12-08"
     },
     {
       "id": 43054,
@@ -33475,7 +33493,7 @@
       "id": 43094,
       "created": "2026-12-02T09:33:25",
       "event": "2026-12-11",
-      "statusId": 0,
+      "statusId": 2,
       "type": "Online Reservations",
       "accountId": 12880,
       "transactionId": 868791,
@@ -33526,7 +33544,8 @@
       "transactionId": null,
       "title": "Lane Reservation - Zay Soe",
       "parentId": null,
-      "txnIds": []
+      "txnIds": [],
+      "goneAt": "2026-12-08"
     },
     {
       "id": 43098,
@@ -33538,7 +33557,8 @@
       "transactionId": null,
       "title": "Supercharge - Jojo Lee",
       "parentId": null,
-      "txnIds": []
+      "txnIds": [],
+      "goneAt": "2026-12-08"
     },
     {
       "id": 43099,
@@ -33709,7 +33729,7 @@
       "id": 43112,
       "created": "2026-12-03T09:17:50",
       "event": "2026-12-12",
-      "statusId": 0,
+      "statusId": 2,
       "type": "Online Reservations",
       "accountId": 12890,
       "transactionId": 869284,
@@ -34656,7 +34676,7 @@
       "id": 43194,
       "created": "2026-12-04T15:37:26",
       "event": "2026-12-21",
-      "statusId": 0,
+      "statusId": 2,
       "type": "Online Reservations",
       "accountId": 12913,
       "transactionId": 869977,
@@ -35007,7 +35027,8 @@
       "transactionId": null,
       "title": "New Reservation",
       "parentId": null,
-      "txnIds": []
+      "txnIds": [],
+      "goneAt": "2026-12-08"
     },
     {
       "id": 43222,
@@ -35134,7 +35155,7 @@
       "created": "2026-12-06T11:02:57",
       "event": "2026-12-12",
       "statusId": 2,
-      "type": "Adult Party",
+      "type": "Undefined",
       "accountId": null,
       "transactionId": null,
       "title": "New Reservation",
@@ -35146,7 +35167,7 @@
       "created": "2026-12-06T11:03:03",
       "event": "2026-12-12",
       "statusId": 2,
-      "type": "Adult Party",
+      "type": "Undefined",
       "accountId": null,
       "transactionId": null,
       "title": "New Reservation",
@@ -35256,7 +35277,7 @@
       "id": 43243,
       "created": "2026-12-06T17:47:40",
       "event": "2026-12-13",
-      "statusId": 0,
+      "statusId": 2,
       "type": "Online Reservations",
       "accountId": 12926,
       "transactionId": 871307,
@@ -35280,6 +35301,447 @@
       "txnIds": [
         871478,
         871479
+      ]
+    },
+    {
+      "id": 43245,
+      "created": "2026-12-07T10:11:49",
+      "event": "2026-12-18",
+      "statusId": 0,
+      "type": "Online Reservations",
+      "accountId": 12928,
+      "transactionId": 871540,
+      "title": "Roxanne Taylor",
+      "parentId": null,
+      "txnIds": [
+        871539,
+        871540
+      ]
+    },
+    {
+      "id": 43246,
+      "created": "2026-12-07T10:13:49",
+      "event": "2026-12-19",
+      "statusId": 0,
+      "type": "Online Reservations",
+      "accountId": 12929,
+      "transactionId": 871542,
+      "title": "Jamie Picco",
+      "parentId": null,
+      "txnIds": [
+        871541,
+        871542
+      ]
+    },
+    {
+      "id": 43247,
+      "created": "2026-12-07T11:19:49",
+      "event": "2026-12-11",
+      "statusId": 2,
+      "type": "Online Reservations",
+      "accountId": 12930,
+      "transactionId": 871544,
+      "title": "Angie Takao",
+      "parentId": null,
+      "txnIds": [
+        871543,
+        871544
+      ]
+    },
+    {
+      "id": 43248,
+      "created": "2026-12-07T11:59:00",
+      "event": "2026-12-18",
+      "statusId": 2,
+      "type": "Undefined",
+      "accountId": null,
+      "transactionId": null,
+      "title": "New Reservation",
+      "parentId": null,
+      "txnIds": []
+    },
+    {
+      "id": 43249,
+      "created": "2026-12-07T11:59:17",
+      "event": "2026-12-18",
+      "statusId": 2,
+      "type": "Undefined",
+      "accountId": null,
+      "transactionId": null,
+      "title": "New Reservation",
+      "parentId": null,
+      "txnIds": []
+    },
+    {
+      "id": 43250,
+      "created": "2026-12-07T12:00:06",
+      "event": "2026-12-18",
+      "statusId": 2,
+      "type": "Undefined",
+      "accountId": null,
+      "transactionId": null,
+      "title": "New Reservation",
+      "parentId": null,
+      "txnIds": []
+    },
+    {
+      "id": 43251,
+      "created": "2026-12-07T12:00:24",
+      "event": "2026-12-18",
+      "statusId": 2,
+      "type": "Undefined",
+      "accountId": null,
+      "transactionId": null,
+      "title": "New Reservation",
+      "parentId": null,
+      "txnIds": []
+    },
+    {
+      "id": 43252,
+      "created": "2026-12-07T12:00:42",
+      "event": "2026-12-18",
+      "statusId": 2,
+      "type": "Undefined",
+      "accountId": null,
+      "transactionId": null,
+      "title": "New Reservation",
+      "parentId": null,
+      "txnIds": []
+    },
+    {
+      "id": 43253,
+      "created": "2026-12-07T12:04:28",
+      "event": "2026-12-19",
+      "statusId": 2,
+      "type": "Undefined",
+      "accountId": null,
+      "transactionId": null,
+      "title": "New Reservation",
+      "parentId": null,
+      "txnIds": []
+    },
+    {
+      "id": 43254,
+      "created": "2026-12-07T12:52:08",
+      "event": "2026-12-16",
+      "statusId": 2,
+      "type": "Undefined",
+      "accountId": null,
+      "transactionId": null,
+      "title": "New Reservation",
+      "parentId": null,
+      "txnIds": []
+    },
+    {
+      "id": 43255,
+      "created": "2026-12-07T12:52:37",
+      "event": "2026-12-17",
+      "statusId": 2,
+      "type": "Undefined",
+      "accountId": null,
+      "transactionId": null,
+      "title": "New Reservation",
+      "parentId": null,
+      "txnIds": []
+    },
+    {
+      "id": 43256,
+      "created": "2026-12-07T12:52:56",
+      "event": "2026-12-17",
+      "statusId": 2,
+      "type": "Undefined",
+      "accountId": null,
+      "transactionId": null,
+      "title": "New Reservation",
+      "parentId": null,
+      "txnIds": []
+    },
+    {
+      "id": 43257,
+      "created": "2026-12-07T12:53:07",
+      "event": "2026-12-18",
+      "statusId": 2,
+      "type": "Undefined",
+      "accountId": null,
+      "transactionId": null,
+      "title": "New Reservation",
+      "parentId": null,
+      "txnIds": []
+    },
+    {
+      "id": 43258,
+      "created": "2026-12-07T12:53:25",
+      "event": "2026-12-19",
+      "statusId": 2,
+      "type": "Undefined",
+      "accountId": null,
+      "transactionId": null,
+      "title": "New Reservation",
+      "parentId": null,
+      "txnIds": []
+    },
+    {
+      "id": 43259,
+      "created": "2026-12-07T13:36:51",
+      "event": "2026-12-13",
+      "statusId": 0,
+      "type": "Online Reservations",
+      "accountId": 12931,
+      "transactionId": 871547,
+      "title": "Nicole Jackson",
+      "parentId": null,
+      "txnIds": [
+        871546,
+        871547
+      ]
+    },
+    {
+      "id": 43260,
+      "created": "2026-12-07T13:55:11",
+      "event": "2027-01-09",
+      "statusId": 2,
+      "type": "Undefined",
+      "accountId": null,
+      "transactionId": null,
+      "title": "New Reservation",
+      "parentId": null,
+      "txnIds": []
+    },
+    {
+      "id": 43261,
+      "created": "2026-12-07T13:55:23",
+      "event": "2027-01-09",
+      "statusId": 2,
+      "type": "Undefined",
+      "accountId": null,
+      "transactionId": null,
+      "title": "New Reservation",
+      "parentId": null,
+      "txnIds": []
+    },
+    {
+      "id": 43262,
+      "created": "2026-12-07T14:19:51",
+      "event": "2026-12-11",
+      "statusId": 0,
+      "type": "summer party builder",
+      "accountId": 12933,
+      "transactionId": 871551,
+      "title": "Ron Mandley",
+      "parentId": null,
+      "txnIds": [
+        871550,
+        871551
+      ]
+    },
+    {
+      "id": 43263,
+      "created": "2026-12-07T14:20:51",
+      "event": "2026-12-07",
+      "statusId": 2,
+      "type": "Online Reservations",
+      "accountId": 12934,
+      "transactionId": 871553,
+      "title": "Glenna Stomackin",
+      "parentId": null,
+      "txnIds": [
+        871552,
+        871553
+      ]
+    },
+    {
+      "id": 43264,
+      "created": "2026-12-07T15:31:07",
+      "event": "2026-12-21",
+      "statusId": 2,
+      "type": "Strikezone 4 Lane Suite",
+      "accountId": 12935,
+      "transactionId": 871555,
+      "title": "LEHA",
+      "parentId": null,
+      "txnIds": [
+        871554,
+        871555
+      ]
+    },
+    {
+      "id": 43265,
+      "created": "2026-12-07T15:33:15",
+      "event": "2026-12-21",
+      "statusId": 2,
+      "type": "Undefined",
+      "accountId": null,
+      "transactionId": null,
+      "title": "New Reservation",
+      "parentId": null,
+      "txnIds": []
+    },
+    {
+      "id": 43266,
+      "created": "2026-12-07T15:33:23",
+      "event": "2026-12-21",
+      "statusId": 2,
+      "type": "Undefined",
+      "accountId": null,
+      "transactionId": null,
+      "title": "New Reservation",
+      "parentId": null,
+      "txnIds": []
+    },
+    {
+      "id": 43267,
+      "created": "2026-12-07T15:34:00",
+      "event": "2026-12-13",
+      "statusId": 2,
+      "type": "Undefined",
+      "accountId": null,
+      "transactionId": null,
+      "title": "New Reservation",
+      "parentId": null,
+      "txnIds": []
+    },
+    {
+      "id": 43268,
+      "created": "2026-12-07T15:34:09",
+      "event": "2026-12-13",
+      "statusId": 2,
+      "type": "Undefined",
+      "accountId": null,
+      "transactionId": null,
+      "title": "New Reservation",
+      "parentId": null,
+      "txnIds": []
+    },
+    {
+      "id": 43269,
+      "created": "2026-12-07T15:42:53",
+      "event": "2026-12-26",
+      "statusId": 0,
+      "type": "Online Reservations",
+      "accountId": 12936,
+      "transactionId": 871557,
+      "title": "Ana Bergner",
+      "parentId": null,
+      "txnIds": [
+        871556,
+        871557
+      ]
+    },
+    {
+      "id": 43270,
+      "created": "2026-12-07T15:57:40",
+      "event": "2027-01-18",
+      "statusId": 2,
+      "type": "Undefined",
+      "accountId": null,
+      "transactionId": null,
+      "title": "New Reservation",
+      "parentId": 41555,
+      "txnIds": []
+    },
+    {
+      "id": 43271,
+      "created": "2026-12-07T15:57:40",
+      "event": "2027-01-25",
+      "statusId": 2,
+      "type": "Undefined",
+      "accountId": null,
+      "transactionId": null,
+      "title": "New Reservation",
+      "parentId": 41555,
+      "txnIds": []
+    },
+    {
+      "id": 43272,
+      "created": "2026-12-07T15:57:40",
+      "event": "2027-02-01",
+      "statusId": 2,
+      "type": "Undefined",
+      "accountId": null,
+      "transactionId": null,
+      "title": "New Reservation",
+      "parentId": 41555,
+      "txnIds": []
+    },
+    {
+      "id": 43273,
+      "created": "2026-12-07T15:57:40",
+      "event": "2027-02-08",
+      "statusId": 2,
+      "type": "Undefined",
+      "accountId": null,
+      "transactionId": null,
+      "title": "New Reservation",
+      "parentId": 41555,
+      "txnIds": []
+    },
+    {
+      "id": 43276,
+      "created": "2026-12-07T16:27:52",
+      "event": "2026-12-15",
+      "statusId": 0,
+      "type": "Online Reservations",
+      "accountId": 12937,
+      "transactionId": 871572,
+      "title": "Carissa Casolari",
+      "parentId": null,
+      "txnIds": [
+        871571,
+        871572
+      ]
+    },
+    {
+      "id": 43277,
+      "created": "2026-12-07T16:55:03",
+      "event": "2026-12-14",
+      "statusId": 2,
+      "type": "Adult Party",
+      "accountId": null,
+      "transactionId": null,
+      "title": "New Reservation",
+      "parentId": null,
+      "txnIds": []
+    },
+    {
+      "id": 43278,
+      "created": "2026-12-07T17:44:57",
+      "event": "2026-12-07",
+      "statusId": 2,
+      "type": "Adult Party",
+      "accountId": 12939,
+      "transactionId": 871593,
+      "title": "Canyon wrestling payment",
+      "parentId": null,
+      "txnIds": [
+        871592,
+        871593
+      ]
+    },
+    {
+      "id": 43279,
+      "created": "2026-12-07T18:49:53",
+      "event": "2026-12-15",
+      "statusId": 2,
+      "type": "Make-up/Pre-Bowl",
+      "accountId": null,
+      "transactionId": null,
+      "title": "TM 2 MNO INEZ GARIBAY",
+      "parentId": null,
+      "txnIds": []
+    },
+    {
+      "id": 43280,
+      "created": "2026-12-07T23:06:56",
+      "event": "2026-12-12",
+      "statusId": 0,
+      "type": "Online Reservations",
+      "accountId": 12940,
+      "transactionId": 871749,
+      "title": "Guadalupe Cesena",
+      "parentId": null,
+      "txnIds": [
+        871748,
+        871749
       ]
     }
   ],
@@ -151350,6 +151812,139 @@
       "at": "2026-12-06T20:27:22",
       "amount": -1121.24,
       "txnId": 871479
+    },
+    {
+      "id": 39167,
+      "accountId": 12928,
+      "at": "2026-12-07T10:11:50",
+      "amount": 306.94,
+      "txnId": 871539
+    },
+    {
+      "id": 39168,
+      "accountId": 12929,
+      "at": "2026-12-07T10:13:50",
+      "amount": 306.94,
+      "txnId": 871541
+    },
+    {
+      "id": 39169,
+      "accountId": 12930,
+      "at": "2026-12-07T11:19:51",
+      "amount": 367.71,
+      "txnId": 871543
+    },
+    {
+      "id": 39170,
+      "accountId": 12094,
+      "at": "2026-12-07T11:44:27",
+      "amount": 10210.56,
+      "txnId": 871545
+    },
+    {
+      "id": 39171,
+      "accountId": 12931,
+      "at": "2026-12-07T13:36:52",
+      "amount": 166.86,
+      "txnId": 871546
+    },
+    {
+      "id": 39172,
+      "accountId": 12932,
+      "at": "2026-12-07T13:54:03",
+      "amount": 3996.0,
+      "txnId": 871548
+    },
+    {
+      "id": 39173,
+      "accountId": 12933,
+      "at": "2026-12-07T14:19:52",
+      "amount": 971.35,
+      "txnId": 871550
+    },
+    {
+      "id": 39174,
+      "accountId": 12934,
+      "at": "2026-12-07T14:20:52",
+      "amount": 139.05,
+      "txnId": 871552
+    },
+    {
+      "id": 39175,
+      "accountId": 12935,
+      "at": "2026-12-07T15:32:50",
+      "amount": 900.0,
+      "txnId": 871554
+    },
+    {
+      "id": 39176,
+      "accountId": 12936,
+      "at": "2026-12-07T15:42:54",
+      "amount": 460.41,
+      "txnId": 871556
+    },
+    {
+      "id": 39177,
+      "accountId": 12445,
+      "at": "2026-12-07T16:22:57",
+      "amount": -2406.9,
+      "txnId": 871593
+    },
+    {
+      "id": 39178,
+      "accountId": 12937,
+      "at": "2026-12-07T16:27:54",
+      "amount": 305.91,
+      "txnId": 871571
+    },
+    {
+      "id": 39179,
+      "accountId": 12938,
+      "at": "2026-12-07T16:36:05",
+      "amount": 1100.0,
+      "txnId": 871575
+    },
+    {
+      "id": 39180,
+      "accountId": 12939,
+      "at": "2026-12-07T17:45:24",
+      "amount": 388.72,
+      "txnId": 871592
+    },
+    {
+      "id": 39181,
+      "accountId": 12939,
+      "at": "2026-12-07T17:45:41",
+      "amount": -388.72,
+      "txnId": 871593
+    },
+    {
+      "id": 39182,
+      "accountId": 12934,
+      "at": "2026-12-07T19:41:51",
+      "amount": -139.05,
+      "txnId": 871553
+    },
+    {
+      "id": 39183,
+      "accountId": 12940,
+      "at": "2026-12-07T23:06:58",
+      "amount": 203.94,
+      "txnId": 871748
+    },
+    {
+      "id": 39184,
+      "accountId": 1,
+      "at": "2026-12-08T03:53:06",
+      "amount": -4.0,
+      "txnId": 871635
+    },
+    {
+      "id": 39185,
+      "accountId": 1,
+      "at": "2026-12-08T03:53:07",
+      "amount": -10.78,
+      "txnId": 871663
     }
   ],
   "accounts": [
@@ -194591,6 +195186,71 @@
     {
       "id": 12927,
       "name": "jax 2026-2nd",
+      "collection": "Event"
+    },
+    {
+      "id": 12928,
+      "name": "12/18/2026 Roxanne Taylor",
+      "collection": "Event"
+    },
+    {
+      "id": 12929,
+      "name": "12/19/2026 Jamie Picco",
+      "collection": "Event"
+    },
+    {
+      "id": 12930,
+      "name": "12/11/2026 Angie Takao",
+      "collection": "Event"
+    },
+    {
+      "id": 12931,
+      "name": "12/13/2026 Nicole Jackson",
+      "collection": "Event"
+    },
+    {
+      "id": 12932,
+      "name": "New Dimension General 12.20.26",
+      "collection": "VIP Suites"
+    },
+    {
+      "id": 12933,
+      "name": "12/11/2026 Ron Mandley",
+      "collection": "Event"
+    },
+    {
+      "id": 12934,
+      "name": "12/7/2026 Glenna Stomackin",
+      "collection": "Event"
+    },
+    {
+      "id": 12935,
+      "name": "LEHA 12-21-26",
+      "collection": "VIP Suites"
+    },
+    {
+      "id": 12936,
+      "name": "12/26/2026 Ana Bergner",
+      "collection": "Event"
+    },
+    {
+      "id": 12937,
+      "name": "12/15/2026 Carissa Casolari",
+      "collection": "Event"
+    },
+    {
+      "id": 12938,
+      "name": "Infinity Solar 12-18-26",
+      "collection": "VIP Suites"
+    },
+    {
+      "id": 12939,
+      "name": "canyon wrestling 2nd",
+      "collection": "Supercharge"
+    },
+    {
+      "id": 12940,
+      "name": "12/12/2026 Guadalupe Cesena",
       "collection": "Event"
     }
   ]
