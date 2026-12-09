@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-08T04:37:12.474639",
-  "dataThrough": "2026-12-07",
+  "generatedAt": "2026-12-09T04:37:12.232332",
+  "dataThrough": "2026-12-08",
   "combined": [
     {
       "date": "2024-01-21",
@@ -18187,6 +18187,69 @@
       "quantity": 1.0,
       "payments": 1,
       "firstSlot": 40
+    },
+    {
+      "date": "2026-12-08",
+      "league": "Pins and Needles",
+      "kind": "lineage",
+      "revenue": 52.0,
+      "quantity": 4.0,
+      "payments": 4,
+      "firstSlot": 24
+    },
+    {
+      "date": "2026-12-08",
+      "league": "Pins and Needles",
+      "kind": "prizeFund",
+      "revenue": 28.0,
+      "quantity": 4.0,
+      "payments": 4,
+      "firstSlot": 24
+    },
+    {
+      "date": "2026-12-08",
+      "league": "Silver Striking Seniors",
+      "kind": "lineage",
+      "revenue": 78.0,
+      "quantity": 6.0,
+      "payments": 6,
+      "firstSlot": 24
+    },
+    {
+      "date": "2026-12-08",
+      "league": "Silver Striking Seniors",
+      "kind": "prizeFund",
+      "revenue": 48.0,
+      "quantity": 6.0,
+      "payments": 6,
+      "firstSlot": 24
+    },
+    {
+      "date": "2026-12-08",
+      "league": "Vegas or Bust",
+      "kind": "lineage",
+      "revenue": 1216.0,
+      "quantity": 64.0,
+      "payments": 64,
+      "firstSlot": 36
+    },
+    {
+      "date": "2026-12-08",
+      "league": "Vegas or Bust",
+      "kind": "prizeFund",
+      "revenue": 832.0,
+      "quantity": 64.0,
+      "payments": 64,
+      "firstSlot": 36
+    },
+    {
+      "date": "2026-12-08",
+      "league": "Vegas or Bust",
+      "kind": "prizeFundGeneral",
+      "revenue": 1183.0,
+      "quantity": 41.0,
+      "payments": 41,
+      "firstSlot": 36
     }
   ],
   "voids": [
@@ -20667,6 +20730,27 @@
       "kind": "prizeFund",
       "count": 0.0,
       "value": 32.0
+    },
+    {
+      "date": "2026-12-08",
+      "league": "Vegas or Bust",
+      "kind": "lineage",
+      "count": 2.0,
+      "value": 38.0
+    },
+    {
+      "date": "2026-12-08",
+      "league": "Vegas or Bust",
+      "kind": "prizeFund",
+      "count": 2.0,
+      "value": 26.0
+    },
+    {
+      "date": "2026-12-08",
+      "league": "Vegas or Bust",
+      "kind": "prizeFundGeneral",
+      "count": 2.0,
+      "value": 52.0
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "pulledAt": "2026-12-08T04:36:02",
+  "pulledAt": "2026-12-09T04:36:02",
   "reservations": [
     {
       "id": 37008,
@@ -21505,12 +21505,12 @@
     {
       "id": 42065,
       "created": "2026-10-14T14:30:14",
-      "event": "2026-12-16",
+      "event": "2026-12-17",
       "statusId": 2,
       "type": "Strikezone 4 Lane Suite",
       "accountId": 12409,
       "transactionId": 845556,
-      "title": "Amanda Gandara",
+      "title": "Atlas Copco Rental",
       "parentId": null,
       "txnIds": [
         845555,
@@ -26463,7 +26463,8 @@
       "parentId": null,
       "txnIds": [
         855091,
-        855093
+        855093,
+        871779
       ]
     },
     {
@@ -27168,7 +27169,7 @@
       "type": "Supercharge",
       "accountId": 12761,
       "transactionId": 862824,
-      "title": "Jill Shaffer",
+      "title": "Fullerton City Football Club",
       "parentId": null,
       "txnIds": [
         862823,
@@ -32925,8 +32926,8 @@
       "id": 43050,
       "created": "2026-11-30T11:51:51",
       "event": "2026-12-11",
-      "statusId": 0,
-      "type": "summer party builder",
+      "statusId": 2,
+      "type": "Pair and Spair",
       "accountId": 12867,
       "transactionId": 868138,
       "title": "Roberto Pineda",
@@ -33855,7 +33856,7 @@
       "id": 43121,
       "created": "2026-12-03T14:08:53",
       "event": "2026-12-17",
-      "statusId": 0,
+      "statusId": 2,
       "type": "Online Reservations",
       "accountId": 12895,
       "transactionId": 869364,
@@ -35184,7 +35185,8 @@
       "transactionId": null,
       "title": "New Reservation",
       "parentId": null,
-      "txnIds": []
+      "txnIds": [],
+      "goneAt": "2026-12-09"
     },
     {
       "id": 43236,
@@ -35307,7 +35309,7 @@
       "id": 43245,
       "created": "2026-12-07T10:11:49",
       "event": "2026-12-18",
-      "statusId": 0,
+      "statusId": 2,
       "type": "Online Reservations",
       "accountId": 12928,
       "transactionId": 871540,
@@ -35430,7 +35432,8 @@
       "transactionId": null,
       "title": "New Reservation",
       "parentId": null,
-      "txnIds": []
+      "txnIds": [],
+      "goneAt": "2026-12-09"
     },
     {
       "id": 43255,
@@ -35484,7 +35487,7 @@
       "id": 43259,
       "created": "2026-12-07T13:36:51",
       "event": "2026-12-13",
-      "statusId": 0,
+      "statusId": 2,
       "type": "Online Reservations",
       "accountId": 12931,
       "transactionId": 871547,
@@ -35523,8 +35526,8 @@
       "id": 43262,
       "created": "2026-12-07T14:19:51",
       "event": "2026-12-11",
-      "statusId": 0,
-      "type": "summer party builder",
+      "statusId": 2,
+      "type": "Pair and Spair",
       "accountId": 12933,
       "transactionId": 871551,
       "title": "Ron Mandley",
@@ -35742,6 +35745,344 @@
       "txnIds": [
         871748,
         871749
+      ]
+    },
+    {
+      "id": 43281,
+      "created": "2026-12-08T08:17:10",
+      "event": "2026-12-18",
+      "statusId": 0,
+      "type": "Online Reservations",
+      "accountId": 12941,
+      "transactionId": 871751,
+      "title": "Hector Galvez",
+      "parentId": null,
+      "txnIds": [
+        871750,
+        871751
+      ]
+    },
+    {
+      "id": 43282,
+      "created": "2026-12-08T10:31:11",
+      "event": "2026-12-18",
+      "statusId": 0,
+      "type": "Online Reservations",
+      "accountId": 12942,
+      "transactionId": 871755,
+      "title": "Luke Davison",
+      "parentId": null,
+      "txnIds": [
+        871754,
+        871755
+      ]
+    },
+    {
+      "id": 43283,
+      "created": "2026-12-08T10:34:11",
+      "event": "2026-12-11",
+      "statusId": 0,
+      "type": "Online Reservations",
+      "accountId": 12943,
+      "transactionId": 871759,
+      "title": "Clarissa Simental",
+      "parentId": null,
+      "txnIds": [
+        871758,
+        871759
+      ]
+    },
+    {
+      "id": 43284,
+      "created": "2026-12-08T10:48:11",
+      "event": "2026-12-16",
+      "statusId": 0,
+      "type": "Online Reservations",
+      "accountId": 12944,
+      "transactionId": 871762,
+      "title": "Stephanie Winningham",
+      "parentId": null,
+      "txnIds": [
+        871761,
+        871762
+      ]
+    },
+    {
+      "id": 43285,
+      "created": "2026-12-08T11:19:12",
+      "event": "2026-12-20",
+      "statusId": 0,
+      "type": "Online Reservations",
+      "accountId": 12945,
+      "transactionId": 871772,
+      "title": "Stacy Colburn",
+      "parentId": null,
+      "txnIds": [
+        871771,
+        871772
+      ]
+    },
+    {
+      "id": 43286,
+      "created": "2026-12-08T11:34:12",
+      "event": "2026-12-09",
+      "statusId": 0,
+      "type": "Online Reservations",
+      "accountId": 12946,
+      "transactionId": 871775,
+      "title": "Emilio Acmet",
+      "parentId": null,
+      "txnIds": [
+        871774,
+        871775
+      ]
+    },
+    {
+      "id": 43287,
+      "created": "2026-12-08T11:34:05",
+      "event": "2026-12-15",
+      "statusId": 2,
+      "type": "Undefined",
+      "accountId": null,
+      "transactionId": null,
+      "title": "OC VIBE - Tara Rotz",
+      "parentId": null,
+      "txnIds": []
+    },
+    {
+      "id": 43288,
+      "created": "2026-12-08T11:35:40",
+      "event": "2026-12-17",
+      "statusId": 2,
+      "type": "Pair and Spair",
+      "accountId": 12951,
+      "transactionId": 871813,
+      "title": "Joe Holper",
+      "parentId": null,
+      "txnIds": [
+        871812,
+        871813
+      ]
+    },
+    {
+      "id": 43289,
+      "created": "2026-12-08T11:37:18",
+      "event": "2026-12-17",
+      "statusId": 2,
+      "type": "Undefined",
+      "accountId": null,
+      "transactionId": null,
+      "title": "Katella - Patty Perez",
+      "parentId": null,
+      "txnIds": []
+    },
+    {
+      "id": 43290,
+      "created": "2026-12-08T11:38:34",
+      "event": "2026-12-17",
+      "statusId": 2,
+      "type": "Undefined",
+      "accountId": null,
+      "transactionId": null,
+      "title": "Christina Negrete",
+      "parentId": null,
+      "txnIds": []
+    },
+    {
+      "id": 43291,
+      "created": "2026-12-08T11:39:39",
+      "event": "2026-12-18",
+      "statusId": 2,
+      "type": "Undefined",
+      "accountId": null,
+      "transactionId": null,
+      "title": "Kaiser - Leandro Guerra",
+      "parentId": null,
+      "txnIds": []
+    },
+    {
+      "id": 43292,
+      "created": "2026-12-08T11:43:22",
+      "event": "2026-12-18",
+      "statusId": 2,
+      "type": "Undefined",
+      "accountId": null,
+      "transactionId": null,
+      "title": "Jose Garcia",
+      "parentId": null,
+      "txnIds": []
+    },
+    {
+      "id": 43293,
+      "created": "2026-12-08T11:44:16",
+      "event": "2026-12-19",
+      "statusId": 2,
+      "type": "Adult Party",
+      "accountId": null,
+      "transactionId": null,
+      "title": "For Val",
+      "parentId": null,
+      "txnIds": []
+    },
+    {
+      "id": 43294,
+      "created": "2026-12-08T11:50:20",
+      "event": "2027-02-05",
+      "statusId": 2,
+      "type": "Supercharge",
+      "accountId": 12947,
+      "transactionId": 871781,
+      "title": "Michelle Malloy",
+      "parentId": null,
+      "txnIds": [
+        871780,
+        871781
+      ]
+    },
+    {
+      "id": 43295,
+      "created": "2026-12-08T12:17:39",
+      "event": "2026-12-13",
+      "statusId": 2,
+      "type": "Undefined",
+      "accountId": 12949,
+      "transactionId": 871799,
+      "title": "Buckner - Hold per Peter",
+      "parentId": null,
+      "txnIds": [
+        871798,
+        871799
+      ]
+    },
+    {
+      "id": 43296,
+      "created": "2026-12-08T12:21:12",
+      "event": "2026-12-22",
+      "statusId": 0,
+      "type": "Online Reservations",
+      "accountId": 12948,
+      "transactionId": 871791,
+      "title": "Jill Brown",
+      "parentId": null,
+      "txnIds": [
+        871790,
+        871791
+      ]
+    },
+    {
+      "id": 43297,
+      "created": "2026-12-08T13:39:13",
+      "event": "2026-12-09",
+      "statusId": 0,
+      "type": "Online Reservations",
+      "accountId": 12950,
+      "transactionId": 871805,
+      "title": "Sally Imbriano",
+      "parentId": null,
+      "txnIds": [
+        871804,
+        871805
+      ]
+    },
+    {
+      "id": 43298,
+      "created": "2026-12-08T13:55:23",
+      "event": "2026-12-17",
+      "statusId": 2,
+      "type": "Undefined",
+      "accountId": null,
+      "transactionId": 871809,
+      "title": "New Reservation",
+      "parentId": null,
+      "txnIds": [
+        871809
+      ]
+    },
+    {
+      "id": 43299,
+      "created": "2026-12-08T14:50:09",
+      "event": "2026-12-11",
+      "statusId": 2,
+      "type": "Pair and Spair",
+      "accountId": 12953,
+      "transactionId": 871850,
+      "title": "US BANK",
+      "parentId": null,
+      "txnIds": [
+        871849,
+        871850
+      ]
+    },
+    {
+      "id": 43300,
+      "created": "2026-12-08T15:34:14",
+      "event": "2026-12-12",
+      "statusId": 0,
+      "type": "Online Reservations",
+      "accountId": 12952,
+      "transactionId": 871832,
+      "title": "Yvette Tesillo",
+      "parentId": null,
+      "txnIds": [
+        871831,
+        871832
+      ]
+    },
+    {
+      "id": 43301,
+      "created": "2026-12-08T16:05:15",
+      "event": "2026-12-08",
+      "statusId": 2,
+      "type": "Adult Party",
+      "accountId": null,
+      "transactionId": null,
+      "title": "blythe per traver",
+      "parentId": null,
+      "txnIds": []
+    },
+    {
+      "id": 43303,
+      "created": "2026-12-08T16:45:15",
+      "event": "2026-12-11",
+      "statusId": 0,
+      "type": "Online Reservations",
+      "accountId": 12954,
+      "transactionId": 871864,
+      "title": "Leslye Espetia",
+      "parentId": null,
+      "txnIds": [
+        871863,
+        871864
+      ]
+    },
+    {
+      "id": 43304,
+      "created": "2026-12-08T21:02:18",
+      "event": "2026-12-11",
+      "statusId": 0,
+      "type": "Online Reservations",
+      "accountId": 12955,
+      "transactionId": 872095,
+      "title": "Leslye Espetia",
+      "parentId": null,
+      "txnIds": [
+        872094,
+        872095
+      ]
+    },
+    {
+      "id": 43305,
+      "created": "2026-12-09T02:04:21",
+      "event": "2026-12-09",
+      "statusId": 0,
+      "type": "all you can bowl",
+      "accountId": 12956,
+      "transactionId": 872123,
+      "title": "Rigoberto Lopez",
+      "parentId": null,
+      "txnIds": [
+        872122,
+        872123
       ]
     }
   ],
@@ -151945,6 +152286,132 @@
       "at": "2026-12-08T03:53:07",
       "amount": -10.78,
       "txnId": 871663
+    },
+    {
+      "id": 39186,
+      "accountId": 12941,
+      "at": "2026-12-08T08:17:11",
+      "amount": 407.88,
+      "txnId": 871750
+    },
+    {
+      "id": 39187,
+      "accountId": 12942,
+      "at": "2026-12-08T10:31:13",
+      "amount": 306.94,
+      "txnId": 871754
+    },
+    {
+      "id": 39188,
+      "accountId": 12943,
+      "at": "2026-12-08T10:34:13",
+      "amount": 153.47,
+      "txnId": 871758
+    },
+    {
+      "id": 39189,
+      "accountId": 12944,
+      "at": "2026-12-08T10:48:12",
+      "amount": 203.94,
+      "txnId": 871761
+    },
+    {
+      "id": 39190,
+      "accountId": 12945,
+      "at": "2026-12-08T11:19:13",
+      "amount": 245.14,
+      "txnId": 871771
+    },
+    {
+      "id": 39191,
+      "accountId": 12946,
+      "at": "2026-12-08T11:34:13",
+      "amount": 203.94,
+      "txnId": 871774
+    },
+    {
+      "id": 39192,
+      "accountId": 12599,
+      "at": "2026-12-08T11:48:59",
+      "amount": 2531.29,
+      "txnId": 871779
+    },
+    {
+      "id": 39193,
+      "accountId": 12947,
+      "at": "2026-12-08T11:51:48",
+      "amount": 1926.65,
+      "txnId": 871780
+    },
+    {
+      "id": 39194,
+      "accountId": 12948,
+      "at": "2026-12-08T12:21:13",
+      "amount": 203.94,
+      "txnId": 871790
+    },
+    {
+      "id": 39195,
+      "accountId": 12949,
+      "at": "2026-12-08T12:42:56",
+      "amount": 946.38,
+      "txnId": 871798
+    },
+    {
+      "id": 39196,
+      "accountId": 12950,
+      "at": "2026-12-08T13:39:14",
+      "amount": 139.05,
+      "txnId": 871804
+    },
+    {
+      "id": 39197,
+      "accountId": 12951,
+      "at": "2026-12-08T14:06:35",
+      "amount": 741.6,
+      "txnId": 871812
+    },
+    {
+      "id": 39198,
+      "accountId": 12952,
+      "at": "2026-12-08T15:34:15",
+      "amount": 306.94,
+      "txnId": 871831
+    },
+    {
+      "id": 39199,
+      "accountId": 12515,
+      "at": "2026-12-08T15:52:14",
+      "amount": -2809.8,
+      "txnId": 851468
+    },
+    {
+      "id": 39200,
+      "accountId": 12953,
+      "at": "2026-12-08T16:13:35",
+      "amount": 803.4,
+      "txnId": 871849
+    },
+    {
+      "id": 39201,
+      "accountId": 12954,
+      "at": "2026-12-08T16:45:16",
+      "amount": 306.94,
+      "txnId": 871863
+    },
+    {
+      "id": 39202,
+      "accountId": 12955,
+      "at": "2026-12-08T21:02:19",
+      "amount": 306.94,
+      "txnId": 872094
+    },
+    {
+      "id": 39203,
+      "accountId": 12956,
+      "at": "2026-12-09T02:04:22",
+      "amount": 18.54,
+      "txnId": 872122
     }
   ],
   "accounts": [
@@ -195251,6 +195718,86 @@
     {
       "id": 12940,
       "name": "12/12/2026 Guadalupe Cesena",
+      "collection": "Event"
+    },
+    {
+      "id": 12941,
+      "name": "12/18/2026 Hector Galvez",
+      "collection": "Event"
+    },
+    {
+      "id": 12942,
+      "name": "12/18/2026 Luke Davison",
+      "collection": "Event"
+    },
+    {
+      "id": 12943,
+      "name": "12/11/2026 Clarissa Simental",
+      "collection": "Event"
+    },
+    {
+      "id": 12944,
+      "name": "12/16/2026 Stephanie Winningham",
+      "collection": "Event"
+    },
+    {
+      "id": 12945,
+      "name": "12/20/2026 Stacy Colburn",
+      "collection": "Event"
+    },
+    {
+      "id": 12946,
+      "name": "12/9/2026 Emilio Acmet",
+      "collection": "Event"
+    },
+    {
+      "id": 12947,
+      "name": "Michelle Malloy 02-05-27",
+      "collection": "Supercharge"
+    },
+    {
+      "id": 12948,
+      "name": "12/22/2026 Jill Brown",
+      "collection": "Event"
+    },
+    {
+      "id": 12949,
+      "name": "Brandon Buckner 12-13-26",
+      "collection": "Event"
+    },
+    {
+      "id": 12950,
+      "name": "12/9/2026 Sally Imbriano",
+      "collection": "Event"
+    },
+    {
+      "id": 12951,
+      "name": "Joe Holper 12-17-26",
+      "collection": "Pair & Spare"
+    },
+    {
+      "id": 12952,
+      "name": "12/12/2026 Yvette Tesillo",
+      "collection": "Event"
+    },
+    {
+      "id": 12953,
+      "name": "us bank 12-11-26",
+      "collection": "Pair & Spare"
+    },
+    {
+      "id": 12954,
+      "name": "12/11/2026 Leslye Espetia",
+      "collection": "Event"
+    },
+    {
+      "id": 12955,
+      "name": "12/11/2026 Leslye Espetia (1)",
+      "collection": "Event"
+    },
+    {
+      "id": 12956,
+      "name": "12/9/2026 Rigoberto Lopez",
       "collection": "Event"
     }
   ]
