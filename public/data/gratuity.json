@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T04:34:19.385233",
+  "generatedAt": "2026-12-10T04:34:25.786652",
   "daypartHour": 17,
   "dates": {
     "2023-06-30": {
@@ -59773,6 +59773,64 @@
       "meta": {
         "lines": 208,
         "zeroLines": 47,
+        "tipOut": 0.0,
+        "unknownTimes": 0,
+        "unmappedTerminals": [
+          "FRONTDESK1",
+          "FRONTDESK2",
+          "MPOS3",
+          "MPOS8",
+          "System Terminal"
+        ]
+      }
+    },
+    "2026-12-09": {
+      "pre17": {
+        "Bar": {
+          "Tony S.": 25.66,
+          "amanda": 7.66,
+          "Ciera": 7.66,
+          "nicole": 7.66,
+          "Ron H": 92.81
+        },
+        "Cafe": {
+          "Allyssa": 8.0,
+          "austin": 4.0,
+          "Jesus A.": 4.0,
+          "Ron H": 9.0
+        },
+        "Other": {
+          "Traver": 26.0,
+          "amanda": 2.36,
+          "Ciera": 2.37,
+          "Tony S.": 2.37,
+          "nicole": 2.37
+        }
+      },
+      "post17": {
+        "Bar": {
+          "amanda": 54.14,
+          "Ciera": 54.19,
+          "Tony S.": 54.19,
+          "nicole": 54.19,
+          "Allyssa": 34.73,
+          "hailey": 13.73
+        },
+        "Cafe": {
+          "hailey": 22.0,
+          "Allyssa": 5.0
+        },
+        "Other": {
+          "amanda": 71.58,
+          "Ciera": 71.58,
+          "Tony S.": 71.58,
+          "nicole": 71.58,
+          "Traver": 35.0
+        }
+      },
+      "meta": {
+        "lines": 474,
+        "zeroLines": 81,
         "tipOut": 0.0,
         "unknownTimes": 0,
         "unmappedTerminals": [
