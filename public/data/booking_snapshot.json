@@ -1,5 +1,5 @@
 {
-  "pulledAt": "2026-12-10T04:36:12",
+  "pulledAt": "2026-12-11T04:36:04",
   "reservations": [
     {
       "id": 37008,
@@ -33719,8 +33719,8 @@
       "id": 43111,
       "created": "2026-12-03T08:52:49",
       "event": "2026-12-13",
-      "statusId": 0,
-      "type": "summer party builder",
+      "statusId": 2,
+      "type": "Pair and Spair",
       "accountId": 12889,
       "transactionId": 869282,
       "title": "Mariela Carmona",
@@ -35897,12 +35897,15 @@
       "created": "2026-12-08T11:39:39",
       "event": "2026-12-18",
       "statusId": 2,
-      "type": "Undefined",
-      "accountId": null,
-      "transactionId": null,
+      "type": "Pair and Spair",
+      "accountId": 12964,
+      "transactionId": 872729,
       "title": "Kaiser - Leandro Guerra",
       "parentId": null,
-      "txnIds": []
+      "txnIds": [
+        872728,
+        872729
+      ]
     },
     {
       "id": 43292,
@@ -36274,6 +36277,87 @@
       "title": "TM 13 VEGAS BOUND OSCAR HERRERA",
       "parentId": null,
       "txnIds": []
+    },
+    {
+      "id": 43320,
+      "created": "2026-12-10T11:32:22",
+      "event": "2026-12-17",
+      "statusId": 2,
+      "type": "Adult Party",
+      "accountId": null,
+      "transactionId": null,
+      "title": "Leo Resendiz charge walk in",
+      "parentId": null,
+      "txnIds": []
+    },
+    {
+      "id": 43321,
+      "created": "2026-12-10T11:50:54",
+      "event": "2026-12-16",
+      "statusId": 2,
+      "type": "Adult Party",
+      "accountId": null,
+      "transactionId": null,
+      "title": "tony sher",
+      "parentId": null,
+      "txnIds": []
+    },
+    {
+      "id": 43322,
+      "created": "2026-12-10T13:18:47",
+      "event": "2026-12-29",
+      "statusId": 0,
+      "type": "Online Reservations",
+      "accountId": 12963,
+      "transactionId": 872727,
+      "title": "Hannah Welter",
+      "parentId": null,
+      "txnIds": [
+        872726,
+        872727
+      ]
+    },
+    {
+      "id": 43323,
+      "created": "2026-12-10T15:24:48",
+      "event": "2026-12-10",
+      "statusId": 2,
+      "type": "all you can bowl",
+      "accountId": 12965,
+      "transactionId": 872767,
+      "title": "Maddie Petrus",
+      "parentId": null,
+      "txnIds": [
+        872766,
+        872767
+      ]
+    },
+    {
+      "id": 43324,
+      "created": "2026-12-10T18:28:57",
+      "event": "2026-12-10",
+      "statusId": 2,
+      "type": "Adult Party",
+      "accountId": null,
+      "transactionId": null,
+      "title": "Isaih Sanchez",
+      "parentId": null,
+      "txnIds": []
+    },
+    {
+      "id": 43325,
+      "created": "2026-12-10T20:39:51",
+      "event": "2026-12-11",
+      "statusId": 0,
+      "type": "Online Reservations",
+      "accountId": 12966,
+      "transactionId": 873004,
+      "title": "Nancy Leon",
+      "parentId": null,
+      "txnIds": [
+        873003,
+        873004
+      ]
     }
   ],
   "ledger": [
@@ -152714,6 +152798,76 @@
       "at": "2026-12-10T03:53:29",
       "amount": -17.24,
       "txnId": 872647
+    },
+    {
+      "id": 39220,
+      "accountId": 12963,
+      "at": "2026-12-10T13:18:48",
+      "amount": 417.15,
+      "txnId": 872726
+    },
+    {
+      "id": 39221,
+      "accountId": 12964,
+      "at": "2026-12-10T13:19:29",
+      "amount": 807.44,
+      "txnId": 872728
+    },
+    {
+      "id": 39222,
+      "accountId": 12965,
+      "at": "2026-12-10T15:24:49",
+      "amount": 37.08,
+      "txnId": 872766
+    },
+    {
+      "id": 39223,
+      "accountId": 12599,
+      "at": "2026-12-10T15:39:48",
+      "amount": -3881.29,
+      "txnId": 855093
+    },
+    {
+      "id": 39224,
+      "accountId": 12069,
+      "at": "2026-12-10T15:35:49",
+      "amount": -4309.01,
+      "txnId": 826016
+    },
+    {
+      "id": 39225,
+      "accountId": 12836,
+      "at": "2026-12-10T17:31:07",
+      "amount": -203.94,
+      "txnId": 866782
+    },
+    {
+      "id": 39226,
+      "accountId": 12819,
+      "at": "2026-12-10T19:27:29",
+      "amount": -900.0,
+      "txnId": 866001
+    },
+    {
+      "id": 39227,
+      "accountId": 12893,
+      "at": "2026-12-10T19:45:01",
+      "amount": -203.94,
+      "txnId": 869292
+    },
+    {
+      "id": 39228,
+      "accountId": 12966,
+      "at": "2026-12-10T20:39:52",
+      "amount": 153.47,
+      "txnId": 873003
+    },
+    {
+      "id": 39229,
+      "accountId": 12965,
+      "at": "2026-12-10T20:57:33",
+      "amount": -37.08,
+      "txnId": 872767
     }
   ],
   "accounts": [
@@ -196130,6 +196284,26 @@
     {
       "id": 12962,
       "name": "12/18/2026 Amber Ramirez",
+      "collection": "Event"
+    },
+    {
+      "id": 12963,
+      "name": "12/29/2026 Hannah Welter",
+      "collection": "Event"
+    },
+    {
+      "id": 12964,
+      "name": "Kaiser 12-18-26",
+      "collection": "Pair & Spare"
+    },
+    {
+      "id": 12965,
+      "name": "12/10/2026 Maddie Petrus",
+      "collection": "Event"
+    },
+    {
+      "id": 12966,
+      "name": "12/11/2026 Nancy Leon",
       "collection": "Event"
     }
   ]

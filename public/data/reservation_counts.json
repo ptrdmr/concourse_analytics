@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-10T04:36:12",
+  "generatedAt": "2026-12-11T04:36:04",
   "dateRange": [
     "2023-05-26",
-    "2026-12-09"
+    "2026-12-10"
   ],
   "types": [
     "Weekday Lane",
@@ -11898,6 +11898,26 @@
       "date": "2026-12-09",
       "type": "Supercharge",
       "count": 1
+    },
+    {
+      "date": "2026-12-10",
+      "type": "Weekday Lane",
+      "count": 2
+    },
+    {
+      "date": "2026-12-10",
+      "type": "Supercharge",
+      "count": 2
+    },
+    {
+      "date": "2026-12-10",
+      "type": "Strike Zone Suite",
+      "count": 2
+    },
+    {
+      "date": "2026-12-10",
+      "type": "Kingpin Suite",
+      "count": 1
     }
   ],
   "dailyTabs": [
@@ -16564,11 +16584,15 @@
     {
       "date": "2026-12-09",
       "tabs": 4
+    },
+    {
+      "date": "2026-12-10",
+      "tabs": 5
     }
   ],
   "validation": {
-    "distinctTabs": 11648,
-    "cellSum": 11707,
-    "delta": 59
+    "distinctTabs": 11653,
+    "cellSum": 11714,
+    "delta": 61
   }
 }

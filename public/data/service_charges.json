@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T04:34:27.141376",
+  "generatedAt": "2026-12-11T04:34:23.527655",
   "tabs": [
     {
       "date": "2023-06-01",
@@ -13890,6 +13890,74 @@
       "gratuity": 0.0,
       "tabTotal": 0.0,
       "accountApplied": 960.5
+    },
+    {
+      "date": "2026-12-10",
+      "time": "15:35",
+      "txnId": "826016",
+      "party": "Lookout Consulting",
+      "accountNames": [
+        "Lookout Consulting 12.11.26"
+      ],
+      "partyTypes": [
+        "Supercharge",
+        "Kingpin Suite"
+      ],
+      "chargeType": "VIP Service Charge",
+      "server": "Adam",
+      "terminal": "FRONTDESK2",
+      "charges": {
+        "VIP Service Charge": 376.0
+      },
+      "serviceCharge": 376.0,
+      "gratuity": 0.0,
+      "tabTotal": 0.0,
+      "accountApplied": 4309.01
+    },
+    {
+      "date": "2026-12-10",
+      "time": "15:39",
+      "txnId": "855093",
+      "party": "PCT",
+      "accountNames": [
+        "PCT 12-10-26"
+      ],
+      "partyTypes": [
+        "Supercharge",
+        "Strike Zone Suite"
+      ],
+      "chargeType": "VIP Service Charge",
+      "server": "Brianna",
+      "terminal": "FRONTDESK2",
+      "charges": {
+        "VIP Service Charge": 381.0
+      },
+      "serviceCharge": 381.0,
+      "gratuity": 0.0,
+      "tabTotal": 0.0,
+      "accountApplied": 3881.29
+    },
+    {
+      "date": "2026-12-10",
+      "time": "19:27",
+      "txnId": "866001",
+      "party": "Hal's Glass",
+      "accountNames": [
+        "Hal's Glass 12-10-26"
+      ],
+      "partyTypes": [
+        "Strike Zone Suite"
+      ],
+      "chargeType": "VIP Service Charge",
+      "server": "amanda",
+      "terminal": "MPOS2",
+      "charges": {
+        "VIP Service Charge": 249.6
+      },
+      "serviceCharge": 249.6,
+      "gratuity": 0.0,
+      "tabTotal": 1658.89,
+      "accountApplied": 900.0
     }
   ],
   "meta": {
