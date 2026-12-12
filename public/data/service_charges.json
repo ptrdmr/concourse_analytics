@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T04:34:23.527655",
+  "generatedAt": "2026-12-12T04:34:19.532290",
   "tabs": [
     {
       "date": "2023-06-01",
@@ -13958,6 +13958,138 @@
       "gratuity": 0.0,
       "tabTotal": 1658.89,
       "accountApplied": 900.0
+    },
+    {
+      "date": "2026-12-11",
+      "time": "13:05",
+      "txnId": "851514",
+      "party": "Fitzhauer Construction Inc.",
+      "accountNames": [
+        "Fitzhauer Construction Inc. 12-11-26"
+      ],
+      "partyTypes": [
+        "Kingpin Suite"
+      ],
+      "chargeType": "VIP Service Charge",
+      "server": "Sasha",
+      "terminal": "CAFE1",
+      "charges": {
+        "VIP Service Charge": 486.0
+      },
+      "serviceCharge": 486.0,
+      "gratuity": 0.0,
+      "tabTotal": 0.0,
+      "accountApplied": 5646.14
+    },
+    {
+      "date": "2026-12-11",
+      "time": "13:38",
+      "txnId": "861966",
+      "party": "CH Solutions",
+      "accountNames": [
+        "CH Solutions 12-11-26"
+      ],
+      "partyTypes": [
+        "Pair & Spare"
+      ],
+      "chargeType": "Party Service Charge",
+      "server": "Gabbi",
+      "terminal": "MPOS3",
+      "charges": {
+        "Party Service Charge": 173.9
+      },
+      "serviceCharge": 173.9,
+      "gratuity": 200.0,
+      "tabTotal": 805.24,
+      "accountApplied": 1384.25
+    },
+    {
+      "date": "2026-12-11",
+      "time": "17:12",
+      "txnId": "827143",
+      "party": "McCandless Tile",
+      "accountNames": [
+        "McCandless Tile 12.11.26"
+      ],
+      "partyTypes": [
+        "Powerhouse Suite"
+      ],
+      "chargeType": "VIP Service Charge",
+      "server": "amanda",
+      "terminal": "MPOS3",
+      "charges": {
+        "VIP Service Charge": 2178.0
+      },
+      "serviceCharge": 2178.0,
+      "gratuity": 100.0,
+      "tabTotal": 2399.5,
+      "accountApplied": 17237.06
+    },
+    {
+      "date": "2026-12-11",
+      "time": "17:41",
+      "txnId": "873334",
+      "party": "Erwin Wusstig",
+      "accountNames": [
+        "Erwin Wusstig 12.11.26"
+      ],
+      "partyTypes": [
+        "Strike Zone Suite"
+      ],
+      "chargeType": "VIP Service Charge",
+      "server": "Sasha",
+      "terminal": "FRONTDESK1",
+      "charges": {
+        "VIP Service Charge": 366.0
+      },
+      "serviceCharge": 366.0,
+      "gratuity": 0.0,
+      "tabTotal": 0.0,
+      "accountApplied": 3525.73
+    },
+    {
+      "date": "2026-12-11",
+      "time": "17:45",
+      "txnId": "846052",
+      "party": "a new view windows & doors",
+      "accountNames": [
+        "a new view windows & doors 12-11-26"
+      ],
+      "partyTypes": [
+        "Strike Zone Suite"
+      ],
+      "chargeType": "VIP Service Charge",
+      "server": "Allyssa",
+      "terminal": "FRONTDESK1",
+      "charges": {
+        "VIP Service Charge": 281.57
+      },
+      "serviceCharge": 281.57,
+      "gratuity": 0.0,
+      "tabTotal": 1873.96,
+      "accountApplied": 1650.0
+    },
+    {
+      "date": "2026-12-11",
+      "time": "21:58",
+      "txnId": "873574",
+      "party": "Roberto Pineda",
+      "accountNames": [
+        "12/11/2026 Roberto Pineda"
+      ],
+      "partyTypes": [
+        "Pair & Spare"
+      ],
+      "chargeType": "Party Service Charge",
+      "server": "Val",
+      "terminal": "BAR3",
+      "charges": {
+        "Party Service Charge": 254.4
+      },
+      "serviceCharge": 254.4,
+      "gratuity": 0.0,
+      "tabTotal": 1118.56,
+      "accountApplied": 1792.76
     }
   ],
   "meta": {

@@ -1,5 +1,5 @@
 {
-  "pulledAt": "2026-12-11T04:36:04",
+  "pulledAt": "2026-12-12T04:36:01",
   "reservations": [
     {
       "id": 37008,
@@ -24803,7 +24803,7 @@
       "type": "Kingpin 8 Lane Suite",
       "accountId": 12522,
       "transactionId": 851514,
-      "title": "Fitzhauer Construction Inc.",
+      "title": "Express Marketing Group",
       "parentId": null,
       "txnIds": [
         851512,
@@ -30653,7 +30653,8 @@
       "transactionId": null,
       "title": "Kingpin - Shameka Hipson",
       "parentId": null,
-      "txnIds": []
+      "txnIds": [],
+      "goneAt": "2026-12-12"
     },
     {
       "id": 42879,
@@ -32934,11 +32935,12 @@
       "type": "Pair and Spair",
       "accountId": 12867,
       "transactionId": 868138,
-      "title": "Roberto Pineda",
+      "title": "Electric City Construction",
       "parentId": null,
       "txnIds": [
         868137,
-        868138
+        868138,
+        873067
       ]
     },
     {
@@ -35878,7 +35880,8 @@
       "transactionId": null,
       "title": "Katella - Patty Perez",
       "parentId": null,
-      "txnIds": []
+      "txnIds": [],
+      "goneAt": "2026-12-12"
     },
     {
       "id": 43290,
@@ -35917,7 +35920,8 @@
       "transactionId": null,
       "title": "Jose Garcia",
       "parentId": null,
-      "txnIds": []
+      "txnIds": [],
+      "goneAt": "2026-12-12"
     },
     {
       "id": 43293,
@@ -36348,7 +36352,7 @@
       "id": 43325,
       "created": "2026-12-10T20:39:51",
       "event": "2026-12-11",
-      "statusId": 0,
+      "statusId": 2,
       "type": "Online Reservations",
       "accountId": 12966,
       "transactionId": 873004,
@@ -36357,6 +36361,249 @@
       "txnIds": [
         873003,
         873004
+      ]
+    },
+    {
+      "id": 43326,
+      "created": "2026-12-11T06:57:13",
+      "event": "2026-12-17",
+      "statusId": 0,
+      "type": "all you can bowl",
+      "accountId": 12967,
+      "transactionId": 873064,
+      "title": "Peter Nguyen",
+      "parentId": null,
+      "txnIds": [
+        873063,
+        873064
+      ]
+    },
+    {
+      "id": 43327,
+      "created": "2026-12-11T07:47:14",
+      "event": "2026-12-17",
+      "statusId": 0,
+      "type": "Online Reservations",
+      "accountId": 12968,
+      "transactionId": 873066,
+      "title": "Mikko Miller",
+      "parentId": null,
+      "txnIds": [
+        873065,
+        873066
+      ]
+    },
+    {
+      "id": 43328,
+      "created": "2026-12-11T11:27:17",
+      "event": "2026-12-11",
+      "statusId": 2,
+      "type": "Online Reservations",
+      "accountId": 12969,
+      "transactionId": 873082,
+      "title": "Jonathan Fuerte",
+      "parentId": null,
+      "txnIds": [
+        873081,
+        873082
+      ]
+    },
+    {
+      "id": 43329,
+      "created": "2026-12-11T11:59:00",
+      "event": "2026-12-11",
+      "statusId": 2,
+      "type": "Adult Party",
+      "accountId": null,
+      "transactionId": null,
+      "title": "New Reservation",
+      "parentId": null,
+      "txnIds": []
+    },
+    {
+      "id": 43330,
+      "created": "2026-12-11T12:09:15",
+      "event": "2026-12-18",
+      "statusId": 2,
+      "type": "Undefined",
+      "accountId": null,
+      "transactionId": null,
+      "title": "Strike Zone - Bryan",
+      "parentId": null,
+      "txnIds": []
+    },
+    {
+      "id": 43331,
+      "created": "2026-12-11T12:21:17",
+      "event": "2026-12-19",
+      "statusId": 0,
+      "type": "summer party builder",
+      "accountId": 12970,
+      "transactionId": 873092,
+      "title": "Alex Martinez",
+      "parentId": null,
+      "txnIds": [
+        873091,
+        873092
+      ]
+    },
+    {
+      "id": 43332,
+      "created": "2026-12-11T13:22:17",
+      "event": "2026-12-12",
+      "statusId": 0,
+      "type": "Online Reservations",
+      "accountId": 12971,
+      "transactionId": 873115,
+      "title": "Chuck Sousamian",
+      "parentId": null,
+      "txnIds": [
+        873114,
+        873115
+      ]
+    },
+    {
+      "id": 43333,
+      "created": "2026-12-11T13:34:17",
+      "event": "2026-12-20",
+      "statusId": 0,
+      "type": "Online Reservations",
+      "accountId": 12972,
+      "transactionId": 873128,
+      "title": "Bryan Oksas",
+      "parentId": null,
+      "txnIds": [
+        873127,
+        873128
+      ]
+    },
+    {
+      "id": 43334,
+      "created": "2026-12-11T13:58:18",
+      "event": "2026-12-11",
+      "statusId": 2,
+      "type": "Online Reservations",
+      "accountId": 12973,
+      "transactionId": 873160,
+      "title": "Eddie Campos",
+      "parentId": null,
+      "txnIds": [
+        873159,
+        873160
+      ]
+    },
+    {
+      "id": 43336,
+      "created": "2026-12-11T14:04:12",
+      "event": "2026-12-12",
+      "statusId": 2,
+      "type": "Pair and Spair",
+      "accountId": 12974,
+      "transactionId": 873166,
+      "title": "Barbara Vito",
+      "parentId": null,
+      "txnIds": [
+        873165,
+        873166
+      ]
+    },
+    {
+      "id": 43337,
+      "created": "2026-12-11T14:05:17",
+      "event": "2026-12-12",
+      "statusId": 2,
+      "type": "Undefined",
+      "accountId": null,
+      "transactionId": null,
+      "title": "New Reservation",
+      "parentId": null,
+      "txnIds": []
+    },
+    {
+      "id": 43338,
+      "created": "2026-12-11T14:05:25",
+      "event": "2026-12-12",
+      "statusId": 2,
+      "type": "Undefined",
+      "accountId": null,
+      "transactionId": null,
+      "title": "New Reservation",
+      "parentId": null,
+      "txnIds": []
+    },
+    {
+      "id": 43339,
+      "created": "2026-12-11T14:24:18",
+      "event": "2026-12-12",
+      "statusId": 0,
+      "type": "Online Reservations",
+      "accountId": 12975,
+      "transactionId": 873180,
+      "title": "Sarah Wilkerson",
+      "parentId": null,
+      "txnIds": [
+        873179,
+        873180
+      ]
+    },
+    {
+      "id": 43340,
+      "created": "2026-12-11T18:55:23",
+      "event": "2026-12-12",
+      "statusId": 0,
+      "type": "Online Reservations",
+      "accountId": 12976,
+      "transactionId": 873389,
+      "title": "Jorge Lopez",
+      "parentId": null,
+      "txnIds": [
+        873388,
+        873389
+      ]
+    },
+    {
+      "id": 43341,
+      "created": "2026-12-11T20:32:22",
+      "event": "2026-12-12",
+      "statusId": 0,
+      "type": "Online Reservations",
+      "accountId": 12977,
+      "transactionId": 873503,
+      "title": "Alex Tatman",
+      "parentId": null,
+      "txnIds": [
+        873502,
+        873503
+      ]
+    },
+    {
+      "id": 43342,
+      "created": "2026-12-11T20:39:22",
+      "event": "2026-12-19",
+      "statusId": 0,
+      "type": "Online Reservations",
+      "accountId": 12978,
+      "transactionId": 873508,
+      "title": "Sharon Sasseen",
+      "parentId": null,
+      "txnIds": [
+        873507,
+        873508
+      ]
+    },
+    {
+      "id": 43343,
+      "created": "2026-12-11T22:17:23",
+      "event": "2026-12-13",
+      "statusId": 0,
+      "type": "Online Reservations",
+      "accountId": 12979,
+      "transactionId": 873588,
+      "title": "Claudia Skolnick",
+      "parentId": null,
+      "txnIds": [
+        873587,
+        873588
       ]
     }
   ],
@@ -152868,6 +153115,265 @@
       "at": "2026-12-10T20:57:33",
       "amount": -37.08,
       "txnId": 872767
+    },
+    {
+      "id": 39230,
+      "accountId": 12967,
+      "at": "2026-12-11T06:57:15",
+      "amount": 370.8,
+      "txnId": 873063
+    },
+    {
+      "id": 39231,
+      "accountId": 12968,
+      "at": "2026-12-11T07:47:15",
+      "amount": 203.94,
+      "txnId": 873065
+    },
+    {
+      "id": 39232,
+      "accountId": 12867,
+      "at": "2026-12-11T10:09:49",
+      "amount": 954.31,
+      "txnId": 873067
+    },
+    {
+      "id": 39233,
+      "accountId": 12969,
+      "at": "2026-12-11T11:27:18",
+      "amount": 153.47,
+      "txnId": 873081
+    },
+    {
+      "id": 39234,
+      "accountId": 12970,
+      "at": "2026-12-11T12:21:19",
+      "amount": 468.15,
+      "txnId": 873091
+    },
+    {
+      "id": 39235,
+      "accountId": 12522,
+      "at": "2026-12-11T13:05:15",
+      "amount": -5646.14,
+      "txnId": 851514
+    },
+    {
+      "id": 39236,
+      "accountId": 12971,
+      "at": "2026-12-11T13:22:19",
+      "amount": 613.88,
+      "txnId": 873114
+    },
+    {
+      "id": 39237,
+      "accountId": 12972,
+      "at": "2026-12-11T13:34:19",
+      "amount": 245.14,
+      "txnId": 873127
+    },
+    {
+      "id": 39238,
+      "accountId": 12739,
+      "at": "2026-12-11T13:38:48",
+      "amount": -1384.25,
+      "txnId": 861966
+    },
+    {
+      "id": 39239,
+      "accountId": 12973,
+      "at": "2026-12-11T13:58:19",
+      "amount": 153.47,
+      "txnId": 873159
+    },
+    {
+      "id": 39240,
+      "accountId": 12974,
+      "at": "2026-12-11T14:04:32",
+      "amount": 401.7,
+      "txnId": 873165
+    },
+    {
+      "id": 39241,
+      "accountId": 12975,
+      "at": "2026-12-11T14:24:19",
+      "amount": 203.94,
+      "txnId": 873179
+    },
+    {
+      "id": 39242,
+      "accountId": 12930,
+      "at": "2026-12-11T16:35:35",
+      "amount": -367.71,
+      "txnId": 871544
+    },
+    {
+      "id": 39243,
+      "accountId": 12874,
+      "at": "2026-12-11T16:43:39",
+      "amount": -306.94,
+      "txnId": 868394
+    },
+    {
+      "id": 39244,
+      "accountId": 12220,
+      "at": "2026-12-11T16:54:03",
+      "amount": -3525.73,
+      "txnId": 873334
+    },
+    {
+      "id": 39245,
+      "accountId": 12094,
+      "at": "2026-12-11T17:12:41",
+      "amount": -17237.06,
+      "txnId": 827143
+    },
+    {
+      "id": 39246,
+      "accountId": 12933,
+      "at": "2026-12-11T17:11:25",
+      "amount": -971.35,
+      "txnId": 871551
+    },
+    {
+      "id": 39247,
+      "accountId": 12873,
+      "at": "2026-12-11T17:38:56",
+      "amount": -153.47,
+      "txnId": 868327
+    },
+    {
+      "id": 39248,
+      "accountId": 12418,
+      "at": "2026-12-11T17:45:50",
+      "amount": -1650.0,
+      "txnId": 846052
+    },
+    {
+      "id": 39249,
+      "accountId": 12872,
+      "at": "2026-12-11T17:55:42",
+      "amount": -407.88,
+      "txnId": 868158
+    },
+    {
+      "id": 39250,
+      "accountId": 12867,
+      "at": "2026-12-11T18:42:20",
+      "amount": -1792.76,
+      "txnId": 868138
+    },
+    {
+      "id": 39251,
+      "accountId": 12976,
+      "at": "2026-12-11T18:55:24",
+      "amount": 153.47,
+      "txnId": 873388
+    },
+    {
+      "id": 39252,
+      "accountId": 12966,
+      "at": "2026-12-11T19:32:29",
+      "amount": -153.47,
+      "txnId": 873004
+    },
+    {
+      "id": 39253,
+      "accountId": 12973,
+      "at": "2026-12-11T19:33:10",
+      "amount": -153.47,
+      "txnId": 873160
+    },
+    {
+      "id": 39254,
+      "accountId": 12953,
+      "at": "2026-12-11T19:35:29",
+      "amount": -803.4,
+      "txnId": 871850
+    },
+    {
+      "id": 39255,
+      "accountId": 12954,
+      "at": "2026-12-11T19:36:48",
+      "amount": -306.94,
+      "txnId": 871864
+    },
+    {
+      "id": 39256,
+      "accountId": 12943,
+      "at": "2026-12-11T19:43:18",
+      "amount": -153.47,
+      "txnId": 871759
+    },
+    {
+      "id": 39257,
+      "accountId": 12955,
+      "at": "2026-12-11T19:44:06",
+      "amount": -306.94,
+      "txnId": 872095
+    },
+    {
+      "id": 39258,
+      "accountId": 12977,
+      "at": "2026-12-11T20:32:24",
+      "amount": 203.94,
+      "txnId": 873502
+    },
+    {
+      "id": 39259,
+      "accountId": 12978,
+      "at": "2026-12-11T20:39:23",
+      "amount": 306.94,
+      "txnId": 873507
+    },
+    {
+      "id": 39260,
+      "accountId": 12880,
+      "at": "2026-12-11T20:45:38",
+      "amount": -153.47,
+      "txnId": 868791
+    },
+    {
+      "id": 39261,
+      "accountId": 12969,
+      "at": "2026-12-11T21:05:05",
+      "amount": -153.47,
+      "txnId": 873082
+    },
+    {
+      "id": 39262,
+      "accountId": 12979,
+      "at": "2026-12-11T22:17:24",
+      "amount": 245.14,
+      "txnId": 873587
+    },
+    {
+      "id": 39263,
+      "accountId": 12867,
+      "at": "2026-12-11T18:42:20",
+      "amount": -1792.76,
+      "txnId": 873574
+    },
+    {
+      "id": 39264,
+      "accountId": 1,
+      "at": "2026-12-12T03:53:12",
+      "amount": -5.93,
+      "txnId": 873174
+    },
+    {
+      "id": 39265,
+      "accountId": 1,
+      "at": "2026-12-12T03:53:12",
+      "amount": -13.47,
+      "txnId": 873462
+    },
+    {
+      "id": 39266,
+      "accountId": 1,
+      "at": "2026-12-12T03:53:13",
+      "amount": -8.83,
+      "txnId": 873527
     }
   ],
   "accounts": [
@@ -196304,6 +196810,71 @@
     {
       "id": 12966,
       "name": "12/11/2026 Nancy Leon",
+      "collection": "Event"
+    },
+    {
+      "id": 12967,
+      "name": "12/17/2026 Peter Nguyen",
+      "collection": "Event"
+    },
+    {
+      "id": 12968,
+      "name": "12/17/2026 Mikko Miller",
+      "collection": "Event"
+    },
+    {
+      "id": 12969,
+      "name": "12/11/2026 Jonathan Fuerte",
+      "collection": "Event"
+    },
+    {
+      "id": 12970,
+      "name": "12/19/2026 Alex Martinez",
+      "collection": "Event"
+    },
+    {
+      "id": 12971,
+      "name": "12/12/2026 Chuck Sousamian",
+      "collection": "Event"
+    },
+    {
+      "id": 12972,
+      "name": "12/20/2026 Bryan Oksas",
+      "collection": "Event"
+    },
+    {
+      "id": 12973,
+      "name": "12/11/2026 Eddie Campos",
+      "collection": "Event"
+    },
+    {
+      "id": 12974,
+      "name": "Barbara Vito 12-12-26",
+      "collection": "Pair & Spare"
+    },
+    {
+      "id": 12975,
+      "name": "12/12/2026 Sarah Wilkerson",
+      "collection": "Event"
+    },
+    {
+      "id": 12976,
+      "name": "12/12/2026 Jorge Lopez",
+      "collection": "Event"
+    },
+    {
+      "id": 12977,
+      "name": "12/12/2026 Alex Tatman",
+      "collection": "Event"
+    },
+    {
+      "id": 12978,
+      "name": "12/19/2026 Sharon Sasseen",
+      "collection": "Event"
+    },
+    {
+      "id": 12979,
+      "name": "12/13/2026 Claudia Skolnick",
       "collection": "Event"
     }
   ]
