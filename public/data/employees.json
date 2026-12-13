@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-12T04:37:37.597941",
+  "generatedAt": "2026-12-13T04:37:42.036312",
   "dateRange": [
     "2023-01-01",
-    "2026-12-12"
+    "2026-12-13"
   ],
   "laborDateRange": [
-    "2025-12-13",
-    "2026-12-12"
+    "2025-12-14",
+    "2026-12-13"
   ],
   "employees": [
     {
@@ -12326,15 +12326,35 @@
               "laborCost": 174.42
             }
           }
+        },
+        "2026-12-12": {
+          "sales": 1186.96,
+          "tickets": 10,
+          "gratuity": 0.0,
+          "serviceChargeVip": 0.0,
+          "serviceChargeParty": 0.0,
+          "serviceChargeOther": 0.0,
+          "nonRevenueCollected": 0.0,
+          "hours": 5.38,
+          "laborCost": 123.82,
+          "scheduledShifts": 0,
+          "lateMinutes": 0,
+          "noShow": 0,
+          "byRole": {
+            "Front Desk": {
+              "hours": 5.38,
+              "laborCost": 123.82
+            }
+          }
         }
       },
       "deptMix": {
         "League Fees": 1522964.19,
-        "Bowling": 958964.71,
+        "Bowling": 960113.62,
         "League Lineage": 78092.0,
-        "Food": 41315.35,
+        "Food": 41335.85,
         "Parties": 18042.0,
-        "General Income": 4739.58,
+        "General Income": 4757.13,
         "Bar": 3753.0,
         "Arcade": 593.5,
         "Unknown": 0.0,
@@ -12343,7 +12363,7 @@
       "topItems": [
         {
           "name": "Time Bowling",
-          "revenue": 332940.37
+          "revenue": 333013.87
         },
         {
           "name": "River Magic Fees",
@@ -12355,11 +12375,11 @@
         },
         {
           "name": "Lane Reservation Charge",
-          "revenue": 243669.62
+          "revenue": 244130.03
         },
         {
           "name": "Rental Shoes",
-          "revenue": 139999.75
+          "revenue": 140029.75
         },
         {
           "name": "Alley Cats Fees",
@@ -12379,7 +12399,7 @@
         },
         {
           "name": "Pair & Spare Charge",
-          "revenue": 60243.64
+          "revenue": 60828.64
         }
       ]
     },
@@ -39879,32 +39899,52 @@
               "laborCost": 276.5
             }
           }
+        },
+        "2026-12-12": {
+          "sales": 2299.7,
+          "tickets": 36,
+          "gratuity": 0.0,
+          "serviceChargeVip": 0.0,
+          "serviceChargeParty": 0.0,
+          "serviceChargeOther": 0.0,
+          "nonRevenueCollected": 0.0,
+          "hours": 6.35,
+          "laborCost": 190.5,
+          "scheduledShifts": 0,
+          "lateMinutes": 0,
+          "noShow": 0,
+          "byRole": {
+            "Manager": {
+              "hours": 6.35,
+              "laborCost": 190.5
+            }
+          }
         }
       },
       "deptMix": {
-        "Bowling": 1156525.49,
-        "Food": 162451.43,
+        "Bowling": 1158410.34,
+        "Food": 162854.58,
         "League Fees": 74516.97,
         "Arcade": 41488.21,
         "Bar": 26450.0,
         "Parties": 18051.84,
         "Vending Machines": 3840.0,
-        "General Income": 2689.3,
+        "General Income": 2701.0,
         "League Lineage": 596.0,
         "Unknown": 0.0
       },
       "topItems": [
         {
           "name": "Time Bowling",
-          "revenue": 478291.17
+          "revenue": 479050.67
         },
         {
           "name": "Lane Reservation Charge",
-          "revenue": 333966.14
+          "revenue": 334527.49
         },
         {
           "name": "Rental Shoes",
-          "revenue": 169761.5
+          "revenue": 169929.5
         },
         {
           "name": "Game Bowling",
@@ -39916,7 +39956,7 @@
         },
         {
           "name": "Pair & Spare Charge",
-          "revenue": 39245.17
+          "revenue": 39635.17
         },
         {
           "name": "Vegas or Bust Fees",
@@ -39924,7 +39964,7 @@
         },
         {
           "name": "Large",
-          "revenue": 18479.01
+          "revenue": 18521.01
         },
         {
           "name": "Vegas or Bust25",
@@ -62652,11 +62692,25 @@
           "scheduledShifts": 0,
           "lateMinutes": 0.0,
           "noShow": 0
+        },
+        "2026-12-12": {
+          "sales": 1687.33,
+          "tickets": 43,
+          "gratuity": 59.0,
+          "serviceChargeVip": 0.0,
+          "serviceChargeParty": 0.0,
+          "serviceChargeOther": 0.0,
+          "nonRevenueCollected": 0.0,
+          "hours": 0.0,
+          "laborCost": 0.0,
+          "scheduledShifts": 0,
+          "lateMinutes": 0.0,
+          "noShow": 0
         }
       },
       "deptMix": {
-        "Bowling": 1051922.77,
-        "Food": 141220.11,
+        "Bowling": 1053472.79,
+        "Food": 141357.42,
         "League Fees": 126649.82,
         "Arcade": 86516.86,
         "Parties": 6634.0,
@@ -62669,15 +62723,15 @@
       "topItems": [
         {
           "name": "Time Bowling",
-          "revenue": 516281.35
+          "revenue": 517363.43
         },
         {
           "name": "Lane Reservation Charge",
-          "revenue": 275909.21
+          "revenue": 276113.15
         },
         {
           "name": "Rental Shoes",
-          "revenue": 170605.67
+          "revenue": 170869.67
         },
         {
           "name": "Arcade Daily Deposit",
@@ -62705,7 +62759,7 @@
         },
         {
           "name": "Chicken Wings",
-          "revenue": 12272.5
+          "revenue": 12289.5
         }
       ]
     },
@@ -95284,11 +95338,31 @@
               "laborCost": 138.3
             }
           }
+        },
+        "2026-12-12": {
+          "sales": 1770.0,
+          "tickets": 58,
+          "gratuity": 278.3,
+          "serviceChargeVip": 0.0,
+          "serviceChargeParty": 0.0,
+          "serviceChargeOther": 0.0,
+          "nonRevenueCollected": 0.0,
+          "hours": 6.95,
+          "laborCost": 117.45,
+          "scheduledShifts": 0,
+          "lateMinutes": 0,
+          "noShow": 0,
+          "byRole": {
+            "Bartender": {
+              "hours": 6.95,
+              "laborCost": 117.45
+            }
+          }
         }
       },
       "deptMix": {
-        "Bar": 861453.5,
-        "Food": 102425.03,
+        "Bar": 863178.5,
+        "Food": 102470.03,
         "Bowling": 15898.58,
         "League Fees": 5219.5,
         "Parties": 1260.0,
@@ -95302,7 +95376,7 @@
         },
         {
           "name": "Titos",
-          "revenue": 33310.0
+          "revenue": 33330.0
         },
         {
           "name": "Michelob Ultra Draft",
@@ -95322,15 +95396,15 @@
         },
         {
           "name": "Coors Light Draft",
-          "revenue": 21821.0
+          "revenue": 21837.0
         },
         {
           "name": "Well Vodka",
-          "revenue": 18360.0
+          "revenue": 18368.0
         },
         {
           "name": "Jack Daniels",
-          "revenue": 16020.0
+          "revenue": 16040.0
         },
         {
           "name": "Huckleberry Draft",
@@ -104957,11 +105031,31 @@
               "laborCost": 135.48
             }
           }
+        },
+        "2026-12-12": {
+          "sales": 974.01,
+          "tickets": 14,
+          "gratuity": 17.0,
+          "serviceChargeVip": 0.0,
+          "serviceChargeParty": 0.0,
+          "serviceChargeOther": 0.0,
+          "nonRevenueCollected": 0.0,
+          "hours": 5.32,
+          "laborCost": 89.85,
+          "scheduledShifts": 0,
+          "lateMinutes": 0,
+          "noShow": 0,
+          "byRole": {
+            "Bartender": {
+              "hours": 5.32,
+              "laborCost": 89.85
+            }
+          }
         }
       },
       "deptMix": {
-        "Bar": 720997.0,
-        "Food": 124343.86,
+        "Bar": 721489.0,
+        "Food": 124825.87,
         "Parties": 47256.0,
         "Bowling": 35046.43,
         "General Income": 1420.14,
@@ -104976,7 +105070,7 @@
         },
         {
           "name": "Titos",
-          "revenue": 28140.0
+          "revenue": 28160.0
         },
         {
           "name": "Pacifico Draft",
@@ -104992,7 +105086,7 @@
         },
         {
           "name": "Coors Light Draft",
-          "revenue": 21048.0
+          "revenue": 21080.0
         },
         {
           "name": "Catering - Unlimited Pizzas",
@@ -138333,11 +138427,31 @@
               "laborCost": 104.5
             }
           }
+        },
+        "2026-12-12": {
+          "sales": 768.99,
+          "tickets": 27,
+          "gratuity": 66.94,
+          "serviceChargeVip": 0.0,
+          "serviceChargeParty": 0.0,
+          "serviceChargeOther": 0.0,
+          "nonRevenueCollected": 0.0,
+          "hours": 3.93,
+          "laborCost": 66.47,
+          "scheduledShifts": 0,
+          "lateMinutes": 0,
+          "noShow": 0,
+          "byRole": {
+            "Bartender": {
+              "hours": 3.93,
+              "laborCost": 66.47
+            }
+          }
         }
       },
       "deptMix": {
-        "Bar": 385691.5,
-        "Food": 240807.21,
+        "Bar": 386447.5,
+        "Food": 240820.2,
         "Parties": 133667.0,
         "Bowling": 57672.6,
         "General Income": 2671.77,
@@ -174646,12 +174760,32 @@
               "laborCost": 123.93
             }
           }
+        },
+        "2026-12-12": {
+          "sales": 3189.12,
+          "tickets": 112,
+          "gratuity": 278.23,
+          "serviceChargeVip": 0.0,
+          "serviceChargeParty": 0.0,
+          "serviceChargeOther": 0.0,
+          "nonRevenueCollected": 0.0,
+          "hours": 6.97,
+          "laborCost": 117.74,
+          "scheduledShifts": 0,
+          "lateMinutes": 0,
+          "noShow": 0,
+          "byRole": {
+            "Bartender": {
+              "hours": 6.97,
+              "laborCost": 117.74
+            }
+          }
         }
       },
       "deptMix": {
-        "Bar": 363420.5,
-        "Food": 13722.63,
-        "Bowling": 3560.5,
+        "Bar": 365913.5,
+        "Food": 13876.75,
+        "Bowling": 4102.5,
         "Unknown": 0.0
       },
       "topItems": [
@@ -174669,7 +174803,7 @@
         },
         {
           "name": "Titos",
-          "revenue": 10710.0
+          "revenue": 10790.0
         },
         {
           "name": "Michelob Ultra Draft",
@@ -174677,11 +174811,11 @@
         },
         {
           "name": "Well Vodka",
-          "revenue": 10088.0
+          "revenue": 10104.0
         },
         {
           "name": "Well Tequila",
-          "revenue": 9208.0
+          "revenue": 9232.0
         },
         {
           "name": "Huckleberry Draft",
@@ -174689,11 +174823,11 @@
         },
         {
           "name": "Margarita",
-          "revenue": 8130.0
+          "revenue": 8160.0
         },
         {
           "name": "Jack Daniels",
-          "revenue": 8060.0
+          "revenue": 8100.0
         }
       ]
     },
@@ -183338,12 +183472,32 @@
               "laborCost": 135.22
             }
           }
+        },
+        "2026-12-12": {
+          "sales": 3020.53,
+          "tickets": 54,
+          "gratuity": 0.0,
+          "serviceChargeVip": 0.0,
+          "serviceChargeParty": 0.0,
+          "serviceChargeOther": 0.0,
+          "nonRevenueCollected": 0.0,
+          "hours": 5.02,
+          "laborCost": 95.32,
+          "scheduledShifts": 0,
+          "lateMinutes": 0,
+          "noShow": 0,
+          "byRole": {
+            "Front Desk": {
+              "hours": 5.02,
+              "laborCost": 95.32
+            }
+          }
         }
       },
       "deptMix": {
-        "Bowling": 292217.65,
+        "Bowling": 295194.68,
         "League Fees": 9388.0,
-        "Food": 5198.63,
+        "Food": 5242.13,
         "League Lineage": 3591.0,
         "General Income": 355.87,
         "Arcade": 78.0,
@@ -183353,15 +183507,15 @@
       "topItems": [
         {
           "name": "Time Bowling",
-          "revenue": 140129.51
+          "revenue": 142289.6
         },
         {
           "name": "Lane Reservation Charge",
-          "revenue": 76726.72
+          "revenue": 77033.66
         },
         {
           "name": "Rental Shoes",
-          "revenue": 45849.5
+          "revenue": 46359.5
         },
         {
           "name": "Game Bowling",
@@ -199346,11 +199500,31 @@
               "laborCost": 162.33
             }
           }
+        },
+        "2026-12-12": {
+          "sales": 842.85,
+          "tickets": 4,
+          "gratuity": 0.0,
+          "serviceChargeVip": 0.0,
+          "serviceChargeParty": 0.0,
+          "serviceChargeOther": 0.0,
+          "nonRevenueCollected": 0.0,
+          "hours": 5.43,
+          "laborCost": 108.67,
+          "scheduledShifts": 0,
+          "lateMinutes": 0,
+          "noShow": 0,
+          "byRole": {
+            "Scoretech": {
+              "hours": 5.43,
+              "laborCost": 108.67
+            }
+          }
         }
       },
       "deptMix": {
-        "Bowling": 209375.85,
-        "Food": 9114.19,
+        "Bowling": 210204.2,
+        "Food": 9128.69,
         "Arcade": 6419.0,
         "League Fees": 1670.0,
         "League Lineage": 1150.0,
@@ -199361,15 +199535,15 @@
       "topItems": [
         {
           "name": "Time Bowling",
-          "revenue": 81700.28
+          "revenue": 81749.28
         },
         {
           "name": "Lane Reservation Charge",
-          "revenue": 49085.88
+          "revenue": 49853.23
         },
         {
           "name": "Rental Shoes",
-          "revenue": 29257.0
+          "revenue": 29269.0
         },
         {
           "name": "Game Bowling",
@@ -209626,6 +209800,26 @@
             "Scoretech": {
               "hours": 7.62,
               "laborCost": 144.72
+            }
+          }
+        },
+        "2026-12-12": {
+          "sales": 0.0,
+          "tickets": 0,
+          "gratuity": 3.0,
+          "serviceChargeVip": 0.0,
+          "serviceChargeParty": 0.0,
+          "serviceChargeOther": 0.0,
+          "nonRevenueCollected": 0.0,
+          "hours": 4.02,
+          "laborCost": 76.32,
+          "scheduledShifts": 0,
+          "lateMinutes": 0,
+          "noShow": 0,
+          "byRole": {
+            "Scoretech": {
+              "hours": 4.02,
+              "laborCost": 76.32
             }
           }
         }
@@ -225263,10 +225457,30 @@
               "laborCost": 107.31
             }
           }
+        },
+        "2026-12-12": {
+          "sales": 244.78,
+          "tickets": 8,
+          "gratuity": 0.0,
+          "serviceChargeVip": 0.0,
+          "serviceChargeParty": 0.0,
+          "serviceChargeOther": 0.0,
+          "nonRevenueCollected": 0.0,
+          "hours": 2.78,
+          "laborCost": 47.04,
+          "scheduledShifts": 0,
+          "lateMinutes": 0,
+          "noShow": 0,
+          "byRole": {
+            "Cafe Front": {
+              "hours": 2.78,
+              "laborCost": 47.04
+            }
+          }
         }
       },
       "deptMix": {
-        "Food": 102752.35,
+        "Food": 102997.13,
         "Bowling": 8985.0,
         "Bar": 2720.0,
         "General Income": 267.02,
@@ -225277,7 +225491,7 @@
       "topItems": [
         {
           "name": "Large",
-          "revenue": 14321.0
+          "revenue": 14342.0
         },
         {
           "name": "Chicken Wings",
@@ -225309,11 +225523,11 @@
         },
         {
           "name": "Mozzarella Sticks",
-          "revenue": 3329.5
+          "revenue": 3340.5
         },
         {
           "name": "Concourse Nacho",
-          "revenue": 3177.5
+          "revenue": 3212.5
         }
       ]
     },
@@ -236279,6 +236493,26 @@
               "laborCost": 159.6
             }
           }
+        },
+        "2026-12-12": {
+          "sales": 0.0,
+          "tickets": 0,
+          "gratuity": 0.0,
+          "serviceChargeVip": 0.0,
+          "serviceChargeParty": 0.0,
+          "serviceChargeOther": 0.0,
+          "nonRevenueCollected": 0.0,
+          "hours": 6.12,
+          "laborCost": 116.22,
+          "scheduledShifts": 0,
+          "lateMinutes": 0,
+          "noShow": 0,
+          "byRole": {
+            "Prep/Pizza": {
+              "hours": 6.12,
+              "laborCost": 116.22
+            }
+          }
         }
       },
       "deptMix": {
@@ -238060,28 +238294,48 @@
               "laborCost": 101.12
             }
           }
+        },
+        "2026-12-12": {
+          "sales": 465.48,
+          "tickets": 15,
+          "gratuity": 94.0,
+          "serviceChargeVip": 0.0,
+          "serviceChargeParty": 0.0,
+          "serviceChargeOther": 0.0,
+          "nonRevenueCollected": 0.0,
+          "hours": 6.17,
+          "laborCost": 104.22,
+          "scheduledShifts": 0,
+          "lateMinutes": 0,
+          "noShow": 0,
+          "byRole": {
+            "Cafe Front": {
+              "hours": 6.17,
+              "laborCost": 104.22
+            }
+          }
         }
       },
       "deptMix": {
-        "Food": 56361.35,
+        "Food": 56826.83,
         "Bar": 190.0
       },
       "topItems": [
         {
           "name": "Large",
-          "revenue": 6466.0
+          "revenue": 6592.0
         },
         {
           "name": "Chicken Wings",
-          "revenue": 4766.0
+          "revenue": 4800.0
         },
         {
           "name": "Chicken Strips",
-          "revenue": 3175.5
+          "revenue": 3204.5
         },
         {
           "name": "Soda Pitcher",
-          "revenue": 2976.24
+          "revenue": 3031.92
         },
         {
           "name": "Large.",
@@ -238089,11 +238343,11 @@
         },
         {
           "name": "Medium",
-          "revenue": 2185.0
+          "revenue": 2221.0
         },
         {
           "name": "Mozzarella Sticks",
-          "revenue": 1834.0
+          "revenue": 1845.0
         },
         {
           "name": "Concourse Nacho",
@@ -244523,52 +244777,66 @@
           "scheduledShifts": 0,
           "lateMinutes": 0.0,
           "noShow": 0
+        },
+        "2026-12-12": {
+          "sales": 1466.52,
+          "tickets": 49,
+          "gratuity": 79.0,
+          "serviceChargeVip": 0.0,
+          "serviceChargeParty": 0.0,
+          "serviceChargeOther": 0.0,
+          "nonRevenueCollected": 0.0,
+          "hours": 0.0,
+          "laborCost": 0.0,
+          "scheduledShifts": 0,
+          "lateMinutes": 0.0,
+          "noShow": 0
         }
       },
       "deptMix": {
-        "Food": 17595.01,
+        "Food": 19061.53,
         "Bar": 64.0
       },
       "topItems": [
         {
           "name": "Large",
-          "revenue": 2541.0
-        },
-        {
-          "name": "Chicken Wings",
-          "revenue": 1105.0
+          "revenue": 2793.0
         },
         {
           "name": "Chicken Strips",
-          "revenue": 1087.5
+          "revenue": 1174.5
+        },
+        {
+          "name": "Chicken Wings",
+          "revenue": 1156.0
         },
         {
           "name": "Soda Pitcher",
-          "revenue": 1016.16
+          "revenue": 1113.6
         },
         {
           "name": "Crinkle Cut Fries",
-          "revenue": 920.0
+          "revenue": 1016.0
+        },
+        {
+          "name": "Mozzarella Sticks",
+          "revenue": 869.0
         },
         {
           "name": "Large.",
           "revenue": 810.0
         },
         {
-          "name": "Mozzarella Sticks",
-          "revenue": 792.0
+          "name": "Carne Asada Fries",
+          "revenue": 703.5
         },
         {
-          "name": "Carne Asada Fries",
-          "revenue": 648.0
+          "name": "Medium",
+          "revenue": 612.0
         },
         {
           "name": "Concourse Nacho",
           "revenue": 575.0
-        },
-        {
-          "name": "Medium",
-          "revenue": 522.0
         }
       ]
     },
@@ -245357,10 +245625,24 @@
           "scheduledShifts": 0,
           "lateMinutes": 0.0,
           "noShow": 0
+        },
+        "2026-12-12": {
+          "sales": 78.46,
+          "tickets": 6,
+          "gratuity": 16.0,
+          "serviceChargeVip": 0.0,
+          "serviceChargeParty": 0.0,
+          "serviceChargeOther": 0.0,
+          "nonRevenueCollected": 0.0,
+          "hours": 0.0,
+          "laborCost": 0.0,
+          "scheduledShifts": 0,
+          "lateMinutes": 0.0,
+          "noShow": 0
         }
       },
       "deptMix": {
-        "Food": 14845.14,
+        "Food": 14923.6,
         "Bar": 124.0
       },
       "topItems": [
@@ -245370,11 +245652,11 @@
         },
         {
           "name": "Crinkle Cut Fries",
-          "revenue": 912.0
+          "revenue": 920.0
         },
         {
           "name": "Chicken Wings",
-          "revenue": 900.0
+          "revenue": 917.0
         },
         {
           "name": "Carne Asada Fries",
@@ -245397,12 +245679,12 @@
           "revenue": 484.0
         },
         {
-          "name": "Mozzarella Sticks",
-          "revenue": 428.0
+          "name": "Large..",
+          "revenue": 442.0
         },
         {
-          "name": "Large..",
-          "revenue": 416.0
+          "name": "Mozzarella Sticks",
+          "revenue": 428.0
         }
       ]
     },
@@ -263071,6 +263353,20 @@
           "scheduledShifts": 0,
           "lateMinutes": 0.0,
           "noShow": 0
+        },
+        "2026-12-12": {
+          "sales": 0.0,
+          "tickets": 8,
+          "gratuity": 0.0,
+          "serviceChargeVip": 0.0,
+          "serviceChargeParty": 0.0,
+          "serviceChargeOther": 0.0,
+          "nonRevenueCollected": 0.0,
+          "hours": 0.0,
+          "laborCost": 0.0,
+          "scheduledShifts": 0,
+          "lateMinutes": 0.0,
+          "noShow": 0
         }
       },
       "deptMix": {
@@ -271363,26 +271659,6 @@
           "scheduledShifts": 0,
           "lateMinutes": 0.0,
           "noShow": 0
-        },
-        "2025-12-13": {
-          "sales": 0.0,
-          "tickets": 0,
-          "gratuity": 0.0,
-          "serviceChargeVip": 0.0,
-          "serviceChargeParty": 0.0,
-          "serviceChargeOther": 0.0,
-          "nonRevenueCollected": 0.0,
-          "hours": 6.75,
-          "laborCost": 202.5,
-          "scheduledShifts": 0,
-          "lateMinutes": 0,
-          "noShow": 0,
-          "byRole": {
-            "Role 0": {
-              "hours": 6.75,
-              "laborCost": 202.5
-            }
-          }
         },
         "2025-12-14": {
           "sales": 0.0,
@@ -282001,6 +282277,26 @@
               "laborCost": 140.22
             }
           }
+        },
+        "2026-12-12": {
+          "sales": 0.0,
+          "tickets": 0,
+          "gratuity": 0.0,
+          "serviceChargeVip": 0.0,
+          "serviceChargeParty": 0.0,
+          "serviceChargeOther": 0.0,
+          "nonRevenueCollected": 0.0,
+          "hours": 5.97,
+          "laborCost": 140.22,
+          "scheduledShifts": 0,
+          "lateMinutes": 0,
+          "noShow": 0,
+          "byRole": {
+            "Janitorial": {
+              "hours": 5.97,
+              "laborCost": 140.22
+            }
+          }
         }
       },
       "deptMix": {},
@@ -283657,6 +283953,26 @@
               "laborCost": 138.97
             }
           }
+        },
+        "2026-12-12": {
+          "sales": 0.0,
+          "tickets": 0,
+          "gratuity": 0.0,
+          "serviceChargeVip": 0.0,
+          "serviceChargeParty": 0.0,
+          "serviceChargeOther": 0.0,
+          "nonRevenueCollected": 0.0,
+          "hours": 6.22,
+          "laborCost": 136.77,
+          "scheduledShifts": 0,
+          "lateMinutes": 0,
+          "noShow": 0,
+          "byRole": {
+            "Line": {
+              "hours": 6.22,
+              "laborCost": 136.77
+            }
+          }
         }
       },
       "deptMix": {},
@@ -284486,6 +284802,26 @@
               "laborCost": 91.54
             }
           }
+        },
+        "2026-12-12": {
+          "sales": 0.0,
+          "tickets": 0,
+          "gratuity": 0.0,
+          "serviceChargeVip": 0.0,
+          "serviceChargeParty": 0.0,
+          "serviceChargeOther": 0.0,
+          "nonRevenueCollected": 0.0,
+          "hours": 5.0,
+          "laborCost": 84.5,
+          "scheduledShifts": 0,
+          "lateMinutes": 0,
+          "noShow": 0,
+          "byRole": {
+            "Cafe Front": {
+              "hours": 5.0,
+              "laborCost": 84.5
+            }
+          }
         }
       },
       "deptMix": {},
@@ -284592,26 +284928,6 @@
       "hiredAt": "2024-11-09T18:26:23+00:00",
       "active": true,
       "days": {
-        "2025-12-13": {
-          "sales": 0.0,
-          "tickets": 0,
-          "gratuity": 0.0,
-          "serviceChargeVip": 0.0,
-          "serviceChargeParty": 0.0,
-          "serviceChargeOther": 0.0,
-          "nonRevenueCollected": 0.0,
-          "hours": 8.13,
-          "laborCost": 162.67,
-          "scheduledShifts": 0,
-          "lateMinutes": 0,
-          "noShow": 0,
-          "byRole": {
-            "Maintenace": {
-              "hours": 8.13,
-              "laborCost": 162.67
-            }
-          }
-        },
         "2025-12-14": {
           "sales": 0.0,
           "tickets": 0,
@@ -286891,6 +287207,26 @@
               "laborCost": 120.33
             }
           }
+        },
+        "2026-12-12": {
+          "sales": 0.0,
+          "tickets": 0,
+          "gratuity": 0.0,
+          "serviceChargeVip": 0.0,
+          "serviceChargeParty": 0.0,
+          "serviceChargeOther": 0.0,
+          "nonRevenueCollected": 0.0,
+          "hours": 7.73,
+          "laborCost": 154.67,
+          "scheduledShifts": 0,
+          "lateMinutes": 0,
+          "noShow": 0,
+          "byRole": {
+            "Mechanic": {
+              "hours": 7.73,
+              "laborCost": 154.67
+            }
+          }
         }
       },
       "deptMix": {},
@@ -288254,6 +288590,26 @@
             "Scoretech": {
               "hours": 4.4,
               "laborCost": 74.36
+            }
+          }
+        },
+        "2026-12-12": {
+          "sales": 0.0,
+          "tickets": 0,
+          "gratuity": 0.0,
+          "serviceChargeVip": 0.0,
+          "serviceChargeParty": 0.0,
+          "serviceChargeOther": 0.0,
+          "nonRevenueCollected": 0.0,
+          "hours": 5.73,
+          "laborCost": 96.89,
+          "scheduledShifts": 0,
+          "lateMinutes": 0,
+          "noShow": 0,
+          "byRole": {
+            "Scoretech": {
+              "hours": 5.73,
+              "laborCost": 96.89
             }
           }
         }
@@ -292523,6 +292879,26 @@
               "laborCost": 107.4
             }
           }
+        },
+        "2026-12-12": {
+          "sales": 0.0,
+          "tickets": 0,
+          "gratuity": 0.0,
+          "serviceChargeVip": 0.0,
+          "serviceChargeParty": 0.0,
+          "serviceChargeOther": 0.0,
+          "nonRevenueCollected": 0.0,
+          "hours": 6.85,
+          "laborCost": 123.3,
+          "scheduledShifts": 0,
+          "lateMinutes": 0,
+          "noShow": 0,
+          "byRole": {
+            "Front Desk": {
+              "hours": 6.85,
+              "laborCost": 123.3
+            }
+          }
         }
       },
       "deptMix": {},
@@ -293611,6 +293987,26 @@
             "Cafe Front": {
               "hours": 5.52,
               "laborCost": 93.23
+            }
+          }
+        },
+        "2026-12-12": {
+          "sales": 0.0,
+          "tickets": 0,
+          "gratuity": 0.0,
+          "serviceChargeVip": 0.0,
+          "serviceChargeParty": 0.0,
+          "serviceChargeOther": 0.0,
+          "nonRevenueCollected": 0.0,
+          "hours": 5.03,
+          "laborCost": 85.06,
+          "scheduledShifts": 0,
+          "lateMinutes": 0,
+          "noShow": 0,
+          "byRole": {
+            "Cafe Front": {
+              "hours": 5.03,
+              "laborCost": 85.06
             }
           }
         }
@@ -296875,6 +297271,26 @@
               "laborCost": 312.5
             }
           }
+        },
+        "2026-12-12": {
+          "sales": 0.0,
+          "tickets": 0,
+          "gratuity": 0.0,
+          "serviceChargeVip": 0.0,
+          "serviceChargeParty": 0.0,
+          "serviceChargeOther": 0.0,
+          "nonRevenueCollected": 0.0,
+          "hours": 8.12,
+          "laborCost": 243.5,
+          "scheduledShifts": 0,
+          "lateMinutes": 0,
+          "noShow": 0,
+          "byRole": {
+            "Kitchen Manager": {
+              "hours": 8.12,
+              "laborCost": 243.5
+            }
+          }
         }
       },
       "deptMix": {},
@@ -299419,6 +299835,26 @@
             "Line": {
               "hours": 7.47,
               "laborCost": 179.2
+            }
+          }
+        },
+        "2026-12-12": {
+          "sales": 0.0,
+          "tickets": 0,
+          "gratuity": 0.0,
+          "serviceChargeVip": 0.0,
+          "serviceChargeParty": 0.0,
+          "serviceChargeOther": 0.0,
+          "nonRevenueCollected": 0.0,
+          "hours": 6.73,
+          "laborCost": 161.6,
+          "scheduledShifts": 0,
+          "lateMinutes": 0,
+          "noShow": 0,
+          "byRole": {
+            "Line": {
+              "hours": 6.73,
+              "laborCost": 161.6
             }
           }
         }
@@ -302180,6 +302616,26 @@
               "laborCost": 192.8
             }
           }
+        },
+        "2026-12-12": {
+          "sales": 0.0,
+          "tickets": 0,
+          "gratuity": 0.0,
+          "serviceChargeVip": 0.0,
+          "serviceChargeParty": 0.0,
+          "serviceChargeOther": 0.0,
+          "nonRevenueCollected": 0.0,
+          "hours": 4.27,
+          "laborCost": 102.4,
+          "scheduledShifts": 0,
+          "lateMinutes": 0,
+          "noShow": 0,
+          "byRole": {
+            "Prep/Pizza": {
+              "hours": 4.27,
+              "laborCost": 102.4
+            }
+          }
         }
       },
       "deptMix": {},
@@ -302498,26 +302954,6 @@
       "hiredAt": "2024-01-22T21:40:24+00:00",
       "active": false,
       "days": {
-        "2025-12-13": {
-          "sales": 0.0,
-          "tickets": 0,
-          "gratuity": 0.0,
-          "serviceChargeVip": 0.0,
-          "serviceChargeParty": 0.0,
-          "serviceChargeOther": 0.0,
-          "nonRevenueCollected": 0.0,
-          "hours": 6.15,
-          "laborCost": 129.15,
-          "scheduledShifts": 0,
-          "lateMinutes": 0,
-          "noShow": 0,
-          "byRole": {
-            "Maintenace": {
-              "hours": 6.15,
-              "laborCost": 129.15
-            }
-          }
-        },
         "2025-12-14": {
           "sales": 0.0,
           "tickets": 0,
@@ -308439,6 +308875,26 @@
               "laborCost": 217.8
             }
           }
+        },
+        "2026-12-12": {
+          "sales": 0.0,
+          "tickets": 0,
+          "gratuity": 0.0,
+          "serviceChargeVip": 0.0,
+          "serviceChargeParty": 0.0,
+          "serviceChargeOther": 0.0,
+          "nonRevenueCollected": 0.0,
+          "hours": 8.07,
+          "laborCost": 217.8,
+          "scheduledShifts": 0,
+          "lateMinutes": 0,
+          "noShow": 0,
+          "byRole": {
+            "Maintenace": {
+              "hours": 8.07,
+              "laborCost": 217.8
+            }
+          }
         }
       },
       "deptMix": {},
@@ -309711,6 +310167,26 @@
             "Scoretech": {
               "hours": 6.98,
               "laborCost": 118.02
+            }
+          }
+        },
+        "2026-12-12": {
+          "sales": 0.0,
+          "tickets": 0,
+          "gratuity": 0.0,
+          "serviceChargeVip": 0.0,
+          "serviceChargeParty": 0.0,
+          "serviceChargeOther": 0.0,
+          "nonRevenueCollected": 0.0,
+          "hours": 6.83,
+          "laborCost": 115.48,
+          "scheduledShifts": 0,
+          "lateMinutes": 0,
+          "noShow": 0,
+          "byRole": {
+            "Scoretech": {
+              "hours": 6.83,
+              "laborCost": 115.48
             }
           }
         }
@@ -311141,26 +311617,6 @@
       "hiredAt": "2024-01-22T21:40:21+00:00",
       "active": true,
       "days": {
-        "2025-12-13": {
-          "sales": 0.0,
-          "tickets": 0,
-          "gratuity": 0.0,
-          "serviceChargeVip": 0.0,
-          "serviceChargeParty": 0.0,
-          "serviceChargeOther": 0.0,
-          "nonRevenueCollected": 0.0,
-          "hours": 8.03,
-          "laborCost": 176.73,
-          "scheduledShifts": 0,
-          "lateMinutes": 0,
-          "noShow": 0,
-          "byRole": {
-            "Maintenace": {
-              "hours": 8.03,
-              "laborCost": 176.73
-            }
-          }
-        },
         "2025-12-15": {
           "sales": 0.0,
           "tickets": 0,
@@ -316033,7 +316489,7 @@
       "hiredAt": "2024-01-22T21:40:25+00:00",
       "active": true,
       "days": {
-        "2025-12-12": {
+        "2025-12-13": {
           "sales": 0.0,
           "tickets": 0,
           "gratuity": 0.0,
@@ -316046,26 +316502,6 @@
           "scheduledShifts": 1,
           "lateMinutes": 0,
           "noShow": 1
-        },
-        "2025-12-13": {
-          "sales": 0.0,
-          "tickets": 0,
-          "gratuity": 0.0,
-          "serviceChargeVip": 0.0,
-          "serviceChargeParty": 0.0,
-          "serviceChargeOther": 0.0,
-          "nonRevenueCollected": 0.0,
-          "hours": 7.9,
-          "laborCost": 173.8,
-          "scheduledShifts": 0,
-          "lateMinutes": 0,
-          "noShow": 0,
-          "byRole": {
-            "Maintenace": {
-              "hours": 7.9,
-              "laborCost": 173.8
-            }
-          }
         },
         "2025-12-14": {
           "sales": 0.0,
@@ -320726,6 +321162,26 @@
               "laborCost": 187.37
             }
           }
+        },
+        "2026-12-12": {
+          "sales": 0.0,
+          "tickets": 0,
+          "gratuity": 0.0,
+          "serviceChargeVip": 0.0,
+          "serviceChargeParty": 0.0,
+          "serviceChargeOther": 0.0,
+          "nonRevenueCollected": 0.0,
+          "hours": 7.67,
+          "laborCost": 168.67,
+          "scheduledShifts": 0,
+          "lateMinutes": 0,
+          "noShow": 0,
+          "byRole": {
+            "Mechanic": {
+              "hours": 7.67,
+              "laborCost": 168.67
+            }
+          }
         }
       },
       "deptMix": {},
@@ -322511,6 +322967,26 @@
               "laborCost": 86.19
             }
           }
+        },
+        "2026-12-12": {
+          "sales": 0.0,
+          "tickets": 0,
+          "gratuity": 0.0,
+          "serviceChargeVip": 0.0,
+          "serviceChargeParty": 0.0,
+          "serviceChargeOther": 0.0,
+          "nonRevenueCollected": 0.0,
+          "hours": 6.2,
+          "laborCost": 104.78,
+          "scheduledShifts": 0,
+          "lateMinutes": 0,
+          "noShow": 0,
+          "byRole": {
+            "Dish/Prep": {
+              "hours": 6.2,
+              "laborCost": 104.78
+            }
+          }
         }
       },
       "deptMix": {},
@@ -324026,6 +324502,26 @@
             "Scoretech": {
               "hours": 6.97,
               "laborCost": 125.4
+            }
+          }
+        },
+        "2026-12-12": {
+          "sales": 0.0,
+          "tickets": 0,
+          "gratuity": 0.0,
+          "serviceChargeVip": 0.0,
+          "serviceChargeParty": 0.0,
+          "serviceChargeOther": 0.0,
+          "nonRevenueCollected": 0.0,
+          "hours": 7.83,
+          "laborCost": 141.0,
+          "scheduledShifts": 0,
+          "lateMinutes": 0,
+          "noShow": 0,
+          "byRole": {
+            "Scoretech": {
+              "hours": 7.83,
+              "laborCost": 141.0
             }
           }
         }
