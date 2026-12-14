@@ -1,5 +1,5 @@
 {
-  "pulledAt": "2026-12-13T04:36:06",
+  "pulledAt": "2026-12-14T04:36:04",
   "reservations": [
     {
       "id": 37008,
@@ -32045,7 +32045,7 @@
       "id": 42988,
       "created": "2026-11-25T21:38:31",
       "event": "2026-12-13",
-      "statusId": 0,
+      "statusId": 2,
       "type": "Online Reservations",
       "accountId": 12821,
       "transactionId": 866341,
@@ -33631,7 +33631,7 @@
       "id": 43103,
       "created": "2026-12-02T14:57:28",
       "event": "2026-12-13",
-      "statusId": 0,
+      "statusId": 2,
       "type": "Online Reservations",
       "accountId": 12886,
       "transactionId": 868858,
@@ -33769,7 +33769,7 @@
       "id": 43114,
       "created": "2026-12-03T10:08:50",
       "event": "2026-12-13",
-      "statusId": 0,
+      "statusId": 2,
       "type": "Online Reservations",
       "accountId": 12892,
       "transactionId": 869289,
@@ -36235,7 +36235,7 @@
       "id": 43316,
       "created": "2026-12-09T17:08:28",
       "event": "2026-12-13",
-      "statusId": 0,
+      "statusId": 2,
       "type": "Online Reservations",
       "accountId": 12961,
       "transactionId": 872368,
@@ -36598,7 +36598,7 @@
       "id": 43343,
       "created": "2026-12-11T22:17:23",
       "event": "2026-12-13",
-      "statusId": 0,
+      "statusId": 2,
       "type": "Online Reservations",
       "accountId": 12979,
       "transactionId": 873588,
@@ -36760,7 +36760,7 @@
       "id": 43355,
       "created": "2026-12-12T17:01:23",
       "event": "2026-12-13",
-      "statusId": 0,
+      "statusId": 2,
       "type": "Online Reservations",
       "accountId": 12985,
       "transactionId": 873753,
@@ -36802,7 +36802,7 @@
       "id": 43358,
       "created": "2026-12-12T21:37:26",
       "event": "2026-12-13",
-      "statusId": 0,
+      "statusId": 2,
       "type": "Online Reservations",
       "accountId": 12987,
       "transactionId": 874036,
@@ -36811,6 +36811,168 @@
       "txnIds": [
         874035,
         874036
+      ]
+    },
+    {
+      "id": 43359,
+      "created": "2026-12-13T10:18:22",
+      "event": "2026-12-13",
+      "statusId": 2,
+      "type": "Adult Party",
+      "accountId": null,
+      "transactionId": null,
+      "title": "New Reservation",
+      "parentId": null,
+      "txnIds": []
+    },
+    {
+      "id": 43360,
+      "created": "2026-12-13T10:31:34",
+      "event": "2026-12-17",
+      "statusId": 0,
+      "type": "Online Reservations",
+      "accountId": 12988,
+      "transactionId": 874136,
+      "title": "Rosie Aburto",
+      "parentId": null,
+      "txnIds": [
+        874135,
+        874136
+      ]
+    },
+    {
+      "id": 43361,
+      "created": "2026-12-13T11:04:24",
+      "event": "2026-12-13",
+      "statusId": 2,
+      "type": "Adult Party",
+      "accountId": null,
+      "transactionId": null,
+      "title": "New Reservation",
+      "parentId": null,
+      "txnIds": []
+    },
+    {
+      "id": 43362,
+      "created": "2026-12-13T11:12:34",
+      "event": "2026-12-30",
+      "statusId": 0,
+      "type": "Online Reservations",
+      "accountId": 12989,
+      "transactionId": 874140,
+      "title": "Jami Passarella",
+      "parentId": null,
+      "txnIds": [
+        874139,
+        874140
+      ]
+    },
+    {
+      "id": 43364,
+      "created": "2026-12-13T12:42:11",
+      "event": "2026-12-17",
+      "statusId": 2,
+      "type": "Adult Party",
+      "accountId": null,
+      "transactionId": null,
+      "title": "New Reservation",
+      "parentId": null,
+      "txnIds": []
+    },
+    {
+      "id": 43365,
+      "created": "2026-12-13T12:42:15",
+      "event": "2026-12-17",
+      "statusId": 2,
+      "type": "Adult Party",
+      "accountId": null,
+      "transactionId": null,
+      "title": "New Reservation",
+      "parentId": null,
+      "txnIds": []
+    },
+    {
+      "id": 43366,
+      "created": "2026-12-13T13:39:36",
+      "event": "2026-12-14",
+      "statusId": 0,
+      "type": "Online Reservations",
+      "accountId": 12990,
+      "transactionId": 874186,
+      "title": "Eric Salgado",
+      "parentId": null,
+      "txnIds": [
+        874185,
+        874186
+      ]
+    },
+    {
+      "id": 43367,
+      "created": "2026-12-13T16:00:16",
+      "event": "2026-12-14",
+      "statusId": 2,
+      "type": "Adult Party",
+      "accountId": null,
+      "transactionId": null,
+      "title": "New Reservation",
+      "parentId": null,
+      "txnIds": []
+    },
+    {
+      "id": 43368,
+      "created": "2026-12-13T16:00:28",
+      "event": "2026-12-14",
+      "statusId": 2,
+      "type": "Adult Party",
+      "accountId": null,
+      "transactionId": null,
+      "title": "New Reservation",
+      "parentId": null,
+      "txnIds": []
+    },
+    {
+      "id": 43369,
+      "created": "2026-12-13T19:08:39",
+      "event": "2026-12-23",
+      "statusId": 0,
+      "type": "Online Reservations",
+      "accountId": 12991,
+      "transactionId": 874466,
+      "title": "Diane Weisman",
+      "parentId": null,
+      "txnIds": [
+        874465,
+        874466
+      ]
+    },
+    {
+      "id": 43370,
+      "created": "2026-12-13T19:24:40",
+      "event": "2026-12-17",
+      "statusId": 0,
+      "type": "Online Reservations",
+      "accountId": 12992,
+      "transactionId": 874493,
+      "title": "Jeni Nielsen",
+      "parentId": null,
+      "txnIds": [
+        874492,
+        874493
+      ]
+    },
+    {
+      "id": 43371,
+      "created": "2026-12-13T20:38:40",
+      "event": "2026-12-14",
+      "statusId": 0,
+      "type": "Online Reservations",
+      "accountId": 12993,
+      "transactionId": 874565,
+      "title": "Tatiana Thompson",
+      "parentId": null,
+      "txnIds": [
+        874564,
+        874565
       ]
     }
   ],
@@ -153721,6 +153883,139 @@
       "at": "2026-12-12T21:37:27",
       "amount": 245.14,
       "txnId": 874035
+    },
+    {
+      "id": 39287,
+      "accountId": 12988,
+      "at": "2026-12-13T10:31:35",
+      "amount": 278.1,
+      "txnId": 874135
+    },
+    {
+      "id": 39288,
+      "accountId": 12949,
+      "at": "2026-12-13T10:47:44",
+      "amount": -946.38,
+      "txnId": 871799
+    },
+    {
+      "id": 39289,
+      "accountId": 12989,
+      "at": "2026-12-13T11:12:35",
+      "amount": 101.97,
+      "txnId": 874139
+    },
+    {
+      "id": 39290,
+      "accountId": 12889,
+      "at": "2026-12-13T11:42:30",
+      "amount": -892.0,
+      "txnId": 869282
+    },
+    {
+      "id": 39291,
+      "accountId": 12931,
+      "at": "2026-12-13T12:32:16",
+      "amount": -166.86,
+      "txnId": 871547
+    },
+    {
+      "id": 39292,
+      "accountId": 12911,
+      "at": "2026-12-13T13:03:04",
+      "amount": -435.69,
+      "txnId": 869967
+    },
+    {
+      "id": 39293,
+      "accountId": 12987,
+      "at": "2026-12-13T13:18:08",
+      "amount": -245.14,
+      "txnId": 874036
+    },
+    {
+      "id": 39294,
+      "accountId": 12821,
+      "at": "2026-12-13T13:24:24",
+      "amount": -245.14,
+      "txnId": 866341
+    },
+    {
+      "id": 39295,
+      "accountId": 12990,
+      "at": "2026-12-13T13:39:37",
+      "amount": 203.94,
+      "txnId": 874185
+    },
+    {
+      "id": 39296,
+      "accountId": 12985,
+      "at": "2026-12-13T14:14:42",
+      "amount": -245.14,
+      "txnId": 873753
+    },
+    {
+      "id": 39297,
+      "accountId": 12886,
+      "at": "2026-12-13T14:47:41",
+      "amount": -367.71,
+      "txnId": 868858
+    },
+    {
+      "id": 39298,
+      "accountId": 12892,
+      "at": "2026-12-13T15:52:32",
+      "amount": -245.14,
+      "txnId": 869289
+    },
+    {
+      "id": 39299,
+      "accountId": 12979,
+      "at": "2026-12-13T17:45:53",
+      "amount": -245.14,
+      "txnId": 873588
+    },
+    {
+      "id": 39300,
+      "accountId": 12961,
+      "at": "2026-12-13T18:20:55",
+      "amount": -245.14,
+      "txnId": 872368
+    },
+    {
+      "id": 39301,
+      "accountId": 12926,
+      "at": "2026-12-13T18:57:27",
+      "amount": -245.14,
+      "txnId": 871307
+    },
+    {
+      "id": 39302,
+      "accountId": 12991,
+      "at": "2026-12-13T19:08:41",
+      "amount": 305.91,
+      "txnId": 874465
+    },
+    {
+      "id": 39303,
+      "accountId": 12992,
+      "at": "2026-12-13T19:24:41",
+      "amount": 407.88,
+      "txnId": 874492
+    },
+    {
+      "id": 39304,
+      "accountId": 12993,
+      "at": "2026-12-13T20:38:42",
+      "amount": 101.97,
+      "txnId": 874564
+    },
+    {
+      "id": 39305,
+      "accountId": 1,
+      "at": "2026-12-14T03:52:51",
+      "amount": -6.73,
+      "txnId": 874308
     }
   ],
   "accounts": [
@@ -197262,6 +197557,36 @@
     {
       "id": 12987,
       "name": "12/13/2026 Jesus Jaimes",
+      "collection": "Event"
+    },
+    {
+      "id": 12988,
+      "name": "12/17/2026 Rosie Aburto",
+      "collection": "Event"
+    },
+    {
+      "id": 12989,
+      "name": "12/30/2026 Jami Passarella",
+      "collection": "Event"
+    },
+    {
+      "id": 12990,
+      "name": "12/14/2026 Eric Salgado",
+      "collection": "Event"
+    },
+    {
+      "id": 12991,
+      "name": "12/23/2026 Diane Weisman",
+      "collection": "Event"
+    },
+    {
+      "id": 12992,
+      "name": "12/17/2026 Jeni Nielsen",
+      "collection": "Event"
+    },
+    {
+      "id": 12993,
+      "name": "12/14/2026 Tatiana Thompson",
       "collection": "Event"
     }
   ]

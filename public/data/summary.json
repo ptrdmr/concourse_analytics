@@ -1,30 +1,30 @@
 {
-  "generatedAt": "2026-12-13T04:31:32.751191",
+  "generatedAt": "2026-12-14T04:31:33.059427",
   "dateRange": [
     "2023-01-01",
-    "2026-12-12"
+    "2026-12-13"
   ],
-  "totalRevenue": 22674045.67,
+  "totalRevenue": 22692941.49,
   "departments": {
     "Arcade": {
-      "revenue": 157035.81,
-      "quantity": 4212,
-      "transactions": 3942,
+      "revenue": 157632.81,
+      "quantity": 4213,
+      "transactions": 3943,
       "uniqueItems": 5,
       "categories": [
         "Arcade"
       ],
       "dateRange": [
         "2023-12-07",
-        "2026-12-07"
+        "2026-12-13"
       ],
       "countsAsRevenue": true
     },
     "Bar": {
-      "revenue": 5533443.15,
-      "quantity": 656907,
-      "transactions": 645007,
-      "uniqueItems": 617,
+      "revenue": 5538716.65,
+      "quantity": 657513,
+      "transactions": 645608,
+      "uniqueItems": 618,
       "categories": [
         "Bar",
         "Bottle Beer",
@@ -35,14 +35,14 @@
       ],
       "dateRange": [
         "2023-05-26",
-        "2026-12-12"
+        "2026-12-13"
       ],
       "countsAsRevenue": true
     },
     "Bowling": {
-      "revenue": 6016373.51,
-      "quantity": 8318815,
-      "transactions": 468195,
+      "revenue": 6019304.51,
+      "quantity": 8322146,
+      "transactions": 468368,
       "uniqueItems": 47,
       "categories": [
         "Bowling",
@@ -54,15 +54,15 @@
       ],
       "dateRange": [
         "2023-01-01",
-        "2026-12-12"
+        "2026-12-13"
       ],
       "countsAsRevenue": true
     },
     "Food": {
-      "revenue": 3617993.41,
-      "quantity": 390238,
-      "transactions": 362226,
-      "uniqueItems": 241,
+      "revenue": 3622167.66,
+      "quantity": 390559,
+      "transactions": 362531,
+      "uniqueItems": 242,
       "categories": [
         "Appetizers & Sides",
         "Beverages",
@@ -80,28 +80,28 @@
       ],
       "dateRange": [
         "2023-05-26",
-        "2026-12-12"
+        "2026-12-13"
       ],
       "countsAsRevenue": true
     },
     "General Income": {
-      "revenue": 41123.11,
-      "quantity": 1406,
-      "transactions": 1408,
+      "revenue": 41185.63,
+      "quantity": 1409,
+      "transactions": 1411,
       "uniqueItems": 1,
       "categories": [
         "Processing Fee"
       ],
       "dateRange": [
         "2024-07-12",
-        "2026-12-12"
+        "2026-12-13"
       ],
       "countsAsRevenue": true
     },
     "League Fees": {
       "revenue": 3067324.03,
-      "quantity": 184593,
-      "transactions": 49792,
+      "quantity": 184713,
+      "transactions": 49794,
       "uniqueItems": 127,
       "categories": [
         "League Bowling",
@@ -109,42 +109,42 @@
       ],
       "dateRange": [
         "2023-06-01",
-        "2026-12-10"
+        "2026-12-13"
       ],
       "countsAsRevenue": true
     },
     "League Lineage": {
-      "revenue": 145438.0,
-      "quantity": 8570,
-      "transactions": 6913,
+      "revenue": 147680.0,
+      "quantity": 8688,
+      "transactions": 7031,
       "uniqueItems": 16,
       "categories": [
         "League Lineage"
       ],
       "dateRange": [
         "2026-09-17",
-        "2026-12-10"
+        "2026-12-13"
       ],
       "countsAsRevenue": true
     },
     "League Prize Fund": {
-      "revenue": 109460.5,
-      "quantity": 9208,
-      "transactions": 7537,
+      "revenue": 111818.5,
+      "quantity": 9327,
+      "transactions": 7656,
       "uniqueItems": 29,
       "categories": [
         "League Prize Fund"
       ],
       "dateRange": [
         "2026-09-17",
-        "2026-12-10"
+        "2026-12-13"
       ],
       "countsAsRevenue": false
     },
     "Parties": {
-      "revenue": 4091474.65,
-      "quantity": 1553630,
-      "transactions": 26846,
+      "revenue": 4095090.2,
+      "quantity": 1556383,
+      "transactions": 26883,
       "uniqueItems": 53,
       "categories": [
         "Catering",
@@ -152,7 +152,7 @@
       ],
       "dateRange": [
         "2023-05-26",
-        "2026-12-12"
+        "2026-12-13"
       ],
       "countsAsRevenue": true
     },
@@ -216,6 +216,6 @@
     "departments": {
       "League Prize Fund": "Held for league prize funds"
     },
-    "total": 109460.5
+    "total": 111818.5
   }
 }
