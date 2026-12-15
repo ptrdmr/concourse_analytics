@@ -1,5 +1,5 @@
 {
-  "pulledAt": "2026-12-14T04:36:04",
+  "pulledAt": "2026-12-15T04:36:02",
   "reservations": [
     {
       "id": 37008,
@@ -31981,7 +31981,8 @@
       "transactionId": null,
       "title": "Brian Steelman - Pair + Spare",
       "parentId": null,
-      "txnIds": []
+      "txnIds": [],
+      "goneAt": "2026-12-15"
     },
     {
       "id": 42984,
@@ -34626,7 +34627,7 @@
       "id": 43190,
       "created": "2026-12-04T14:09:25",
       "event": "2026-12-16",
-      "statusId": 0,
+      "statusId": 2,
       "type": "Online Reservations",
       "accountId": 12907,
       "transactionId": 869912,
@@ -35896,7 +35897,8 @@
       "transactionId": null,
       "title": "Christina Negrete",
       "parentId": null,
-      "txnIds": []
+      "txnIds": [],
+      "goneAt": "2026-12-15"
     },
     {
       "id": 43291,
@@ -36426,14 +36428,17 @@
     {
       "id": 43330,
       "created": "2026-12-11T12:09:15",
-      "event": "2026-12-18",
+      "event": "2026-12-17",
       "statusId": 2,
-      "type": "Undefined",
-      "accountId": null,
-      "transactionId": null,
-      "title": "Strike Zone - Bryan",
+      "type": "Strikezone 4 Lane Suite",
+      "accountId": 12994,
+      "transactionId": 874606,
+      "title": "PDC Interiors",
       "parentId": null,
-      "txnIds": []
+      "txnIds": [
+        874605,
+        874606
+      ]
     },
     {
       "id": 43331,
@@ -36895,7 +36900,7 @@
       "id": 43366,
       "created": "2026-12-13T13:39:36",
       "event": "2026-12-14",
-      "statusId": 0,
+      "statusId": 2,
       "type": "Online Reservations",
       "accountId": 12990,
       "transactionId": 874186,
@@ -36964,7 +36969,7 @@
       "id": 43371,
       "created": "2026-12-13T20:38:40",
       "event": "2026-12-14",
-      "statusId": 0,
+      "statusId": 2,
       "type": "Online Reservations",
       "accountId": 12993,
       "transactionId": 874565,
@@ -36973,6 +36978,204 @@
       "txnIds": [
         874564,
         874565
+      ]
+    },
+    {
+      "id": 43372,
+      "created": "2026-12-14T11:14:47",
+      "event": "2026-12-17",
+      "statusId": 2,
+      "type": "Undefined",
+      "accountId": null,
+      "transactionId": null,
+      "title": "New Reservation",
+      "parentId": null,
+      "txnIds": []
+    },
+    {
+      "id": 43373,
+      "created": "2026-12-14T11:14:55",
+      "event": "2026-12-17",
+      "statusId": 2,
+      "type": "Undefined",
+      "accountId": null,
+      "transactionId": null,
+      "title": "New Reservation",
+      "parentId": null,
+      "txnIds": []
+    },
+    {
+      "id": 43374,
+      "created": "2026-12-14T11:27:48",
+      "event": "2026-12-22",
+      "statusId": 0,
+      "type": "Online Reservations",
+      "accountId": 12995,
+      "transactionId": 874608,
+      "title": "Stephanie Sloan",
+      "parentId": null,
+      "txnIds": [
+        874607,
+        874608
+      ]
+    },
+    {
+      "id": 43375,
+      "created": "2026-12-14T11:29:51",
+      "event": "2026-12-15",
+      "statusId": 2,
+      "type": "Make-up/Pre-Bowl",
+      "accountId": null,
+      "transactionId": null,
+      "title": "Christina Flynn",
+      "parentId": null,
+      "txnIds": []
+    },
+    {
+      "id": 43376,
+      "created": "2026-12-14T12:05:48",
+      "event": "2026-12-18",
+      "statusId": 0,
+      "type": "Online Reservations",
+      "accountId": 12996,
+      "transactionId": 874611,
+      "title": "Mary Gutaskus",
+      "parentId": null,
+      "txnIds": [
+        874610,
+        874611
+      ]
+    },
+    {
+      "id": 43377,
+      "created": "2026-12-14T14:01:12",
+      "event": "2026-12-18",
+      "statusId": 2,
+      "type": "Pair and Spair",
+      "accountId": 12997,
+      "transactionId": 874614,
+      "title": "Luis Woo",
+      "parentId": null,
+      "txnIds": [
+        874613,
+        874614
+      ]
+    },
+    {
+      "id": 43378,
+      "created": "2026-12-14T14:03:46",
+      "event": "2026-12-18",
+      "statusId": 2,
+      "type": "Undefined",
+      "accountId": null,
+      "transactionId": null,
+      "title": "New Reservation",
+      "parentId": null,
+      "txnIds": []
+    },
+    {
+      "id": 43379,
+      "created": "2026-12-14T14:03:55",
+      "event": "2026-12-18",
+      "statusId": 2,
+      "type": "Undefined",
+      "accountId": null,
+      "transactionId": null,
+      "title": "New Reservation",
+      "parentId": null,
+      "txnIds": []
+    },
+    {
+      "id": 43380,
+      "created": "2026-12-14T14:34:55",
+      "event": "2026-12-20",
+      "statusId": 2,
+      "type": "Pair and Spair",
+      "accountId": 12998,
+      "transactionId": 874616,
+      "title": "UsAgain",
+      "parentId": null,
+      "txnIds": [
+        874615,
+        874616
+      ]
+    },
+    {
+      "id": 43381,
+      "created": "2026-12-14T14:36:14",
+      "event": "2026-12-20",
+      "statusId": 2,
+      "type": "Undefined",
+      "accountId": null,
+      "transactionId": null,
+      "title": "New Reservation",
+      "parentId": null,
+      "txnIds": []
+    },
+    {
+      "id": 43382,
+      "created": "2026-12-14T19:32:44",
+      "event": "2027-01-07",
+      "statusId": 2,
+      "type": "Make-up/Pre-Bowl",
+      "accountId": null,
+      "transactionId": null,
+      "title": "TM 2 MNO INEZ GARIBAY",
+      "parentId": null,
+      "txnIds": []
+    },
+    {
+      "id": 43383,
+      "created": "2026-12-14T19:41:00",
+      "event": "2026-12-16",
+      "statusId": 2,
+      "type": "Make-up/Pre-Bowl",
+      "accountId": null,
+      "transactionId": null,
+      "title": "MNO TM 14 Mathew Piper",
+      "parentId": null,
+      "txnIds": []
+    },
+    {
+      "id": 43384,
+      "created": "2026-12-14T19:44:52",
+      "event": "2026-12-23",
+      "statusId": 0,
+      "type": "Online Reservations",
+      "accountId": 12999,
+      "transactionId": 874784,
+      "title": "Carly Radomski",
+      "parentId": null,
+      "txnIds": [
+        874783,
+        874784
+      ]
+    },
+    {
+      "id": 43385,
+      "created": "2026-12-14T20:47:03",
+      "event": "2026-12-16",
+      "statusId": 2,
+      "type": "Adult Party",
+      "accountId": null,
+      "transactionId": null,
+      "title": "New Reservation",
+      "parentId": null,
+      "txnIds": []
+    },
+    {
+      "id": 43386,
+      "created": "2026-12-14T22:36:54",
+      "event": "2026-12-21",
+      "statusId": 0,
+      "type": "Online Reservations",
+      "accountId": 13000,
+      "transactionId": 874836,
+      "title": "Tory Spencer",
+      "parentId": null,
+      "txnIds": [
+        874835,
+        874836
       ]
     }
   ],
@@ -154016,6 +154219,76 @@
       "at": "2026-12-14T03:52:51",
       "amount": -6.73,
       "txnId": 874308
+    },
+    {
+      "id": 39306,
+      "accountId": 12994,
+      "at": "2026-12-14T11:14:26",
+      "amount": 1868.4,
+      "txnId": 874605
+    },
+    {
+      "id": 39307,
+      "accountId": 12995,
+      "at": "2026-12-14T11:27:50",
+      "amount": 203.94,
+      "txnId": 874607
+    },
+    {
+      "id": 39308,
+      "accountId": 10324,
+      "at": "2026-12-14T11:37:06",
+      "amount": -203.94,
+      "txnId": 874609
+    },
+    {
+      "id": 39309,
+      "accountId": 12996,
+      "at": "2026-12-14T12:05:50",
+      "amount": 203.94,
+      "txnId": 874610
+    },
+    {
+      "id": 39310,
+      "accountId": 12997,
+      "at": "2026-12-14T14:02:07",
+      "amount": 602.55,
+      "txnId": 874613
+    },
+    {
+      "id": 39311,
+      "accountId": 12998,
+      "at": "2026-12-14T14:35:38",
+      "amount": 803.4,
+      "txnId": 874615
+    },
+    {
+      "id": 39312,
+      "accountId": 12990,
+      "at": "2026-12-14T16:08:19",
+      "amount": -203.94,
+      "txnId": 874186
+    },
+    {
+      "id": 39313,
+      "accountId": 12993,
+      "at": "2026-12-14T16:57:17",
+      "amount": -101.97,
+      "txnId": 874565
+    },
+    {
+      "id": 39314,
+      "accountId": 12999,
+      "at": "2026-12-14T19:44:54",
+      "amount": 407.88,
+      "txnId": 874783
+    },
+    {
+      "id": 39315,
+      "accountId": 13000,
+      "at": "2026-12-14T22:36:55",
+      "amount": 203.94,
+      "txnId": 874835
     }
   ],
   "accounts": [
@@ -197587,6 +197860,41 @@
     {
       "id": 12993,
       "name": "12/14/2026 Tatiana Thompson",
+      "collection": "Event"
+    },
+    {
+      "id": 12994,
+      "name": "PDC Interiors 12-17-26",
+      "collection": "VIP Suites"
+    },
+    {
+      "id": 12995,
+      "name": "12/22/2026 Stephanie Sloan",
+      "collection": "Event"
+    },
+    {
+      "id": 12996,
+      "name": "12/18/2026 Mary Gutaskus",
+      "collection": "Event"
+    },
+    {
+      "id": 12997,
+      "name": "Luis Woo 12-18-26",
+      "collection": "Pair & Spare"
+    },
+    {
+      "id": 12998,
+      "name": "UsAgain 12-20-26",
+      "collection": "Pair & Spare"
+    },
+    {
+      "id": 12999,
+      "name": "12/23/2026 Carly Radomski",
+      "collection": "Event"
+    },
+    {
+      "id": 13000,
+      "name": "12/21/2026 Tory Spencer",
       "collection": "Event"
     }
   ]
