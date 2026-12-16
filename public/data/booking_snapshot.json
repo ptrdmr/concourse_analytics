@@ -1,5 +1,5 @@
 {
-  "pulledAt": "2026-12-15T04:36:02",
+  "pulledAt": "2026-12-16T10:25:09",
   "reservations": [
     {
       "id": 37008,
@@ -15545,7 +15545,8 @@
       "parentId": null,
       "txnIds": [
         832419,
-        832420
+        832420,
+        874904
       ]
     },
     {
@@ -25970,7 +25971,8 @@
       "parentId": null,
       "txnIds": [
         854227,
-        854228
+        854228,
+        874871
       ]
     },
     {
@@ -29282,7 +29284,8 @@
       "parentId": null,
       "txnIds": [
         862807,
-        862808
+        862808,
+        874910
       ]
     },
     {
@@ -31513,7 +31516,7 @@
       "id": 42948,
       "created": "2026-11-23T12:39:54",
       "event": "2026-12-15",
-      "statusId": 0,
+      "statusId": 2,
       "type": "Online Reservations",
       "accountId": 12791,
       "transactionId": 864998,
@@ -34005,7 +34008,7 @@
       "id": 43131,
       "created": "2026-12-03T18:52:56",
       "event": "2026-12-15",
-      "statusId": 0,
+      "statusId": 2,
       "type": "Online Reservations",
       "accountId": 12900,
       "transactionId": 869591,
@@ -35692,7 +35695,7 @@
       "id": 43276,
       "created": "2026-12-07T16:27:52",
       "event": "2026-12-15",
-      "statusId": 0,
+      "statusId": 2,
       "type": "Online Reservations",
       "accountId": 12937,
       "transactionId": 871572,
@@ -36693,7 +36696,8 @@
       "transactionId": null,
       "title": "New Reservation",
       "parentId": null,
-      "txnIds": []
+      "txnIds": [],
+      "goneAt": "2026-12-16"
     },
     {
       "id": 43350,
@@ -36705,7 +36709,8 @@
       "transactionId": null,
       "title": "New Reservation",
       "parentId": null,
-      "txnIds": []
+      "txnIds": [],
+      "goneAt": "2026-12-16"
     },
     {
       "id": 43351,
@@ -37176,6 +37181,153 @@
       "txnIds": [
         874835,
         874836
+      ]
+    },
+    {
+      "id": 43387,
+      "created": "2026-12-15T12:38:57",
+      "event": "2027-01-04",
+      "statusId": 2,
+      "type": "Make-up/Pre-Bowl",
+      "accountId": null,
+      "transactionId": null,
+      "title": "Chris Kelly:Team # 9 B4$",
+      "parentId": null,
+      "txnIds": []
+    },
+    {
+      "id": 43388,
+      "created": "2026-12-15T15:11:19",
+      "event": "2026-12-18",
+      "statusId": 2,
+      "type": "Undefined",
+      "accountId": null,
+      "transactionId": null,
+      "title": "New Reservation",
+      "parentId": null,
+      "txnIds": []
+    },
+    {
+      "id": 43389,
+      "created": "2026-12-15T15:11:28",
+      "event": "2026-12-18",
+      "statusId": 2,
+      "type": "Undefined",
+      "accountId": null,
+      "transactionId": null,
+      "title": "New Reservation",
+      "parentId": null,
+      "txnIds": []
+    },
+    {
+      "id": 43390,
+      "created": "2026-12-15T15:11:39",
+      "event": "2026-12-18",
+      "statusId": 2,
+      "type": "Undefined",
+      "accountId": null,
+      "transactionId": null,
+      "title": "New Reservation",
+      "parentId": null,
+      "txnIds": []
+    },
+    {
+      "id": 43391,
+      "created": "2026-12-15T15:12:24",
+      "event": "2026-12-18",
+      "statusId": 2,
+      "type": "Adult Party",
+      "accountId": null,
+      "transactionId": null,
+      "title": "New Reservation",
+      "parentId": null,
+      "txnIds": []
+    },
+    {
+      "id": 43392,
+      "created": "2026-12-15T15:13:01",
+      "event": "2026-12-18",
+      "statusId": 0,
+      "type": "Online Reservations",
+      "accountId": 13001,
+      "transactionId": 874912,
+      "title": "Jovanny Zavala",
+      "parentId": null,
+      "txnIds": [
+        874911,
+        874912
+      ]
+    },
+    {
+      "id": 43393,
+      "created": "2026-12-15T15:21:01",
+      "event": "2026-12-17",
+      "statusId": 0,
+      "type": "Online Reservations",
+      "accountId": 13002,
+      "transactionId": 874918,
+      "title": "Nathan Stuewe",
+      "parentId": null,
+      "txnIds": [
+        874917,
+        874918
+      ]
+    },
+    {
+      "id": 43394,
+      "created": "2026-12-15T15:59:01",
+      "event": "2026-12-18",
+      "statusId": 0,
+      "type": "Online Reservations",
+      "accountId": 13003,
+      "transactionId": 874932,
+      "title": "Colton Hunter",
+      "parentId": null,
+      "txnIds": [
+        874931,
+        874932
+      ]
+    },
+    {
+      "id": 43395,
+      "created": "2026-12-15T17:16:16",
+      "event": "2026-12-16",
+      "statusId": 2,
+      "type": "Pair and Spair",
+      "accountId": 13004,
+      "transactionId": 874961,
+      "title": "Pacific Dental Services",
+      "parentId": null,
+      "txnIds": [
+        874959,
+        874961
+      ]
+    },
+    {
+      "id": 43396,
+      "created": "2026-12-15T17:17:32",
+      "event": "2026-12-16",
+      "statusId": 2,
+      "type": "Adult Party",
+      "accountId": null,
+      "transactionId": null,
+      "title": "New Reservation",
+      "parentId": null,
+      "txnIds": []
+    },
+    {
+      "id": 43397,
+      "created": "2026-12-16T08:58:12",
+      "event": "2026-12-16",
+      "statusId": 0,
+      "type": "Online Reservations",
+      "accountId": 13005,
+      "transactionId": 875205,
+      "title": "Isaiah Dorak",
+      "parentId": null,
+      "txnIds": [
+        875204,
+        875205
       ]
     }
   ],
@@ -154289,6 +154441,83 @@
       "at": "2026-12-14T22:36:55",
       "amount": 203.94,
       "txnId": 874835
+    },
+    {
+      "id": 39316,
+      "accountId": 12570,
+      "at": "2026-12-15T12:37:44",
+      "amount": 974.4,
+      "txnId": 874871
+    },
+    {
+      "id": 39317,
+      "accountId": 12181,
+      "at": "2026-12-15T15:00:22",
+      "amount": 295.24,
+      "txnId": 874904
+    },
+    {
+      "id": 39318,
+      "accountId": 13001,
+      "at": "2026-12-15T15:13:02",
+      "amount": 203.94,
+      "txnId": 874911
+    },
+    {
+      "id": 39319,
+      "accountId": 12758,
+      "at": "2026-12-15T15:12:56",
+      "amount": 2519.55,
+      "txnId": 874910
+    },
+    {
+      "id": 39320,
+      "accountId": 13002,
+      "at": "2026-12-15T15:21:02",
+      "amount": 203.94,
+      "txnId": 874917
+    },
+    {
+      "id": 39321,
+      "accountId": 13003,
+      "at": "2026-12-15T15:59:02",
+      "amount": 306.94,
+      "txnId": 874931
+    },
+    {
+      "id": 39322,
+      "accountId": 12937,
+      "at": "2026-12-15T17:12:17",
+      "amount": -305.91,
+      "txnId": 871572
+    },
+    {
+      "id": 39323,
+      "accountId": 13004,
+      "at": "2026-12-15T17:17:10",
+      "amount": 370.8,
+      "txnId": 874959
+    },
+    {
+      "id": 39324,
+      "accountId": 12900,
+      "at": "2026-12-15T19:04:33",
+      "amount": -203.94,
+      "txnId": 869591
+    },
+    {
+      "id": 39325,
+      "accountId": 12791,
+      "at": "2026-12-15T20:45:03",
+      "amount": -407.88,
+      "txnId": 864998
+    },
+    {
+      "id": 39326,
+      "accountId": 13005,
+      "at": "2026-12-16T08:58:14",
+      "amount": 278.1,
+      "txnId": 875204
     }
   ],
   "accounts": [
@@ -197895,6 +198124,31 @@
     {
       "id": 13000,
       "name": "12/21/2026 Tory Spencer",
+      "collection": "Event"
+    },
+    {
+      "id": 13001,
+      "name": "12/18/2026 Jovanny Zavala",
+      "collection": "Event"
+    },
+    {
+      "id": 13002,
+      "name": "12/17/2026 Nathan Stuewe",
+      "collection": "Event"
+    },
+    {
+      "id": 13003,
+      "name": "12/18/2026 Colton Hunter",
+      "collection": "Event"
+    },
+    {
+      "id": 13004,
+      "name": "Pacific Dental Services 12-16-26",
+      "collection": "Pair & Spare"
+    },
+    {
+      "id": 13005,
+      "name": "12/16/2026 Isaiah Dorak",
       "collection": "Event"
     }
   ]
