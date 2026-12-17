@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-16T10:25:57.491454",
-  "dataThrough": "2026-12-15",
+  "generatedAt": "2026-12-17T04:37:20.262886",
+  "dataThrough": "2026-12-16",
   "combined": [
     {
       "date": "2024-01-21",
@@ -18520,6 +18520,69 @@
       "quantity": 6.0,
       "payments": 6,
       "firstSlot": 37
+    },
+    {
+      "date": "2026-12-16",
+      "league": "Alley Cats",
+      "kind": "lineage",
+      "revenue": 342.0,
+      "quantity": 18.0,
+      "payments": 18,
+      "firstSlot": 39
+    },
+    {
+      "date": "2026-12-16",
+      "league": "Alley Cats",
+      "kind": "prizeFund",
+      "revenue": 198.0,
+      "quantity": 18.0,
+      "payments": 18,
+      "firstSlot": 39
+    },
+    {
+      "date": "2026-12-16",
+      "league": "Alley Cats",
+      "kind": "prizeFundGeneral",
+      "revenue": 33.0,
+      "quantity": 1.0,
+      "payments": 1,
+      "firstSlot": 39
+    },
+    {
+      "date": "2026-12-16",
+      "league": "Super Sports",
+      "kind": "lineage",
+      "revenue": 747.0,
+      "quantity": 83.0,
+      "payments": 83,
+      "firstSlot": 30
+    },
+    {
+      "date": "2026-12-16",
+      "league": "Super Sports",
+      "kind": "prizeFund",
+      "revenue": 83.0,
+      "quantity": 83.0,
+      "payments": 83,
+      "firstSlot": 30
+    },
+    {
+      "date": "2026-12-16",
+      "league": "Vegas Bound",
+      "kind": "lineage",
+      "revenue": 874.0,
+      "quantity": 46.0,
+      "payments": 31,
+      "firstSlot": 37
+    },
+    {
+      "date": "2026-12-16",
+      "league": "Vegas Bound",
+      "kind": "prizeFund",
+      "revenue": 506.0,
+      "quantity": 46.0,
+      "payments": 31,
+      "firstSlot": 37
     }
   ],
   "voids": [
@@ -21035,6 +21098,20 @@
       "kind": "lineage",
       "count": 4.0,
       "value": 76.0
+    },
+    {
+      "date": "2026-12-16",
+      "league": "Vegas Bound",
+      "kind": "lineage",
+      "count": 4.0,
+      "value": 76.0
+    },
+    {
+      "date": "2026-12-16",
+      "league": "Vegas Bound",
+      "kind": "prizeFund",
+      "count": 4.0,
+      "value": 44.0
     }
   ]
 }

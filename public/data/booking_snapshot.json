@@ -1,5 +1,5 @@
 {
-  "pulledAt": "2026-12-16T10:25:09",
+  "pulledAt": "2026-12-17T04:36:09",
   "reservations": [
     {
       "id": 37008,
@@ -18813,7 +18813,7 @@
       "created": "2026-09-30T21:54:54",
       "event": "2026-12-16",
       "statusId": 2,
-      "type": "Adult Party",
+      "type": "Undefined",
       "accountId": null,
       "transactionId": null,
       "title": "LEAGUE BUMPER",
@@ -30581,7 +30581,8 @@
       "parentId": null,
       "txnIds": [
         870007,
-        870008
+        870008,
+        875238
       ]
     },
     {
@@ -32931,7 +32932,8 @@
       "parentId": null,
       "txnIds": [
         869959,
-        869960
+        869960,
+        875213
       ]
     },
     {
@@ -35577,7 +35579,8 @@
       "parentId": null,
       "txnIds": [
         871554,
-        871555
+        871555,
+        875214
       ]
     },
     {
@@ -35939,7 +35942,7 @@
       "type": "Adult Party",
       "accountId": null,
       "transactionId": null,
-      "title": "For Val",
+      "title": "Val Takk",
       "parentId": null,
       "txnIds": []
     },
@@ -35977,7 +35980,7 @@
       "id": 43296,
       "created": "2026-12-08T12:21:12",
       "event": "2026-12-22",
-      "statusId": 0,
+      "statusId": 2,
       "type": "Online Reservations",
       "accountId": 12948,
       "transactionId": 871791,
@@ -37013,7 +37016,7 @@
       "id": 43374,
       "created": "2026-12-14T11:27:48",
       "event": "2026-12-22",
-      "statusId": 0,
+      "statusId": 2,
       "type": "Online Reservations",
       "accountId": 12995,
       "transactionId": 874608,
@@ -37239,7 +37242,7 @@
       "type": "Adult Party",
       "accountId": null,
       "transactionId": null,
-      "title": "New Reservation",
+      "title": "Andrew Guzman",
       "parentId": null,
       "txnIds": []
     },
@@ -37318,8 +37321,8 @@
     {
       "id": 43397,
       "created": "2026-12-16T08:58:12",
-      "event": "2026-12-16",
-      "statusId": 0,
+      "event": "2026-12-19",
+      "statusId": 2,
       "type": "Online Reservations",
       "accountId": 13005,
       "transactionId": 875205,
@@ -37328,6 +37331,114 @@
       "txnIds": [
         875204,
         875205
+      ]
+    },
+    {
+      "id": 43398,
+      "created": "2026-12-16T11:45:13",
+      "event": "2026-12-22",
+      "statusId": 2,
+      "type": "Adult Party",
+      "accountId": null,
+      "transactionId": null,
+      "title": "Bel Air Machine",
+      "parentId": null,
+      "txnIds": []
+    },
+    {
+      "id": 43399,
+      "created": "2026-12-16T13:44:08",
+      "event": "2026-12-16",
+      "statusId": 2,
+      "type": "Undefined",
+      "accountId": null,
+      "transactionId": null,
+      "title": "New Reservation",
+      "parentId": null,
+      "txnIds": []
+    },
+    {
+      "id": 43400,
+      "created": "2026-12-16T13:45:51",
+      "event": "2026-12-16",
+      "statusId": 2,
+      "type": "Undefined",
+      "accountId": null,
+      "transactionId": null,
+      "title": "New Reservation",
+      "parentId": null,
+      "txnIds": []
+    },
+    {
+      "id": 43401,
+      "created": "2026-12-16T14:51:16",
+      "event": "2026-12-17",
+      "statusId": 0,
+      "type": "all you can bowl",
+      "accountId": 13006,
+      "transactionId": 875268,
+      "title": "Christopher Rios",
+      "parentId": null,
+      "txnIds": [
+        875267,
+        875268
+      ]
+    },
+    {
+      "id": 43402,
+      "created": "2026-12-16T17:04:17",
+      "event": "2026-12-30",
+      "statusId": 0,
+      "type": "Online Reservations",
+      "accountId": 13007,
+      "transactionId": 875438,
+      "title": "Elisabeth Cleland",
+      "parentId": null,
+      "txnIds": [
+        875437,
+        875438
+      ]
+    },
+    {
+      "id": 43403,
+      "created": "2026-12-16T18:24:47",
+      "event": "2026-12-18",
+      "statusId": 2,
+      "type": "Adult Party",
+      "accountId": null,
+      "transactionId": null,
+      "title": "New Reservation",
+      "parentId": null,
+      "txnIds": []
+    },
+    {
+      "id": 43404,
+      "created": "2026-12-16T19:43:19",
+      "event": "2026-12-28",
+      "statusId": 0,
+      "type": "Online Reservations",
+      "accountId": 13008,
+      "transactionId": 875612,
+      "title": "Ashley Duran",
+      "parentId": null,
+      "txnIds": [
+        875611,
+        875612
+      ]
+    },
+    {
+      "id": 43405,
+      "created": "2026-12-16T20:37:20",
+      "event": "2026-12-18",
+      "statusId": 0,
+      "type": "Online Reservations",
+      "accountId": 13009,
+      "transactionId": 875632,
+      "title": "Keondray Carr",
+      "parentId": null,
+      "txnIds": [
+        875631,
+        875632
       ]
     }
   ],
@@ -154518,6 +154629,97 @@
       "at": "2026-12-16T08:58:14",
       "amount": 278.1,
       "txnId": 875204
+    },
+    {
+      "id": 39327,
+      "accountId": 12910,
+      "at": "2026-12-16T11:07:40",
+      "amount": 5094.2,
+      "txnId": 875213
+    },
+    {
+      "id": 39328,
+      "accountId": 12935,
+      "at": "2026-12-16T11:08:39",
+      "amount": 1344.96,
+      "txnId": 875214
+    },
+    {
+      "id": 39329,
+      "accountId": 12914,
+      "at": "2026-12-16T12:40:21",
+      "amount": 1452.6,
+      "txnId": 875238
+    },
+    {
+      "id": 39330,
+      "accountId": 12649,
+      "at": "2026-12-16T14:00:39",
+      "amount": -556.2,
+      "txnId": 857882
+    },
+    {
+      "id": 39331,
+      "accountId": 13006,
+      "at": "2026-12-16T14:51:17",
+      "amount": 55.62,
+      "txnId": 875267
+    },
+    {
+      "id": 39332,
+      "accountId": 12907,
+      "at": "2026-12-16T15:31:46",
+      "amount": -407.88,
+      "txnId": 869912
+    },
+    {
+      "id": 39333,
+      "accountId": 13007,
+      "at": "2026-12-16T17:04:19",
+      "amount": 203.94,
+      "txnId": 875437
+    },
+    {
+      "id": 39334,
+      "accountId": 12866,
+      "at": "2026-12-16T17:32:16",
+      "amount": -305.91,
+      "txnId": 868136
+    },
+    {
+      "id": 39335,
+      "accountId": 12817,
+      "at": "2026-12-16T18:45:48",
+      "amount": -765.61,
+      "txnId": 875594
+    },
+    {
+      "id": 39336,
+      "accountId": 13004,
+      "at": "2026-12-16T18:57:45",
+      "amount": -370.8,
+      "txnId": 874961
+    },
+    {
+      "id": 39337,
+      "accountId": 13008,
+      "at": "2026-12-16T19:43:20",
+      "amount": 203.94,
+      "txnId": 875611
+    },
+    {
+      "id": 39338,
+      "accountId": 13009,
+      "at": "2026-12-16T20:37:21",
+      "amount": 153.47,
+      "txnId": 875631
+    },
+    {
+      "id": 39339,
+      "accountId": 1,
+      "at": "2026-12-17T03:53:15",
+      "amount": -15.09,
+      "txnId": 875551
     }
   ],
   "accounts": [
@@ -198149,6 +198351,26 @@
     {
       "id": 13005,
       "name": "12/16/2026 Isaiah Dorak",
+      "collection": "Event"
+    },
+    {
+      "id": 13006,
+      "name": "12/17/2026 Christopher Rios",
+      "collection": "Event"
+    },
+    {
+      "id": 13007,
+      "name": "12/30/2026 Elisabeth Cleland",
+      "collection": "Event"
+    },
+    {
+      "id": 13008,
+      "name": "12/28/2026 Ashley Duran",
+      "collection": "Event"
+    },
+    {
+      "id": 13009,
+      "name": "12/18/2026 Keondray Carr",
       "collection": "Event"
     }
   ]
