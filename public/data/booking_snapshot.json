@@ -1,5 +1,5 @@
 {
-  "pulledAt": "2026-12-17T04:36:09",
+  "pulledAt": "2026-12-18T04:36:04",
   "reservations": [
     {
       "id": 37008,
@@ -30597,7 +30597,8 @@
       "parentId": null,
       "txnIds": [
         863351,
-        863352
+        863352,
+        875701
       ]
     },
     {
@@ -36393,7 +36394,7 @@
       "id": 43327,
       "created": "2026-12-11T07:47:14",
       "event": "2026-12-17",
-      "statusId": 0,
+      "statusId": 2,
       "type": "Online Reservations",
       "accountId": 12968,
       "transactionId": 873066,
@@ -36639,7 +36640,7 @@
       "id": 43345,
       "created": "2026-12-12T10:47:19",
       "event": "2026-12-17",
-      "statusId": 0,
+      "statusId": 2,
       "type": "Online Reservations",
       "accountId": 12981,
       "transactionId": 873640,
@@ -36842,7 +36843,7 @@
       "id": 43360,
       "created": "2026-12-13T10:31:34",
       "event": "2026-12-17",
-      "statusId": 0,
+      "statusId": 2,
       "type": "Online Reservations",
       "accountId": 12988,
       "transactionId": 874136,
@@ -36962,7 +36963,7 @@
       "id": 43370,
       "created": "2026-12-13T19:24:40",
       "event": "2026-12-17",
-      "statusId": 0,
+      "statusId": 2,
       "type": "Online Reservations",
       "accountId": 12992,
       "transactionId": 874493,
@@ -37265,7 +37266,7 @@
       "id": 43393,
       "created": "2026-12-15T15:21:01",
       "event": "2026-12-17",
-      "statusId": 0,
+      "statusId": 2,
       "type": "Online Reservations",
       "accountId": 13002,
       "transactionId": 874918,
@@ -37373,7 +37374,7 @@
       "id": 43401,
       "created": "2026-12-16T14:51:16",
       "event": "2026-12-17",
-      "statusId": 0,
+      "statusId": 2,
       "type": "all you can bowl",
       "accountId": 13006,
       "transactionId": 875268,
@@ -37439,6 +37440,162 @@
       "txnIds": [
         875631,
         875632
+      ]
+    },
+    {
+      "id": 43406,
+      "created": "2026-12-17T07:22:38",
+      "event": "2026-12-17",
+      "statusId": 2,
+      "type": "Online Reservations",
+      "accountId": 13010,
+      "transactionId": 875690,
+      "title": "Eliott Gomez",
+      "parentId": null,
+      "txnIds": [
+        875689,
+        875690
+      ]
+    },
+    {
+      "id": 43407,
+      "created": "2026-12-17T10:02:40",
+      "event": "2026-12-17",
+      "statusId": 2,
+      "type": "Online Reservations",
+      "accountId": 13011,
+      "transactionId": 875695,
+      "title": "Edward Lopez",
+      "parentId": null,
+      "txnIds": [
+        875694,
+        875695
+      ]
+    },
+    {
+      "id": 43409,
+      "created": "2026-12-17T11:36:39",
+      "event": "2026-12-17",
+      "statusId": 2,
+      "type": "Adult Party",
+      "accountId": null,
+      "transactionId": null,
+      "title": "New Reservation",
+      "parentId": null,
+      "txnIds": []
+    },
+    {
+      "id": 43410,
+      "created": "2026-12-17T11:52:48",
+      "event": "2026-12-17",
+      "statusId": 2,
+      "type": "Adult Party",
+      "accountId": null,
+      "transactionId": null,
+      "title": "New Reservation",
+      "parentId": null,
+      "txnIds": []
+    },
+    {
+      "id": 43411,
+      "created": "2026-12-17T12:40:42",
+      "event": "2026-12-18",
+      "statusId": 0,
+      "type": "Online Reservations",
+      "accountId": 13012,
+      "transactionId": 875748,
+      "title": "Michael Moore",
+      "parentId": null,
+      "txnIds": [
+        875747,
+        875748
+      ]
+    },
+    {
+      "id": 43412,
+      "created": "2026-12-17T12:42:38",
+      "event": "2026-12-17",
+      "statusId": 2,
+      "type": "Adult Party",
+      "accountId": null,
+      "transactionId": null,
+      "title": "New Reservation",
+      "parentId": null,
+      "txnIds": []
+    },
+    {
+      "id": 43413,
+      "created": "2026-12-17T16:27:45",
+      "event": "2026-12-18",
+      "statusId": 0,
+      "type": "Online Reservations",
+      "accountId": 13013,
+      "transactionId": 875854,
+      "title": "Vincent Hyjazi",
+      "parentId": null,
+      "txnIds": [
+        875853,
+        875854
+      ]
+    },
+    {
+      "id": 43414,
+      "created": "2026-12-17T16:36:45",
+      "event": "2026-12-17",
+      "statusId": 2,
+      "type": "Online Reservations",
+      "accountId": 13014,
+      "transactionId": 875863,
+      "title": "Kevin Qualls",
+      "parentId": null,
+      "txnIds": [
+        875862,
+        875863
+      ]
+    },
+    {
+      "id": 43415,
+      "created": "2026-12-17T17:20:45",
+      "event": "2026-12-19",
+      "statusId": 0,
+      "type": "Online Reservations",
+      "accountId": 13015,
+      "transactionId": 875909,
+      "title": "Edith Pimentel",
+      "parentId": null,
+      "txnIds": [
+        875908,
+        875909
+      ]
+    },
+    {
+      "id": 43416,
+      "created": "2026-12-17T20:01:48",
+      "event": "2026-12-18",
+      "statusId": 0,
+      "type": "Online Reservations",
+      "accountId": 13016,
+      "transactionId": 875964,
+      "title": "Andre Khawam",
+      "parentId": null,
+      "txnIds": [
+        875963,
+        875964
+      ]
+    },
+    {
+      "id": 43417,
+      "created": "2026-12-17T20:43:47",
+      "event": "2027-01-23",
+      "statusId": 0,
+      "type": "Online Reservations",
+      "accountId": 13017,
+      "transactionId": 875977,
+      "title": "Bryana Campbell",
+      "parentId": null,
+      "txnIds": [
+        875976,
+        875977
       ]
     }
   ],
@@ -154720,6 +154877,216 @@
       "at": "2026-12-17T03:53:15",
       "amount": -15.09,
       "txnId": 875551
+    },
+    {
+      "id": 39340,
+      "accountId": 13010,
+      "at": "2026-12-17T07:22:40",
+      "amount": 101.97,
+      "txnId": 875689
+    },
+    {
+      "id": 39341,
+      "accountId": 13011,
+      "at": "2026-12-17T10:02:41",
+      "amount": 101.97,
+      "txnId": 875694
+    },
+    {
+      "id": 39342,
+      "accountId": 12181,
+      "at": "2026-12-17T10:55:49",
+      "amount": -2095.24,
+      "txnId": 832420
+    },
+    {
+      "id": 39343,
+      "accountId": 12772,
+      "at": "2026-12-17T11:13:26",
+      "amount": 1256.82,
+      "txnId": 875701
+    },
+    {
+      "id": 39344,
+      "accountId": 12884,
+      "at": "2026-12-17T11:14:11",
+      "amount": -556.2,
+      "txnId": 868814
+    },
+    {
+      "id": 39345,
+      "accountId": 12992,
+      "at": "2026-12-17T12:07:45",
+      "amount": -407.88,
+      "txnId": 874493
+    },
+    {
+      "id": 39346,
+      "accountId": 12951,
+      "at": "2026-12-17T12:27:59",
+      "amount": -741.6,
+      "txnId": 871813
+    },
+    {
+      "id": 39347,
+      "accountId": 12895,
+      "at": "2026-12-17T12:31:50",
+      "amount": -139.05,
+      "txnId": 869364
+    },
+    {
+      "id": 39348,
+      "accountId": 12910,
+      "at": "2026-12-17T12:34:46",
+      "amount": -7540.7,
+      "txnId": 869960
+    },
+    {
+      "id": 39349,
+      "accountId": 13012,
+      "at": "2026-12-17T12:40:43",
+      "amount": 306.94,
+      "txnId": 875747
+    },
+    {
+      "id": 39350,
+      "accountId": 12957,
+      "at": "2026-12-17T12:54:21",
+      "amount": -370.8,
+      "txnId": 872212
+    },
+    {
+      "id": 39351,
+      "accountId": 12944,
+      "at": "2026-12-17T13:00:45",
+      "amount": -203.94,
+      "txnId": 871762
+    },
+    {
+      "id": 39352,
+      "accountId": 12994,
+      "at": "2026-12-17T14:42:00",
+      "amount": -1868.4,
+      "txnId": 874606
+    },
+    {
+      "id": 39353,
+      "accountId": 12968,
+      "at": "2026-12-17T15:02:16",
+      "amount": -203.94,
+      "txnId": 873066
+    },
+    {
+      "id": 39354,
+      "accountId": 12914,
+      "at": "2026-12-17T15:51:50",
+      "amount": -2802.6,
+      "txnId": 870008
+    },
+    {
+      "id": 39355,
+      "accountId": 13013,
+      "at": "2026-12-17T16:27:46",
+      "amount": 203.94,
+      "txnId": 875853
+    },
+    {
+      "id": 39356,
+      "accountId": 13014,
+      "at": "2026-12-17T16:36:46",
+      "amount": 101.97,
+      "txnId": 875862
+    },
+    {
+      "id": 39357,
+      "accountId": 12409,
+      "at": "2026-12-17T16:43:47",
+      "amount": -3084.38,
+      "txnId": 845556
+    },
+    {
+      "id": 39358,
+      "accountId": 12988,
+      "at": "2026-12-17T17:03:07",
+      "amount": -278.1,
+      "txnId": 874136
+    },
+    {
+      "id": 39359,
+      "accountId": 13015,
+      "at": "2026-12-17T17:20:46",
+      "amount": 306.94,
+      "txnId": 875908
+    },
+    {
+      "id": 39360,
+      "accountId": 13002,
+      "at": "2026-12-17T18:09:23",
+      "amount": -203.94,
+      "txnId": 874918
+    },
+    {
+      "id": 39361,
+      "accountId": 12981,
+      "at": "2026-12-17T19:35:51",
+      "amount": -203.94,
+      "txnId": 873640
+    },
+    {
+      "id": 39362,
+      "accountId": 13011,
+      "at": "2026-12-17T19:43:14",
+      "amount": -101.97,
+      "txnId": 875695
+    },
+    {
+      "id": 39363,
+      "accountId": 13014,
+      "at": "2026-12-17T19:55:50",
+      "amount": -101.97,
+      "txnId": 875863
+    },
+    {
+      "id": 39364,
+      "accountId": 13016,
+      "at": "2026-12-17T20:01:49",
+      "amount": 203.94,
+      "txnId": 875963
+    },
+    {
+      "id": 39365,
+      "accountId": 13010,
+      "at": "2026-12-17T20:10:52",
+      "amount": -101.97,
+      "txnId": 875690
+    },
+    {
+      "id": 39366,
+      "accountId": 13017,
+      "at": "2026-12-17T20:43:49",
+      "amount": 460.41,
+      "txnId": 875976
+    },
+    {
+      "id": 39367,
+      "accountId": 12967,
+      "at": "2026-12-17T21:03:00",
+      "amount": -370.8,
+      "txnId": 873064
+    },
+    {
+      "id": 39368,
+      "accountId": 13006,
+      "at": "2026-12-17T21:07:42",
+      "amount": -55.62,
+      "txnId": 875268
+    },
+    {
+      "id": 39369,
+      "accountId": 1,
+      "at": "2026-12-18T03:52:44",
+      "amount": -6.47,
+      "txnId": 875878
     }
   ],
   "accounts": [
@@ -198371,6 +198738,46 @@
     {
       "id": 13009,
       "name": "12/18/2026 Keondray Carr",
+      "collection": "Event"
+    },
+    {
+      "id": 13010,
+      "name": "12/17/2026 Eliott Gomez",
+      "collection": "Event"
+    },
+    {
+      "id": 13011,
+      "name": "12/17/2026 Edward Lopez",
+      "collection": "Event"
+    },
+    {
+      "id": 13012,
+      "name": "12/18/2026 Michael Moore",
+      "collection": "Event"
+    },
+    {
+      "id": 13013,
+      "name": "12/18/2026 Vincent Hyjazi",
+      "collection": "Event"
+    },
+    {
+      "id": 13014,
+      "name": "12/17/2026 Kevin Qualls",
+      "collection": "Event"
+    },
+    {
+      "id": 13015,
+      "name": "12/19/2026 Edith Pimentel",
+      "collection": "Event"
+    },
+    {
+      "id": 13016,
+      "name": "12/18/2026 Andre Khawam",
+      "collection": "Event"
+    },
+    {
+      "id": 13017,
+      "name": "1/23/2027 Bryana Campbell",
       "collection": "Event"
     }
   ]
