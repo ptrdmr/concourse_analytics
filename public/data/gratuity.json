@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T04:34:22.335875",
+  "generatedAt": "2026-12-20T04:34:24.380081",
   "daypartHour": 17,
   "dates": {
     "2023-06-30": {
@@ -59779,6 +59779,97 @@
           "FRONTDESK1",
           "FRONTDESK2",
           "MPOS3",
+          "MPOS8",
+          "System Terminal"
+        ]
+      }
+    },
+    "2026-12-19": {
+      "pre17": {
+        "Bar": {
+          "Trinity D.": 182.3,
+          "Traver": 34.0,
+          "Allyssa": 50.0,
+          "Sasha": 50.0
+        },
+        "Cafe": {
+          "Emma": 23.5,
+          "hailey": 24.0
+        },
+        "Other": {}
+      },
+      "post17": {
+        "Bar": {
+          "Darrien C.": 235.68,
+          "Tony S.": 235.7,
+          "Traver": 32.0
+        },
+        "Cafe": {
+          "Angela": 26.5,
+          "Emma": 9.5
+        },
+        "Other": {}
+      },
+      "meta": {
+        "lines": 287,
+        "zeroLines": 30,
+        "tipOut": 0.0,
+        "unknownTimes": 0,
+        "unmappedTerminals": [
+          "FRONTDESK1",
+          "FRONTDESK2",
+          "System Terminal"
+        ]
+      }
+    },
+    "2026-12-18": {
+      "pre17": {
+        "Bar": {
+          "Dani": 366.16,
+          "Ciera": 108.84,
+          "branda": 14.32,
+          "Tony S.": 14.34,
+          "amanda": 400.0,
+          "Traver": 30.0,
+          "Gabbi": 45.0
+        },
+        "Cafe": {
+          "hailey": 1.0,
+          "Dani": 2.0,
+          "Gabbi": 5.0
+        },
+        "Other": {
+          "Val": 300.0
+        }
+      },
+      "post17": {
+        "Bar": {
+          "Tony S.": 319.33,
+          "branda": 319.29,
+          "Ciera": 297.98,
+          "Traver": 120.0,
+          "amanda": 25.0,
+          "Dani": 1.5
+        },
+        "Cafe": {
+          "Angela": 48.25,
+          "hailey": 27.75
+        },
+        "Other": {
+          "Adam": 120.0,
+          "nicole": 50.0
+        }
+      },
+      "meta": {
+        "lines": 527,
+        "zeroLines": 47,
+        "tipOut": 0.0,
+        "unknownTimes": 0,
+        "unmappedTerminals": [
+          "FRONTDESK1",
+          "FRONTDESK2",
+          "MPOS3",
+          "MPOS5",
           "MPOS8",
           "System Terminal"
         ]

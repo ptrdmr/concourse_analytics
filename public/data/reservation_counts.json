@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-19T04:36:04",
+  "generatedAt": "2026-12-20T04:36:07",
   "dateRange": [
     "2023-05-26",
-    "2026-12-17"
+    "2026-12-19"
   ],
   "types": [
     "Weekday Lane",
@@ -12013,6 +12013,46 @@
       "date": "2026-12-17",
       "type": "Kingpin Suite",
       "count": 1
+    },
+    {
+      "date": "2026-12-18",
+      "type": "Pair & Spare",
+      "count": 4
+    },
+    {
+      "date": "2026-12-18",
+      "type": "Strike Zone Suite",
+      "count": 4
+    },
+    {
+      "date": "2026-12-18",
+      "type": "Kingpin Suite",
+      "count": 1
+    },
+    {
+      "date": "2026-12-18",
+      "type": "General Lane Reservation",
+      "count": 14
+    },
+    {
+      "date": "2026-12-19",
+      "type": "Pair & Spare",
+      "count": 2
+    },
+    {
+      "date": "2026-12-19",
+      "type": "Party Builder",
+      "count": 1
+    },
+    {
+      "date": "2026-12-19",
+      "type": "Supercharge",
+      "count": 1
+    },
+    {
+      "date": "2026-12-19",
+      "type": "General Lane Reservation",
+      "count": 8
     }
   ],
   "dailyTabs": [
@@ -16711,11 +16751,19 @@
     {
       "date": "2026-12-17",
       "tabs": 18
+    },
+    {
+      "date": "2026-12-18",
+      "tabs": 23
+    },
+    {
+      "date": "2026-12-19",
+      "tabs": 11
     }
   ],
   "validation": {
-    "distinctTabs": 11723,
-    "cellSum": 11784,
-    "delta": 61
+    "distinctTabs": 11757,
+    "cellSum": 11819,
+    "delta": 62
   }
 }
