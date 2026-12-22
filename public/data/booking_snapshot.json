@@ -1,5 +1,5 @@
 {
-  "pulledAt": "2026-12-21T04:36:10",
+  "pulledAt": "2026-12-22T04:36:15",
   "reservations": [
     {
       "id": 37008,
@@ -11006,7 +11006,8 @@
       "transactionId": null,
       "title": "NO RESERVATIONS",
       "parentId": 40899,
-      "txnIds": []
+      "txnIds": [],
+      "goneAt": "2026-12-22"
     },
     {
       "id": 40930,
@@ -11018,7 +11019,8 @@
       "transactionId": null,
       "title": "NO RESERVATIONS",
       "parentId": 40899,
-      "txnIds": []
+      "txnIds": [],
+      "goneAt": "2026-12-22"
     },
     {
       "id": 40931,
@@ -30695,12 +30697,14 @@
       "created": "2026-11-18T15:27:09",
       "event": "2026-12-21",
       "statusId": 2,
-      "type": "Undefined",
+      "type": "Adult Party",
       "accountId": null,
-      "transactionId": null,
+      "transactionId": 877529,
       "title": "David Shaw",
       "parentId": null,
-      "txnIds": []
+      "txnIds": [
+        877529
+      ]
     },
     {
       "id": 42882,
@@ -35576,7 +35580,7 @@
       "type": "Strikezone 4 Lane Suite",
       "accountId": 12935,
       "transactionId": 871555,
-      "title": "LEHA",
+      "title": "LEHR",
       "parentId": null,
       "txnIds": [
         871554,
@@ -35636,7 +35640,7 @@
       "id": 43269,
       "created": "2026-12-07T15:42:53",
       "event": "2026-12-26",
-      "statusId": 0,
+      "statusId": 2,
       "type": "Online Reservations",
       "accountId": 12936,
       "transactionId": 871557,
@@ -37176,7 +37180,7 @@
       "id": 43386,
       "created": "2026-12-14T22:36:54",
       "event": "2026-12-21",
-      "statusId": 0,
+      "statusId": 2,
       "type": "Online Reservations",
       "accountId": 13000,
       "transactionId": 874836,
@@ -37614,7 +37618,7 @@
       "id": 43419,
       "created": "2026-12-18T11:24:05",
       "event": "2026-12-21",
-      "statusId": 0,
+      "statusId": 2,
       "type": "Online Reservations",
       "accountId": 13018,
       "transactionId": 876073,
@@ -37794,7 +37798,7 @@
       "id": 43432,
       "created": "2026-12-19T13:04:33",
       "event": "2026-12-21",
-      "statusId": 0,
+      "statusId": 2,
       "type": "Online Reservations",
       "accountId": 13026,
       "transactionId": 876670,
@@ -37998,6 +38002,225 @@
       "txnIds": [
         877272,
         877273
+      ]
+    },
+    {
+      "id": 43447,
+      "created": "2026-12-21T09:31:11",
+      "event": "2026-12-21",
+      "statusId": 2,
+      "type": "Online Reservations",
+      "accountId": 13036,
+      "transactionId": 877506,
+      "title": "Alex Valle",
+      "parentId": null,
+      "txnIds": [
+        877505,
+        877506
+      ]
+    },
+    {
+      "id": 43448,
+      "created": "2026-12-21T09:37:13",
+      "event": "2026-12-21",
+      "statusId": 2,
+      "type": "Online Reservations",
+      "accountId": 13037,
+      "transactionId": 877508,
+      "title": "Scott Del Crognale",
+      "parentId": null,
+      "txnIds": [
+        877507,
+        877508
+      ]
+    },
+    {
+      "id": 43449,
+      "created": "2026-12-21T10:38:40",
+      "event": "2026-12-21",
+      "statusId": 2,
+      "type": "Online Reservations",
+      "accountId": 13038,
+      "transactionId": 877514,
+      "title": "Ashley Kibler",
+      "parentId": null,
+      "txnIds": [
+        877513,
+        877514
+      ]
+    },
+    {
+      "id": 43451,
+      "created": "2026-12-21T11:23:40",
+      "event": "2026-12-31",
+      "statusId": 0,
+      "type": "Online Reservations",
+      "accountId": 13039,
+      "transactionId": 877516,
+      "title": "Geraldine Ruiz",
+      "parentId": null,
+      "txnIds": [
+        877515,
+        877516
+      ]
+    },
+    {
+      "id": 43453,
+      "created": "2026-12-21T12:49:03",
+      "event": "2026-12-31",
+      "statusId": 0,
+      "type": "Online Reservations",
+      "accountId": 13040,
+      "transactionId": 877536,
+      "title": "Sofia Lakhani",
+      "parentId": null,
+      "txnIds": [
+        877535,
+        877536
+      ]
+    },
+    {
+      "id": 43454,
+      "created": "2026-12-21T12:50:03",
+      "event": "2026-12-31",
+      "statusId": 0,
+      "type": "Online Reservations",
+      "accountId": 13041,
+      "transactionId": 877538,
+      "title": "Sofia Lakhani",
+      "parentId": null,
+      "txnIds": [
+        877537,
+        877538
+      ]
+    },
+    {
+      "id": 43455,
+      "created": "2026-12-21T13:42:03",
+      "event": "2026-12-31",
+      "statusId": 0,
+      "type": "Online Reservations",
+      "accountId": 13042,
+      "transactionId": 877554,
+      "title": "Nicole Farooqi",
+      "parentId": null,
+      "txnIds": [
+        877553,
+        877554
+      ]
+    },
+    {
+      "id": 43456,
+      "created": "2026-12-21T13:44:03",
+      "event": "2026-12-28",
+      "statusId": 0,
+      "type": "Online Reservations",
+      "accountId": 13043,
+      "transactionId": 877556,
+      "title": "Katrina Benner",
+      "parentId": null,
+      "txnIds": [
+        877555,
+        877556
+      ]
+    },
+    {
+      "id": 43457,
+      "created": "2026-12-21T13:55:35",
+      "event": "2026-12-26",
+      "statusId": 2,
+      "type": "Pair and Spair",
+      "accountId": null,
+      "transactionId": null,
+      "title": "Jacklyn Mitosinka",
+      "parentId": null,
+      "txnIds": []
+    },
+    {
+      "id": 43458,
+      "created": "2026-12-21T14:15:03",
+      "event": "2026-12-21",
+      "statusId": 2,
+      "type": "Online Reservations",
+      "accountId": 13044,
+      "transactionId": 877563,
+      "title": "Mayssa Azzam",
+      "parentId": null,
+      "txnIds": [
+        877562,
+        877563
+      ]
+    },
+    {
+      "id": 43459,
+      "created": "2026-12-21T14:13:58",
+      "event": "2026-12-31",
+      "statusId": 2,
+      "type": "Adult Party",
+      "accountId": null,
+      "transactionId": null,
+      "title": "DJ- Chris Helmage",
+      "parentId": null,
+      "txnIds": []
+    },
+    {
+      "id": 43460,
+      "created": "2026-12-21T14:47:04",
+      "event": "2026-12-31",
+      "statusId": 0,
+      "type": "Online Reservations",
+      "accountId": 13045,
+      "transactionId": 877577,
+      "title": "Rosie Christiansen",
+      "parentId": null,
+      "txnIds": [
+        877576,
+        877577
+      ]
+    },
+    {
+      "id": 43461,
+      "created": "2026-12-21T14:50:09",
+      "event": "2026-12-23",
+      "statusId": 2,
+      "type": "Pair and Spair",
+      "accountId": 13046,
+      "transactionId": 877580,
+      "title": "Act First Fire Protection",
+      "parentId": null,
+      "txnIds": [
+        877579,
+        877580
+      ]
+    },
+    {
+      "id": 43462,
+      "created": "2026-12-21T15:10:05",
+      "event": "2026-12-21",
+      "statusId": 2,
+      "type": "Online Reservations",
+      "accountId": 13047,
+      "transactionId": 877597,
+      "title": "Dominic Cabrera",
+      "parentId": null,
+      "txnIds": [
+        877596,
+        877597
+      ]
+    },
+    {
+      "id": 43463,
+      "created": "2026-12-21T16:15:05",
+      "event": "2026-12-26",
+      "statusId": 0,
+      "type": "Online Reservations",
+      "accountId": 13048,
+      "transactionId": 877635,
+      "title": "Brenda Betancourt",
+      "parentId": null,
+      "txnIds": [
+        877634,
+        877635
       ]
     }
   ],
@@ -155965,6 +156188,167 @@
       "at": "2026-12-20T19:29:42",
       "amount": -122.57,
       "txnId": 877169
+    },
+    {
+      "id": 39438,
+      "accountId": 13036,
+      "at": "2026-12-21T09:31:13",
+      "amount": 101.97,
+      "txnId": 877505
+    },
+    {
+      "id": 39439,
+      "accountId": 13037,
+      "at": "2026-12-21T09:37:15",
+      "amount": 101.97,
+      "txnId": 877507
+    },
+    {
+      "id": 39440,
+      "accountId": 13038,
+      "at": "2026-12-21T10:38:41",
+      "amount": 305.91,
+      "txnId": 877513
+    },
+    {
+      "id": 39441,
+      "accountId": 13039,
+      "at": "2026-12-21T11:23:42",
+      "amount": 231.75,
+      "txnId": 877515
+    },
+    {
+      "id": 39442,
+      "accountId": 13036,
+      "at": "2026-12-21T12:22:37",
+      "amount": -101.97,
+      "txnId": 877506
+    },
+    {
+      "id": 39443,
+      "accountId": 13026,
+      "at": "2026-12-21T12:45:42",
+      "amount": -101.97,
+      "txnId": 876670
+    },
+    {
+      "id": 39444,
+      "accountId": 13037,
+      "at": "2026-12-21T12:47:07",
+      "amount": -101.97,
+      "txnId": 877508
+    },
+    {
+      "id": 39445,
+      "accountId": 13040,
+      "at": "2026-12-21T12:49:04",
+      "amount": 772.5,
+      "txnId": 877535
+    },
+    {
+      "id": 39446,
+      "accountId": 13041,
+      "at": "2026-12-21T12:50:04",
+      "amount": 772.5,
+      "txnId": 877537
+    },
+    {
+      "id": 39447,
+      "accountId": 13042,
+      "at": "2026-12-21T13:42:05",
+      "amount": 398.22,
+      "txnId": 877553
+    },
+    {
+      "id": 39448,
+      "accountId": 13043,
+      "at": "2026-12-21T13:44:05",
+      "amount": 101.97,
+      "txnId": 877555
+    },
+    {
+      "id": 39449,
+      "accountId": 13044,
+      "at": "2026-12-21T14:15:05",
+      "amount": 101.97,
+      "txnId": 877562
+    },
+    {
+      "id": 39450,
+      "accountId": 13045,
+      "at": "2026-12-21T14:47:05",
+      "amount": 139.05,
+      "txnId": 877576
+    },
+    {
+      "id": 39451,
+      "accountId": 13046,
+      "at": "2026-12-21T14:51:23",
+      "amount": 556.2,
+      "txnId": 877579
+    },
+    {
+      "id": 39452,
+      "accountId": 13047,
+      "at": "2026-12-21T15:10:06",
+      "amount": 203.94,
+      "txnId": 877596
+    },
+    {
+      "id": 39453,
+      "accountId": 12935,
+      "at": "2026-12-21T15:15:49",
+      "amount": -2244.96,
+      "txnId": 871555
+    },
+    {
+      "id": 39454,
+      "accountId": 13048,
+      "at": "2026-12-21T16:15:06",
+      "amount": 306.94,
+      "txnId": 877634
+    },
+    {
+      "id": 39455,
+      "accountId": 13038,
+      "at": "2026-12-21T16:15:20",
+      "amount": -305.91,
+      "txnId": 877514
+    },
+    {
+      "id": 39456,
+      "accountId": 13018,
+      "at": "2026-12-21T17:31:58",
+      "amount": -278.1,
+      "txnId": 876073
+    },
+    {
+      "id": 39457,
+      "accountId": 13000,
+      "at": "2026-12-21T17:32:45",
+      "amount": -203.94,
+      "txnId": 874836
+    },
+    {
+      "id": 39458,
+      "accountId": 13044,
+      "at": "2026-12-21T17:40:34",
+      "amount": -101.97,
+      "txnId": 877563
+    },
+    {
+      "id": 39459,
+      "accountId": 12913,
+      "at": "2026-12-21T19:00:06",
+      "amount": -139.05,
+      "txnId": 869977
+    },
+    {
+      "id": 39460,
+      "accountId": 13047,
+      "at": "2026-12-21T20:14:37",
+      "amount": -203.94,
+      "txnId": 877597
     }
   ],
   "accounts": [
@@ -199746,6 +200130,71 @@
     {
       "id": 13035,
       "name": "12/20/2026 Michael Palomino",
+      "collection": "Event"
+    },
+    {
+      "id": 13036,
+      "name": "12/21/2026 Alex Valle",
+      "collection": "Event"
+    },
+    {
+      "id": 13037,
+      "name": "12/21/2026 Scott Del Crognale",
+      "collection": "Event"
+    },
+    {
+      "id": 13038,
+      "name": "12/21/2026 Ashley Kibler",
+      "collection": "Event"
+    },
+    {
+      "id": 13039,
+      "name": "12/31/2026 Geraldine Ruiz",
+      "collection": "Event"
+    },
+    {
+      "id": 13040,
+      "name": "12/31/2026 Sofia Lakhani",
+      "collection": "Event"
+    },
+    {
+      "id": 13041,
+      "name": "12/31/2026 Sofia Lakhani (1)",
+      "collection": "Event"
+    },
+    {
+      "id": 13042,
+      "name": "12/31/2026 Nicole Farooqi",
+      "collection": "Event"
+    },
+    {
+      "id": 13043,
+      "name": "12/28/2026 Katrina Benner",
+      "collection": "Event"
+    },
+    {
+      "id": 13044,
+      "name": "12/21/2026 Mayssa Azzam",
+      "collection": "Event"
+    },
+    {
+      "id": 13045,
+      "name": "12/31/2026 Rosie Christiansen",
+      "collection": "Event"
+    },
+    {
+      "id": 13046,
+      "name": "Act First Fire Protection",
+      "collection": "Pair & Spare"
+    },
+    {
+      "id": 13047,
+      "name": "12/21/2026 Dominic Cabrera",
+      "collection": "Event"
+    },
+    {
+      "id": 13048,
+      "name": "12/26/2026 Brenda Betancourt",
       "collection": "Event"
     }
   ]

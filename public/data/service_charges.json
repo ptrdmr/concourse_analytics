@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T04:34:30.178763",
+  "generatedAt": "2026-12-22T04:34:27.396798",
   "tabs": [
     {
       "date": "2023-06-01",
@@ -14332,11 +14332,54 @@
       "gratuity": 0.0,
       "tabTotal": 555.45,
       "accountApplied": 3610.35
+    },
+    {
+      "date": "2026-12-21",
+      "time": "15:15",
+      "txnId": "871555",
+      "party": "LEHA",
+      "accountNames": [
+        "LEHA 12-21-26"
+      ],
+      "partyTypes": [
+        "Strike Zone Suite"
+      ],
+      "chargeType": "VIP Service Charge",
+      "server": "Sasha",
+      "terminal": "CAFE1",
+      "charges": {
+        "VIP Service Charge": 201.9
+      },
+      "serviceCharge": 201.9,
+      "gratuity": 0.0,
+      "tabTotal": 1.92,
+      "accountApplied": 2244.96
+    },
+    {
+      "date": "2026-12-21",
+      "time": "15:53",
+      "txnId": "877529",
+      "party": null,
+      "accountNames": [],
+      "partyTypes": [
+        "Party Builder",
+        "Adult Party"
+      ],
+      "chargeType": "Party Service Charge",
+      "server": "Sasha",
+      "terminal": "MPOS8",
+      "charges": {
+        "Party Service Charge": 102.8
+      },
+      "serviceCharge": 102.8,
+      "gratuity": 0.0,
+      "tabTotal": 1180.83,
+      "accountApplied": 0
     }
   ],
   "meta": {
     "cancelledSkipped": 28,
-    "noAccount": 15,
+    "noAccount": 16,
     "multiAccount": 11
   }
 }
