@@ -1,5 +1,5 @@
 {
-  "pulledAt": "2026-12-23T04:36:14",
+  "pulledAt": "2026-12-24T04:36:11",
   "reservations": [
     {
       "id": 37008,
@@ -36952,7 +36952,7 @@
       "id": 43369,
       "created": "2026-12-13T19:08:39",
       "event": "2026-12-23",
-      "statusId": 0,
+      "statusId": 2,
       "type": "Online Reservations",
       "accountId": 12991,
       "transactionId": 874466,
@@ -37153,7 +37153,7 @@
       "id": 43384,
       "created": "2026-12-14T19:44:52",
       "event": "2026-12-23",
-      "statusId": 0,
+      "statusId": 2,
       "type": "Online Reservations",
       "accountId": 12999,
       "transactionId": 874784,
@@ -37771,7 +37771,7 @@
       "id": 43430,
       "created": "2026-12-19T09:26:30",
       "event": "2026-12-23",
-      "statusId": 0,
+      "statusId": 2,
       "type": "Online Reservations",
       "accountId": 13025,
       "transactionId": 876627,
@@ -37876,7 +37876,7 @@
       "id": 43438,
       "created": "2026-12-19T17:07:35",
       "event": "2026-12-23",
-      "statusId": 0,
+      "statusId": 2,
       "type": "Online Reservations",
       "accountId": 13028,
       "transactionId": 876786,
@@ -38130,11 +38130,15 @@
       "event": "2026-12-26",
       "statusId": 2,
       "type": "Pair and Spair",
-      "accountId": null,
-      "transactionId": null,
+      "accountId": 13065,
+      "transactionId": 878452,
       "title": "Jacklyn Mitosinka",
       "parentId": null,
-      "txnIds": []
+      "txnIds": [
+        878451,
+        878452,
+        878478
+      ]
     },
     {
       "id": 43458,
@@ -38302,7 +38306,7 @@
       "id": 43469,
       "created": "2026-12-22T18:56:18",
       "event": "2026-12-23",
-      "statusId": 0,
+      "statusId": 2,
       "type": "all you can bowl",
       "accountId": 13054,
       "transactionId": 878046,
@@ -38317,7 +38321,7 @@
       "id": 43470,
       "created": "2026-12-22T22:24:20",
       "event": "2026-12-23",
-      "statusId": 0,
+      "statusId": 2,
       "type": "Online Reservations",
       "accountId": 13055,
       "transactionId": 878177,
@@ -38326,6 +38330,141 @@
       "txnIds": [
         878176,
         878177
+      ]
+    },
+    {
+      "id": 43471,
+      "created": "2026-12-23T07:43:14",
+      "event": "2026-12-23",
+      "statusId": 2,
+      "type": "Online Reservations",
+      "accountId": 13056,
+      "transactionId": 878181,
+      "title": "Lindsay Bonanni",
+      "parentId": null,
+      "txnIds": [
+        878180,
+        878181
+      ]
+    },
+    {
+      "id": 43472,
+      "created": "2026-12-23T09:50:16",
+      "event": "2026-12-31",
+      "statusId": 0,
+      "type": "Online Reservations",
+      "accountId": 13057,
+      "transactionId": 878183,
+      "title": "Lisa Garza",
+      "parentId": null,
+      "txnIds": [
+        878182,
+        878183
+      ]
+    },
+    {
+      "id": 43473,
+      "created": "2026-12-23T10:05:15",
+      "event": "2026-12-31",
+      "statusId": 2,
+      "type": "Online Reservations",
+      "accountId": 13058,
+      "transactionId": 878185,
+      "title": "Katie Thomas",
+      "parentId": null,
+      "txnIds": [
+        878184,
+        878185
+      ]
+    },
+    {
+      "id": 43474,
+      "created": "2026-12-23T11:54:16",
+      "event": "2026-12-23",
+      "statusId": 2,
+      "type": "Online Reservations",
+      "accountId": 13060,
+      "transactionId": 878223,
+      "title": "Sergio Molina",
+      "parentId": null,
+      "txnIds": [
+        878222,
+        878223
+      ]
+    },
+    {
+      "id": 43475,
+      "created": "2026-12-23T12:12:17",
+      "event": "2026-12-23",
+      "statusId": 2,
+      "type": "Online Reservations",
+      "accountId": 13061,
+      "transactionId": 878234,
+      "title": "Gary Soe",
+      "parentId": null,
+      "txnIds": [
+        878233,
+        878234
+      ]
+    },
+    {
+      "id": 43476,
+      "created": "2026-12-23T13:06:17",
+      "event": "2026-12-23",
+      "statusId": 2,
+      "type": "Online Reservations",
+      "accountId": 13062,
+      "transactionId": 878263,
+      "title": "Amanda Hanstad",
+      "parentId": null,
+      "txnIds": [
+        878262,
+        878263
+      ]
+    },
+    {
+      "id": 43477,
+      "created": "2026-12-23T13:36:43",
+      "event": "2026-12-26",
+      "statusId": 2,
+      "type": "Online Reservations",
+      "accountId": 13063,
+      "transactionId": 878279,
+      "title": "Markus Seitz",
+      "parentId": null,
+      "txnIds": [
+        878277,
+        878279
+      ]
+    },
+    {
+      "id": 43478,
+      "created": "2026-12-23T16:37:20",
+      "event": "2026-12-27",
+      "statusId": 0,
+      "type": "Online Reservations",
+      "accountId": 13064,
+      "transactionId": 878416,
+      "title": "Stacie Demate",
+      "parentId": null,
+      "txnIds": [
+        878415,
+        878416
+      ]
+    },
+    {
+      "id": 43479,
+      "created": "2026-12-23T17:23:21",
+      "event": "2026-12-31",
+      "statusId": 0,
+      "type": "Online Reservations",
+      "accountId": 13066,
+      "transactionId": 878483,
+      "title": "Erin Chamberlain",
+      "parentId": null,
+      "txnIds": [
+        878482,
+        878483
       ]
     }
   ],
@@ -156531,6 +156670,195 @@
       "at": "2026-12-22T22:24:21",
       "amount": 203.94,
       "txnId": 878176
+    },
+    {
+      "id": 39472,
+      "accountId": 13056,
+      "at": "2026-12-23T07:43:15",
+      "amount": 101.97,
+      "txnId": 878180
+    },
+    {
+      "id": 39473,
+      "accountId": 13057,
+      "at": "2026-12-23T09:50:17",
+      "amount": 386.25,
+      "txnId": 878182
+    },
+    {
+      "id": 39474,
+      "accountId": 13058,
+      "at": "2026-12-23T10:05:16",
+      "amount": 101.97,
+      "txnId": 878184
+    },
+    {
+      "id": 39475,
+      "accountId": 13059,
+      "at": "2026-12-23T10:40:30",
+      "amount": 220.0,
+      "txnId": 878188
+    },
+    {
+      "id": 39476,
+      "accountId": 13059,
+      "at": "2026-12-23T10:42:30",
+      "amount": -220.0,
+      "txnId": 878189
+    },
+    {
+      "id": 39477,
+      "accountId": 13056,
+      "at": "2026-12-23T11:24:59",
+      "amount": -101.97,
+      "txnId": 878181
+    },
+    {
+      "id": 39478,
+      "accountId": 13060,
+      "at": "2026-12-23T11:54:18",
+      "amount": 203.94,
+      "txnId": 878222
+    },
+    {
+      "id": 39479,
+      "accountId": 12905,
+      "at": "2026-12-23T11:54:40",
+      "amount": -556.2,
+      "txnId": 869817
+    },
+    {
+      "id": 39480,
+      "accountId": 13061,
+      "at": "2026-12-23T12:12:18",
+      "amount": 101.97,
+      "txnId": 878233
+    },
+    {
+      "id": 39481,
+      "accountId": 13062,
+      "at": "2026-12-23T13:06:18",
+      "amount": 101.97,
+      "txnId": 878262
+    },
+    {
+      "id": 39482,
+      "accountId": 13063,
+      "at": "2026-12-23T13:37:44",
+      "amount": 298.0,
+      "txnId": 878277
+    },
+    {
+      "id": 39483,
+      "accountId": 13055,
+      "at": "2026-12-23T13:59:57",
+      "amount": -203.94,
+      "txnId": 878177
+    },
+    {
+      "id": 39484,
+      "accountId": 12991,
+      "at": "2026-12-23T14:03:16",
+      "amount": -305.91,
+      "txnId": 874466
+    },
+    {
+      "id": 39485,
+      "accountId": 13062,
+      "at": "2026-12-23T15:27:10",
+      "amount": -101.97,
+      "txnId": 878263
+    },
+    {
+      "id": 39486,
+      "accountId": 13061,
+      "at": "2026-12-23T15:42:05",
+      "amount": -101.97,
+      "txnId": 878234
+    },
+    {
+      "id": 39487,
+      "accountId": 13064,
+      "at": "2026-12-23T16:37:21",
+      "amount": 166.86,
+      "txnId": 878415
+    },
+    {
+      "id": 39488,
+      "accountId": 13065,
+      "at": "2026-12-23T17:03:52",
+      "amount": 1902.82,
+      "txnId": 878451
+    },
+    {
+      "id": 39489,
+      "accountId": 13025,
+      "at": "2026-12-23T17:06:41",
+      "amount": -139.05,
+      "txnId": 876627
+    },
+    {
+      "id": 39490,
+      "accountId": 13028,
+      "at": "2026-12-23T17:13:18",
+      "amount": -139.05,
+      "txnId": 876786
+    },
+    {
+      "id": 39491,
+      "accountId": 13065,
+      "at": "2026-12-23T17:22:01",
+      "amount": 1808.68,
+      "txnId": 878478
+    },
+    {
+      "id": 39492,
+      "accountId": 13066,
+      "at": "2026-12-23T17:23:22",
+      "amount": 463.5,
+      "txnId": 878482
+    },
+    {
+      "id": 39493,
+      "accountId": 13046,
+      "at": "2026-12-23T17:24:06",
+      "amount": -556.2,
+      "txnId": 877580
+    },
+    {
+      "id": 39494,
+      "accountId": 12999,
+      "at": "2026-12-23T18:31:56",
+      "amount": -407.88,
+      "txnId": 874784
+    },
+    {
+      "id": 39495,
+      "accountId": 12960,
+      "at": "2026-12-23T18:52:03",
+      "amount": -198.0,
+      "txnId": 872356
+    },
+    {
+      "id": 39496,
+      "accountId": 13060,
+      "at": "2026-12-23T20:02:59",
+      "amount": -203.94,
+      "txnId": 878223
+    },
+    {
+      "id": 39497,
+      "accountId": 13054,
+      "at": "2026-12-23T20:52:37",
+      "amount": -185.4,
+      "txnId": 878046
+    },
+    {
+      "id": 39498,
+      "accountId": 1,
+      "at": "2026-12-24T03:53:20",
+      "amount": -1902.82,
+      "txnId": 878451
     }
   ],
   "accounts": [
@@ -200412,6 +200740,61 @@
     {
       "id": 13055,
       "name": "12/23/2026 Ron Song",
+      "collection": "Event"
+    },
+    {
+      "id": 13056,
+      "name": "12/23/2026 Lindsay Bonanni",
+      "collection": "Event"
+    },
+    {
+      "id": 13057,
+      "name": "12/31/2026 Lisa Garza",
+      "collection": "Event"
+    },
+    {
+      "id": 13058,
+      "name": "12/23/2026 Katie Thomas",
+      "collection": "Event"
+    },
+    {
+      "id": 13059,
+      "name": "Pamela Seranio - Wing Order",
+      "collection": "Event"
+    },
+    {
+      "id": 13060,
+      "name": "12/23/2026 Sergio Molina",
+      "collection": "Event"
+    },
+    {
+      "id": 13061,
+      "name": "12/23/2026 Gary Soe",
+      "collection": "Event"
+    },
+    {
+      "id": 13062,
+      "name": "12/23/2026 Amanda Hanstad",
+      "collection": "Event"
+    },
+    {
+      "id": 13063,
+      "name": "Markus Seitz - 12-26-26",
+      "collection": "Event"
+    },
+    {
+      "id": 13064,
+      "name": "12/27/2026 Stacie Demate",
+      "collection": "Event"
+    },
+    {
+      "id": 13065,
+      "name": "Jacklyn Mitosinka 12-26-26",
+      "collection": "Pair & Spare"
+    },
+    {
+      "id": 13066,
+      "name": "12/31/2026 Erin Chamberlain",
       "collection": "Event"
     }
   ]
