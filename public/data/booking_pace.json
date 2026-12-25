@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-24T04:36:14",
-  "dataThrough": "2026-12-23",
+  "generatedAt": "2026-12-25T04:36:06",
+  "dataThrough": "2026-12-24",
   "dbStatus": "live",
-  "dbAsOf": "2026-12-24T04:36:11",
+  "dbAsOf": "2026-12-25T04:36:04",
   "unknownEvent": {
     "count": 13,
     "amount": 2523.66
@@ -211817,6 +211817,57 @@
       "typeSource": "tender",
       "status": "booked",
       "reservationId": 43479,
+      "paidSource": "pos"
+    },
+    {
+      "txnId": "878726",
+      "paid": "2026-12-24",
+      "amount": 139.05,
+      "accountId": 13067,
+      "party": "Belinda Bofferding",
+      "isFirstPayment": true,
+      "event": "2026-12-29",
+      "eventSource": "db",
+      "eventConflict": false,
+      "group": "lanes",
+      "type": "General Lane Reservation",
+      "typeSource": "tender",
+      "status": "booked",
+      "reservationId": 43480,
+      "paidSource": "pos"
+    },
+    {
+      "txnId": "878728",
+      "paid": "2026-12-24",
+      "amount": 203.94,
+      "accountId": 13068,
+      "party": "Patricia Lockwood",
+      "isFirstPayment": true,
+      "event": "2026-12-26",
+      "eventSource": "db",
+      "eventConflict": false,
+      "group": "lanes",
+      "type": "General Lane Reservation",
+      "typeSource": "tender",
+      "status": "booked",
+      "reservationId": 43481,
+      "paidSource": "pos"
+    },
+    {
+      "txnId": "878730",
+      "paid": "2026-12-24",
+      "amount": 245.14,
+      "accountId": 13069,
+      "party": "Fatima Gonzalez",
+      "isFirstPayment": true,
+      "event": "2027-01-01",
+      "eventSource": "db",
+      "eventConflict": false,
+      "group": "lanes",
+      "type": "General Lane Reservation",
+      "typeSource": "tender",
+      "status": "booked",
+      "reservationId": 43482,
       "paidSource": "pos"
     }
   ]

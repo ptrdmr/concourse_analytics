@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-24T04:37:45.526000-08:00",
+  "generatedAt": "2026-12-25T04:37:38.230743-08:00",
   "timezone": "America/Los_Angeles",
   "dateRange": [
-    "2025-12-25",
-    "2026-12-24"
+    "2025-12-26",
+    "2026-12-25"
   ],
   "roles": {
     "1918014": "Maintenace",
@@ -31153,6 +31153,20 @@
             "Maintenace": {
               "hours": 8.02,
               "laborCost": 216.45
+            }
+          }
+        },
+        "2026-12-24": {
+          "hours": 7.85,
+          "laborCost": 211.95,
+          "punches": 1,
+          "scheduledShifts": 0,
+          "lateMinutes": 0,
+          "noShow": 0,
+          "byRole": {
+            "Maintenace": {
+              "hours": 7.85,
+              "laborCost": 211.95
             }
           }
         }
