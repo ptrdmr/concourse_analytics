@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-25T04:37:33.771899-08:00",
+  "generatedAt": "2026-12-26T04:37:34.155122-08:00",
   "timezone": "America/Los_Angeles",
   "source": "punches+report",
   "slotResolution": 30,
   "dateRange": [
-    "2025-12-26",
-    "2026-12-25"
+    "2025-12-27",
+    "2026-12-26"
   ],
   "reconciliation": {
     "flaggedDays": [
@@ -251,13 +251,18 @@
         "date": "2026-12-25",
         "reason": "report_cost_no_punches",
         "targetCost": 1149.07
+      },
+      {
+        "date": "2026-12-26",
+        "reason": "report_cost_no_punches",
+        "targetCost": 851.95
       }
     ],
-    "mean": 1.7039,
+    "mean": 1.7044,
     "min": 0.2655,
     "max": 7.746,
-    "stddev": 0.8823,
-    "dayCount": 364
+    "stddev": 0.8834,
+    "dayCount": 363
   },
   "roles": {
     "1918014": "Maintenace",
@@ -282,155 +287,6 @@
     "2910900": "General Manager"
   },
   "days": {
-    "2025-12-26": {
-      "factor": 1.5116,
-      "slots": {
-        "0": {
-          "cost": 4.99,
-          "headcount": 1
-        },
-        "13": {
-          "cost": 2.52,
-          "headcount": 1
-        },
-        "14": {
-          "cost": 18.89,
-          "headcount": 1
-        },
-        "15": {
-          "cost": 18.89,
-          "headcount": 1
-        },
-        "16": {
-          "cost": 18.89,
-          "headcount": 1
-        },
-        "17": {
-          "cost": 18.89,
-          "headcount": 1
-        },
-        "18": {
-          "cost": 44.47,
-          "headcount": 2
-        },
-        "19": {
-          "cost": 45.35,
-          "headcount": 2
-        },
-        "20": {
-          "cost": 45.35,
-          "headcount": 2
-        },
-        "21": {
-          "cost": 45.35,
-          "headcount": 2
-        },
-        "22": {
-          "cost": 45.35,
-          "headcount": 2
-        },
-        "23": {
-          "cost": 45.35,
-          "headcount": 2
-        },
-        "24": {
-          "cost": 45.35,
-          "headcount": 2
-        },
-        "25": {
-          "cost": 45.35,
-          "headcount": 2
-        },
-        "26": {
-          "cost": 45.35,
-          "headcount": 2
-        },
-        "27": {
-          "cost": 45.35,
-          "headcount": 2
-        },
-        "28": {
-          "cost": 61.97,
-          "headcount": 3
-        },
-        "29": {
-          "cost": 61.97,
-          "headcount": 3
-        },
-        "30": {
-          "cost": 46.86,
-          "headcount": 3
-        },
-        "31": {
-          "cost": 45.3,
-          "headcount": 3
-        },
-        "32": {
-          "cost": 59.71,
-          "headcount": 3
-        },
-        "33": {
-          "cost": 59.71,
-          "headcount": 3
-        },
-        "34": {
-          "cost": 39.43,
-          "headcount": 3
-        },
-        "35": {
-          "cost": 33.25,
-          "headcount": 2
-        },
-        "36": {
-          "cost": 33.25,
-          "headcount": 2
-        },
-        "37": {
-          "cost": 33.25,
-          "headcount": 2
-        },
-        "38": {
-          "cost": 33.25,
-          "headcount": 2
-        },
-        "39": {
-          "cost": 33.25,
-          "headcount": 2
-        },
-        "40": {
-          "cost": 33.25,
-          "headcount": 2
-        },
-        "41": {
-          "cost": 33.25,
-          "headcount": 2
-        },
-        "42": {
-          "cost": 33.25,
-          "headcount": 2
-        },
-        "43": {
-          "cost": 33.25,
-          "headcount": 2
-        },
-        "44": {
-          "cost": 17.74,
-          "headcount": 2
-        },
-        "45": {
-          "cost": 16.63,
-          "headcount": 1
-        },
-        "46": {
-          "cost": 16.63,
-          "headcount": 1
-        },
-        "47": {
-          "cost": 16.63,
-          "headcount": 1
-        }
-      }
-    },
     "2025-12-27": {
       "factor": 1.2017,
       "slots": {

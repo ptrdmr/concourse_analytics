@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-25T04:37:38.230743-08:00",
+  "generatedAt": "2026-12-26T04:37:38.864864-08:00",
   "timezone": "America/Los_Angeles",
   "dateRange": [
-    "2025-12-26",
-    "2026-12-25"
+    "2025-12-27",
+    "2026-12-26"
   ],
   "roles": {
     "1918014": "Maintenace",
@@ -16399,20 +16399,6 @@
       "hiredAt": "2024-01-22T21:40:21+00:00",
       "active": true,
       "days": {
-        "2025-12-26": {
-          "hours": 8.03,
-          "laborCost": 176.73,
-          "punches": 1,
-          "scheduledShifts": 0,
-          "lateMinutes": 0,
-          "noShow": 0,
-          "byRole": {
-            "Maintenace": {
-              "hours": 8.03,
-              "laborCost": 176.73
-            }
-          }
-        },
         "2025-12-27": {
           "hours": 8.02,
           "laborCost": 176.37,
@@ -23558,20 +23544,6 @@
       "hiredAt": "2024-01-22T21:40:24+00:00",
       "active": true,
       "days": {
-        "2025-12-26": {
-          "hours": 8.1,
-          "laborCost": 283.5,
-          "punches": 1,
-          "scheduledShifts": 0,
-          "lateMinutes": 0,
-          "noShow": 0,
-          "byRole": {
-            "Maintenace": {
-              "hours": 8.1,
-              "laborCost": 283.5
-            }
-          }
-        },
         "2025-12-29": {
           "hours": 8.03,
           "laborCost": 281.17,
@@ -27544,20 +27516,6 @@
       "hiredAt": "2024-01-22T21:40:24+00:00",
       "active": true,
       "days": {
-        "2025-12-26": {
-          "hours": 8.17,
-          "laborCost": 204.17,
-          "punches": 1,
-          "scheduledShifts": 0,
-          "lateMinutes": 0,
-          "noShow": 0,
-          "byRole": {
-            "Maintenace": {
-              "hours": 8.17,
-              "laborCost": 204.17
-            }
-          }
-        },
         "2025-12-27": {
           "hours": 7.95,
           "laborCost": 198.75,
@@ -31182,20 +31140,6 @@
       "hiredAt": "2024-01-22T21:40:25+00:00",
       "active": true,
       "days": {
-        "2025-12-26": {
-          "hours": 8.22,
-          "laborCost": 180.77,
-          "punches": 1,
-          "scheduledShifts": 0,
-          "lateMinutes": 0,
-          "noShow": 0,
-          "byRole": {
-            "Maintenace": {
-              "hours": 8.22,
-              "laborCost": 180.77
-            }
-          }
-        },
         "2025-12-27": {
           "hours": 8.2,
           "laborCost": 180.4,
@@ -34471,6 +34415,15 @@
               "laborCost": 177.47
             }
           }
+        },
+        "2025-12-26": {
+          "hours": 0.0,
+          "laborCost": 0.0,
+          "punches": 0,
+          "scheduledShifts": 1,
+          "lateMinutes": 0,
+          "noShow": 1,
+          "byRole": {}
         }
       }
     },
