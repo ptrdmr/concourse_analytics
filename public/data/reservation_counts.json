@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-26T04:36:03",
+  "generatedAt": "2026-12-27T04:36:06",
   "dateRange": [
     "2023-05-26",
-    "2026-12-23"
+    "2026-12-26"
   ],
   "types": [
     "Weekday Lane",
@@ -12098,6 +12098,16 @@
       "date": "2026-12-23",
       "type": "Pair & Spare",
       "count": 1
+    },
+    {
+      "date": "2026-12-26",
+      "type": "Pair & Spare",
+      "count": 1
+    },
+    {
+      "date": "2026-12-26",
+      "type": "General Lane Reservation",
+      "count": 15
     }
   ],
   "dailyTabs": [
@@ -16820,11 +16830,15 @@
     {
       "date": "2026-12-23",
       "tabs": 12
+    },
+    {
+      "date": "2026-12-26",
+      "tabs": 16
     }
   ],
   "validation": {
-    "distinctTabs": 11800,
-    "cellSum": 11863,
+    "distinctTabs": 11816,
+    "cellSum": 11879,
     "delta": 63
   }
 }
