@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-28T04:36:05",
+  "generatedAt": "2026-12-29T04:36:15",
   "dateRange": [
     "2023-05-26",
-    "2026-12-27"
+    "2026-12-28"
   ],
   "types": [
     "Weekday Lane",
@@ -12113,6 +12113,11 @@
       "date": "2026-12-27",
       "type": "Sunday Lane",
       "count": 9
+    },
+    {
+      "date": "2026-12-28",
+      "type": "Weekday Lane",
+      "count": 5
     }
   ],
   "dailyTabs": [
@@ -16843,11 +16848,15 @@
     {
       "date": "2026-12-27",
       "tabs": 9
+    },
+    {
+      "date": "2026-12-28",
+      "tabs": 5
     }
   ],
   "validation": {
-    "distinctTabs": 11825,
-    "cellSum": 11888,
+    "distinctTabs": 11830,
+    "cellSum": 11893,
     "delta": 63
   }
 }
