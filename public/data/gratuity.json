@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T04:34:31.949653",
+  "generatedAt": "2026-12-30T04:34:23.768108",
   "daypartHour": 17,
   "dates": {
     "2023-06-30": {
@@ -59780,6 +59780,42 @@
           "FRONTDESK2",
           "MPOS3",
           "MPOS8",
+          "System Terminal"
+        ]
+      }
+    },
+    "2026-12-29": {
+      "pre17": {
+        "Bar": {
+          "Trinity D.": 9.0,
+          "Tony S.": 9.0,
+          "Ciera": 155.16
+        },
+        "Cafe": {
+          "Allyssa": 4.0,
+          "Sasha": 119.55
+        },
+        "Other": {}
+      },
+      "post17": {
+        "Bar": {
+          "Tony S.": 123.84,
+          "Christopher": 24.0,
+          "Trinity D.": 76.66
+        },
+        "Cafe": {
+          "Allyssa": 44.0
+        },
+        "Other": {}
+      },
+      "meta": {
+        "lines": 140,
+        "zeroLines": 10,
+        "tipOut": 0.0,
+        "unknownTimes": 0,
+        "unmappedTerminals": [
+          "FRONTDESK1",
+          "FRONTDESK2",
           "System Terminal"
         ]
       }
