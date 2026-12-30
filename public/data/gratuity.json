@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T04:34:20.715717",
+  "generatedAt": "2026-12-29T04:34:31.949653",
   "daypartHour": 17,
   "dates": {
     "2023-06-30": {
@@ -59779,6 +59779,363 @@
           "FRONTDESK1",
           "FRONTDESK2",
           "MPOS3",
+          "MPOS8",
+          "System Terminal"
+        ]
+      }
+    },
+    "2026-12-28": {
+      "pre17": {
+        "Bar": {
+          "Ciera": 120.63,
+          "Christopher": 10.0,
+          "branda": 21.91
+        },
+        "Cafe": {
+          "Brianna": 47.0
+        },
+        "Other": {}
+      },
+      "post17": {
+        "Bar": {
+          "branda": 207.04,
+          "Christopher": 15.0
+        },
+        "Cafe": {
+          "Angela": 62.55
+        },
+        "Other": {}
+      },
+      "meta": {
+        "lines": 94,
+        "zeroLines": 6,
+        "tipOut": 0.0,
+        "unknownTimes": 0,
+        "unmappedTerminals": [
+          "FRONTDESK1",
+          "FRONTDESK2",
+          "System Terminal"
+        ]
+      }
+    },
+    "2026-12-27": {
+      "pre17": {
+        "Bar": {
+          "Trinity D.": 126.73,
+          "branda": 68.83,
+          "Traver": 22.0,
+          "Christopher": 5.0,
+          "Ciera": 45.76
+        },
+        "Cafe": {
+          "hailey": 11.5,
+          "Allyssa": 66.61,
+          "Sasha": 62.5
+        },
+        "Other": {}
+      },
+      "post17": {
+        "Bar": {
+          "branda": 169.28,
+          "Traver": 13.0,
+          "Trinity D.": 66.27
+        },
+        "Cafe": {
+          "hailey": 36.0,
+          "Allyssa": 34.0
+        },
+        "Other": {}
+      },
+      "meta": {
+        "lines": 224,
+        "zeroLines": 17,
+        "tipOut": 0.0,
+        "unknownTimes": 0,
+        "unmappedTerminals": [
+          "FRONTDESK1",
+          "FRONTDESK2",
+          "System Terminal"
+        ]
+      }
+    },
+    "2026-12-26": {
+      "pre17": {
+        "Bar": {
+          "Dani": 187.32,
+          "amanda": 95.04,
+          "Tony S.": 87.53,
+          "Trinity D.": 170.89,
+          "Traver": 55.0
+        },
+        "Cafe": {
+          "Angela": 50.5,
+          "hailey": 42.5
+        },
+        "Other": {}
+      },
+      "post17": {
+        "Bar": {
+          "Dani": 291.99,
+          "amanda": 288.97,
+          "Traver": 50.0,
+          "Tony S.": 35.34,
+          "Trinity D.": 3.0
+        },
+        "Cafe": {
+          "Brianna": 46.0,
+          "Angela": 37.0
+        },
+        "Other": {}
+      },
+      "meta": {
+        "lines": 509,
+        "zeroLines": 51,
+        "tipOut": 0.0,
+        "unknownTimes": 0,
+        "unmappedTerminals": [
+          "FRONTDESK1",
+          "FRONTDESK2",
+          "System Terminal"
+        ]
+      }
+    },
+    "2026-12-23": {
+      "pre17": {
+        "Bar": {
+          "Tony S.": 151.62,
+          "Dani": 85.71,
+          "Val": 216.62,
+          "Ron H": 24.0
+        },
+        "Cafe": {
+          "Allyssa": 8.0,
+          "Christopher": 2.0,
+          "Sasha": 68.55,
+          "CODY": 10.0
+        },
+        "Other": {}
+      },
+      "post17": {
+        "Bar": {
+          "Dani": 135.08,
+          "Tony S.": 141.09,
+          "Christopher": 40.0
+        },
+        "Cafe": {
+          "Allyssa": 70.0
+        },
+        "Other": {}
+      },
+      "meta": {
+        "lines": 280,
+        "zeroLines": 21,
+        "tipOut": 0.0,
+        "unknownTimes": 0,
+        "unmappedTerminals": [
+          "FRONTDESK1",
+          "FRONTDESK2",
+          "System Terminal"
+        ]
+      }
+    },
+    "2026-12-22": {
+      "pre17": {
+        "Bar": {
+          "Ciera": 16.0,
+          "Tony S.": 26.0,
+          "Adam": 10.0
+        },
+        "Cafe": {
+          "hailey": 34.0
+        },
+        "Other": {}
+      },
+      "post17": {
+        "Bar": {
+          "Ciera": 200.39,
+          "Christopher": 26.0,
+          "Tony S.": 24.5
+        },
+        "Cafe": {
+          "Angela": 48.0
+        },
+        "Other": {}
+      },
+      "meta": {
+        "lines": 95,
+        "zeroLines": 6,
+        "tipOut": 0.0,
+        "unknownTimes": 0,
+        "unmappedTerminals": [
+          "FRONTDESK1",
+          "FRONTDESK2",
+          "System Terminal"
+        ]
+      }
+    },
+    "2026-12-21": {
+      "pre17": {
+        "Bar": {
+          "Tony S.": 79.27,
+          "Christopher": 25.0,
+          "Emma": 7.0
+        },
+        "Cafe": {
+          "Emma": 68.0
+        },
+        "Other": {
+          "Sasha": 6.0
+        }
+      },
+      "post17": {
+        "Bar": {
+          "Tony S.": 161.99,
+          "Christopher": 1.0
+        },
+        "Cafe": {
+          "Joe": 15.0,
+          "Emma": 46.0
+        },
+        "Other": {}
+      },
+      "meta": {
+        "lines": 77,
+        "zeroLines": 2,
+        "tipOut": 0.0,
+        "unknownTimes": 0,
+        "unmappedTerminals": [
+          "FRONTDESK1",
+          "FRONTDESK2",
+          "MPOS8",
+          "System Terminal"
+        ]
+      }
+    },
+    "2026-12-20": {
+      "pre17": {
+        "Bar": {
+          "branda": 27.5,
+          "Traver": 13.0,
+          "Trinity D.": 165.5,
+          "amanda": 32.0
+        },
+        "Cafe": {
+          "Gabbi": 44.5,
+          "Allyssa": 20.5,
+          "Emma": 16.0
+        },
+        "Other": {}
+      },
+      "post17": {
+        "Bar": {
+          "Traver": 16.0,
+          "branda": 129.06,
+          "Trinity D.": 8.3
+        },
+        "Cafe": {
+          "Allyssa": 35.0,
+          "Sadie": 19.0
+        },
+        "Other": {}
+      },
+      "meta": {
+        "lines": 130,
+        "zeroLines": 17,
+        "tipOut": 0.0,
+        "unknownTimes": 0,
+        "unmappedTerminals": [
+          "FRONTDESK1",
+          "FRONTDESK2",
+          "System Terminal"
+        ]
+      }
+    },
+    "2026-12-19": {
+      "pre17": {
+        "Bar": {
+          "Trinity D.": 182.3,
+          "Traver": 34.0,
+          "Allyssa": 50.0,
+          "Sasha": 50.0
+        },
+        "Cafe": {
+          "Emma": 23.5,
+          "hailey": 24.0
+        },
+        "Other": {}
+      },
+      "post17": {
+        "Bar": {
+          "Darrien C.": 235.68,
+          "Tony S.": 235.7,
+          "Traver": 32.0
+        },
+        "Cafe": {
+          "Angela": 26.5,
+          "Emma": 9.5
+        },
+        "Other": {}
+      },
+      "meta": {
+        "lines": 287,
+        "zeroLines": 30,
+        "tipOut": 0.0,
+        "unknownTimes": 0,
+        "unmappedTerminals": [
+          "FRONTDESK1",
+          "FRONTDESK2",
+          "System Terminal"
+        ]
+      }
+    },
+    "2026-12-18": {
+      "pre17": {
+        "Bar": {
+          "Dani": 366.16,
+          "Ciera": 108.84,
+          "branda": 14.32,
+          "Tony S.": 14.34,
+          "amanda": 400.0,
+          "Traver": 30.0,
+          "Gabbi": 45.0
+        },
+        "Cafe": {
+          "hailey": 1.0,
+          "Dani": 2.0,
+          "Gabbi": 5.0
+        },
+        "Other": {
+          "Val": 300.0
+        }
+      },
+      "post17": {
+        "Bar": {
+          "Tony S.": 319.33,
+          "branda": 319.29,
+          "Ciera": 297.98,
+          "Traver": 120.0,
+          "amanda": 25.0,
+          "Dani": 1.5
+        },
+        "Cafe": {
+          "Angela": 48.25,
+          "hailey": 27.75
+        },
+        "Other": {
+          "Adam": 120.0,
+          "nicole": 50.0
+        }
+      },
+      "meta": {
+        "lines": 527,
+        "zeroLines": 47,
+        "tipOut": 0.0,
+        "unknownTimes": 0,
+        "unmappedTerminals": [
+          "FRONTDESK1",
+          "FRONTDESK2",
+          "MPOS3",
+          "MPOS5",
           "MPOS8",
           "System Terminal"
         ]
