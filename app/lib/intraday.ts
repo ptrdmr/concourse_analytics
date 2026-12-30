@@ -1,4 +1,5 @@
 import type { IntradayRecord, VoidRecord, IntradayLaborDay, LaborDayShapePoint } from '@/types';
+import { formatCurrency, formatNumber } from './format';
 
 export type TimeResolution = 30 | 60 | 120;
 export type IntradayMetric = 'quantity' | 'revenue';
@@ -540,4 +541,60 @@ export function topVoidedItems(
     })
     .sort((a, b) => b.value - a.value)
     .slice(0, limit);
+}
+
+/** Peak timed sales plus venue staffing only when the same days and clock time are both recorded. */
+export function explainTimedPeak(opts: {
+  series: DayShapeSeries[];
+  metric: IntradayMetric;
+  labor: LaborDayShapePoint[];
+  laborRecordedDays: number;
+  laborExpectedDays: number;
+  singleClock: boolean;
+}) {
+  let best: { day: string; label: string; slot: number; value: number } | null = null;
+  for (const series of opts.series) {
+    for (const slot of series.slots) {
+      const value = opts.metric === 'revenue' ? slot.avgRevenue : slot.avgQuantity;
+      if (best == null || value > best.value) {
+        best = { day: series.dayLabel, label: slot.label, slot: slot.slot, value };
+      }
+    }
+  }
+  const withheld = 'Hours are not allocated to departments or items.';
+  if (!best || best.value <= 0) {
+    return {
+      peakValue: 'No timed sales',
+      staffingValue: 'No peak to compare',
+      peak: 'No timed sales in this selection.',
+      staffing: `Venue staffing is not compared. ${withheld}`,
+    };
+  }
+  const amount = opts.metric === 'revenue' ? formatCurrency(best.value) : formatNumber(best.value);
+  const when = opts.series.length > 1 ? `${best.day} ${best.label}` : best.label;
+  const peak = `Peak timed ${opts.metric === 'revenue' ? 'sales' : 'quantity'}: ${when}, ${amount} average. Timed items only; adjustments and untimed activity are omitted.`;
+  const point = opts.labor.find((row) => row.slot === best.slot);
+  const staffed = point != null && (point.avgHeadcount > 0 || point.avgCost > 0);
+  const matched = opts.singleClock
+    && opts.laborExpectedDays > 0
+    && opts.laborRecordedDays === opts.laborExpectedDays;
+  let staffing: string;
+  let staffingValue: string;
+  if (!opts.singleClock) {
+    staffingValue = 'Select one weekday or date';
+    staffing = `Venue staffing stays off this peak until one weekday or one date is selected, so it can use the same clock times. ${withheld}`;
+  } else if (opts.laborExpectedDays <= 0) {
+    staffingValue = 'Labor data unavailable';
+    staffing = `Venue labor is not loaded for these dates. ${withheld}`;
+  } else if (!matched) {
+    staffingValue = `Incomplete labor data: ${opts.laborRecordedDays} of ${opts.laborExpectedDays} days`;
+    staffing = `Venue staffing does not match this timed-sales window (${opts.laborRecordedDays} of ${opts.laborExpectedDays} days recorded), so it is not shown as the peak's staff. ${withheld}`;
+  } else if (!staffed || !point) {
+    staffingValue = 'No staff recorded at peak';
+    staffing = `Venue labor is recorded on ${opts.laborRecordedDays} of ${opts.laborExpectedDays} matching days, and that clock time has no recorded staff. ${withheld}`;
+  } else {
+    staffingValue = `${point.avgHeadcount.toFixed(1)} people · ${formatCurrency(point.avgCost)} avg. cost`;
+    staffing = `Venue staffing at that time: ${point.avgHeadcount.toFixed(1)} people and ${formatCurrency(point.avgCost)} labor cost, averaged on ${opts.laborRecordedDays} of ${opts.laborExpectedDays} matching days. Coverage matches timed sales. This is the whole venue, not an allocation to the selected departments or items.`;
+  }
+  return { peak, staffing, peakValue: `${when} · ${amount} avg.`, staffingValue };
 }

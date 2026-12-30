@@ -1,17 +1,20 @@
 'use client';
 
-import { useState, useMemo, Suspense, type ReactNode, useEffect } from 'react';
+import { useMemo, Suspense, useEffect } from 'react';
+import Link from 'next/link';
+import { SalesFinding } from '@/components/SalesFinding';
+import { compare } from '@/lib/review';
+import { categoryNames, cents, coverage, movements, salesLink } from '@/lib/sales-finding';
 import { useTransactions, useSummary, useFilteredData, useModifierTransactions } from '@/hooks/useTransactions';
 import type { Filters } from '@/types';
 import { aggregateByPeriod, type PeriodGranularity } from '@/lib/aggregate-by-period';
 import { Nav } from '@/components/Nav';
+import { InfoTip } from '@/components/InfoTip';
 import { ComparisonPeriodPicker } from '@/components/dashboard/ComparisonPeriodPicker';
-import { ComparisonKpiCards } from '@/components/dashboard/ComparisonKpiCards';
 import { ComparisonBarChart } from '@/components/dashboard/ComparisonBarChart';
 import { ComparisonCategoryChart } from '@/components/dashboard/ComparisonCategoryChart';
-import type { DateRange } from '@/lib/date-ranges';
-import { useUrlCompareState } from '@/hooks/useUrlFilters';
-import { buildCompareSummary } from '@/lib/build-data-summary';
+import { getYTD } from '@/lib/date-ranges';
+import { useUrlCompareState, useUrlParams } from '@/hooks/useUrlFilters';
 import { useDataContext } from '@/context/DataContext';
 import { DepartmentPills, NonRevenueNotice } from '@/components/dashboard/DepartmentPills';
 import { isNonRevenueSelection, nonRevenueMap } from '@/lib/departments';
@@ -23,48 +26,19 @@ const GRANULARITIES: { id: PeriodGranularity; label: string }[] = [
   { id: 'year', label: 'Year' },
 ];
 
-/** Section instruction text (under each step heading). */
-function CompareInstruction({ children }: { children: ReactNode }) {
-  return <p className="mb-4 mt-3 text-sm text-muted">{children}</p>;
-}
-
-/** Step title: accent index + divider so sections scan faster than plain white headings. */
-function CompareSectionHeading({ step, title }: { step: number; title: string }) {
-  return (
-    <div className="mb-1 border-b border-overlay/[0.08] pb-3">
-      <h2 className="flex flex-wrap items-center gap-2.5 text-lg font-semibold tracking-tight text-foreground">
-        <span className="sr-only">{`Step ${step}: `}</span>
-        <span
-          className="inline-flex h-7 min-w-[1.75rem] shrink-0 items-center justify-center rounded-md bg-accent/15 px-2 font-mono text-sm font-bold text-accent tabular-nums ring-1 ring-accent/25"
-          aria-hidden
-        >
-          {step}
-        </span>
-        <span>{title}</span>
-      </h2>
-    </div>
-  );
-}
-
-function getDefaultPeriods(): { periodA: DateRange; periodB: DateRange } {
-  const now = new Date();
-  const y = now.getFullYear();
-  const m = String(now.getMonth() + 1).padStart(2, '0');
-  const d = String(now.getDate()).padStart(2, '0');
-  const today = `${y}-${m}-${d}`;
-  return {
-    periodA: [`${y - 1}-01-01`, `${y - 1}-12-31`],
-    periodB: [`${y}-01-01`, today],
-  };
-}
-
 function CompareContent() {
   const { setDataSummary } = useDataContext();
   const { raw, loading: txnLoading } = useTransactions();
   const { summary, loading: sumLoading } = useSummary();
   const { modifierTransactions, loading: modTxnLoading } = useModifierTransactions();
 
-  const defaults = useMemo(() => getDefaultPeriods(), []);
+  const { get, searchParams, replaceParams } = useUrlParams();
+  const categories = useMemo(() => categoryNames(get('cats')), [get]);
+  const searchTerm = get('q') ?? '';
+  const defaults = useMemo(() => {
+    const periodA = getYTD(summary?.dateRange[1]);
+    return { periodA, periodB: compare('YTD', periodA) };
+  }, [summary]);
   const {
     periodA,
     periodB,
@@ -106,16 +80,14 @@ function CompareContent() {
   const filtersA: Filters = useMemo(() => ({
     departments: selectedDepts,
     dateRange: periodA,
-    categories: [],
-    searchTerm: '',
-  }), [selectedDepts, periodA]);
+    categories, searchTerm,
+  }), [selectedDepts, periodA, categories, searchTerm]);
 
   const filtersB: Filters = useMemo(() => ({
     departments: selectedDepts,
     dateRange: periodB,
-    categories: [],
-    searchTerm: '',
-  }), [selectedDepts, periodB]);
+    categories, searchTerm,
+  }), [selectedDepts, periodB, categories, searchTerm]);
 
   const filteredA = useFilteredData(sourceData, filtersA, nonRevenue);
   const filteredB = useFilteredData(sourceData, filtersB, nonRevenue);
@@ -129,20 +101,19 @@ function CompareContent() {
     [filteredB.filtered, granularity]
   );
 
-  const summaryText = useMemo(() => {
-    if (txnLoading || sumLoading) return '';
-    return buildCompareSummary({
-      periodA,
-      periodB,
-      departments: selectedDepts,
-      granularity,
-      kpisA: filteredA.kpis,
-      kpisB: filteredB.kpis,
-    });
-  }, [txnLoading, sumLoading, periodA, periodB, selectedDepts, granularity, filteredA.kpis, filteredB.kpis]);
+  const [a, b] = useMemo(() => coverage(sourceData, periodA, periodB), [sourceData, periodA, periodB]);
+  const rows = useMemo(() => movements(filteredA.filtered, filteredB.filtered), [filteredA.filtered, filteredB.filtered]);
+  const total = { name: nonRevenueView ? 'Collected (not revenue)' : isModifiersView ? 'Modifier sales' : 'Filtered sales',
+    now: cents(filteredA.kpis.totalRevenue), then: cents(filteredB.kpis.totalRevenue) };
+  const limitation = !a.complete || !b.complete
+    ? `Partial source coverage: A ${a.actual}/${a.expected} days, B ${b.actual}/${b.expected} days.` : undefined;
+  const summaryText = !summary || !sourceData.length ? '' :
+    `Period Comparison · ${total.name} · ${selectedDepts.join(', ') || 'All'} · ${categories.join(', ')} · ${searchTerm}
+    A ${periodA.join(' to ')} $${total.now / 100}; B ${periodB.join(' to ')} $${total.then / 100}.
+    ${limitation ?? `A minus B: $${(total.now - total.then) / 100}`}`;
 
   useEffect(() => {
-    if (summaryText) setDataSummary(summaryText);
+    setDataSummary(summaryText);
   }, [summaryText, setDataSummary]);
 
   const loading = txnLoading || sumLoading || (isModifiersView && modTxnLoading);
@@ -165,18 +136,17 @@ function CompareContent() {
       <Nav />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6 sm:space-y-8">
-        <div>
-          <h1 className="text-2xl font-bold text-foreground mb-1">Period Comparison</h1>
-          <CompareInstruction>
-            Compare two time frames side by side. Use the numbered sections below to set periods, department, and granularity.
-          </CompareInstruction>
-        </div>
+        <header className="flex flex-wrap items-center justify-between gap-3">
+          <h1 className="flex items-center gap-2 text-2xl font-bold">Compare periods
+            <InfoTip label="Compare periods">Period A is the selected span. Period B is the baseline. Change is A minus B. Totals are not daily averages when the spans differ in length.</InfoTip>
+          </h1>
+          <Link className="py-2 underline underline-offset-4" href={salesLink('explorer', searchParams.toString(), periodA, periodB)}>
+            Explore item changes →
+          </Link>
+        </header>
 
         <section>
-          <CompareSectionHeading step={1} title="Period A & B" />
-          <CompareInstruction>
-            Select start and end dates for each comparison period. Period A is your baseline; Period B is what you compare against.
-          </CompareInstruction>
+          <p className="mb-3 text-sm text-secondary">POS through {summary?.dateRange[1] ?? 'unknown'}.</p>
           <ComparisonPeriodPicker
             periodA={periodA}
             periodB={periodB}
@@ -186,10 +156,10 @@ function CompareContent() {
         </section>
 
         <section>
-          <CompareSectionHeading step={2} title="Department" />
-          <CompareInstruction>
-            Filter by department (All, Bowling, Bar, Food, etc.) to focus on a specific area of your business.
-          </CompareInstruction>
+          {(searchTerm || categories.length > 0) && <button className="mb-3 underline"
+            onClick={() => replaceParams({ q: null, cats: null })}>
+            Clear item filters: {[searchTerm, ...categories].filter(Boolean).join(' · ')}
+          </button>}
           <DepartmentPills
             options={departments}
             selected={selectedDepts}
@@ -204,15 +174,18 @@ function CompareContent() {
           )}
         </section>
 
+        {!summary || !sourceData.length ? <p role="alert">Source data unavailable. Refresh to retry.</p> : <>
+        <SalesFinding total={total} rows={rows} period={periodA} comparison={periodB}
+          source={isModifiersView ? 'Modifiers' : 'POS'} limitation={limitation} unavailable={!a.actual} />
+        {a.actual > 0 && b.actual > 0 && <>
         <section>
-          <CompareSectionHeading step={3} title="Granularity" />
-          <CompareInstruction>
-            Choose how to break down the data within each period: Day, Week, Month, or Year. This affects the Sales by Period chart.
-          </CompareInstruction>
           <div className="flex flex-wrap gap-2 items-center">
+            Group chart by
+            <InfoTip label="Chart grouping">Bars are grouped by day, week, month, or year. Only intervals with matching rows are plotted.</InfoTip>
             {GRANULARITIES.map(g => (
               <button
                 key={g.id}
+                aria-pressed={granularity === g.id}
                 onClick={() => setGranularity(g.id)}
                 className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
                   granularity === g.id
@@ -226,26 +199,10 @@ function CompareContent() {
           </div>
         </section>
 
-        <section>
-          <CompareSectionHeading step={4} title="KPI Cards" />
-          <CompareInstruction>
-            Compare Sales, Quantity, Transactions, and Unique Items between the two periods. The percentage shows change from Period A to Period B.
-          </CompareInstruction>
-          <ComparisonKpiCards
-            kpisA={filteredA.kpis}
-            kpisB={filteredB.kpis}
-            labelA="Period A"
-            labelB="Period B"
-            revenueLabel={nonRevenueView ? 'Collected (not revenue)' : 'Sales'}
-          />
-        </section>
-
+        <p className="text-sm text-secondary">{limitation && 'Partial data only. '}
+          Charts pair active intervals by position. Intervals without matching rows are omitted.</p>
         <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
           <section>
-            <CompareSectionHeading step={5} title="Sales by Period" />
-            <CompareInstruction>
-              Bar chart comparing Period A vs Period B at your chosen granularity (e.g., Week 1 vs Week 1, Month 1 vs Month 1).
-            </CompareInstruction>
             <ComparisonBarChart
               dataA={periodDataA}
               dataB={periodDataB}
@@ -253,19 +210,34 @@ function CompareContent() {
             />
           </section>
           <section>
-            <CompareSectionHeading step={6} title="Sales by Department" />
-            <CompareInstruction>
-              Horizontal bar chart comparing department performance across both periods.
-            </CompareInstruction>
             <ComparisonCategoryChart
               dataA={filteredA.departmentBreakdown}
               dataB={filteredB.departmentBreakdown}
               colors={categoryColors}
-              title="Sales by Department"
+              title={`${total.name} by department`}
               subtitle="Period A vs Period B by department"
             />
           </section>
         </div>
+        <details>
+          <summary className="cursor-pointer py-3">Amounts, quantity, transactions and unique items</summary>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {([['totalRevenue', total.name], ['totalQuantity', 'Quantity'], ['totalTransactions', 'Transactions'], ['uniqueItems', 'Unique items']] as const)
+              .map(([key, label]) => {
+                const selected = filteredA.kpis[key];
+                const base = filteredB.kpis[key];
+                return <div className="card p-4 tabular-nums" key={key}>
+                  <h3 className="flex items-center gap-2 font-semibold">{label}
+                    <InfoTip label={label}>{key === 'totalRevenue' ? 'Filtered sales in each period after department, category, and item filters.' : key === 'totalQuantity' ? 'Sum of item quantities in the filtered rows.' : key === 'totalTransactions' ? 'Sum of item-level ticket counts. A ticket with several items can be counted more than once.' : 'Count of distinct item names in the filtered rows.'}</InfoTip>
+                  </h3>
+                  <p>A {key === 'totalRevenue' && '$'}{selected.toLocaleString()} · B {key === 'totalRevenue' && '$'}{base.toLocaleString()}</p>
+                  {!limitation && base > 0 && <p>Change: {((selected - base) * 100 / base).toFixed(1)}%</p>}
+                </div>;
+              })}
+          </div>
+        </details>
+        </>}
+        </>}
       </div>
     </main>
   );

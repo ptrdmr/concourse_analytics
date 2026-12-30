@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { InfoTip } from '@/components/InfoTip';
 
 export function TipLock({
   unlocked,
@@ -34,7 +35,10 @@ export function TipLock({
     <div className="card p-4 sm:p-5 space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p className="text-sm font-medium text-foreground">Locked</p>
+          <p className="text-sm font-medium text-foreground inline-flex items-center gap-1.5">
+            Locked
+            <InfoTip label="Locked">Tips stay hidden until the passcode is entered. Refreshing or leaving this page locks it again.</InfoTip>
+          </p>
           <p className="text-sm text-secondary mt-1">
             Enter the passcode to see tips and make changes. Refreshing or leaving this page locks it again.
           </p>

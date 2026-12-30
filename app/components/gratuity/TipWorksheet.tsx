@@ -1,11 +1,12 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
-import { Check, ChevronRight } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { AlertTriangle, Check, ChevronRight, Circle } from 'lucide-react';
 import { buildWorksheet, classifyDay, latestWorkedDay } from '@/lib/tips/engine';
 import type { CardDecision, DayDecisions, DayPerson, DayTile, Payout, SplitKey, StaffOption, TipCard, TipIssue, TipRules, TileState } from '@/lib/tips/types';
 import { emptyDecisions, payoutTotal } from '@/lib/tips/types';
 import { saveTipDecisions, useTipDecisions, useTipMonth } from '@/hooks/useTipFacts';
+import { InfoTip } from '@/components/InfoTip';
 import { OnTheClock } from './OnTheClock';
 import { StaffPicker } from './StaffPicker';
 import { TipRulesGuide } from './TipRulesGuide';
@@ -20,21 +21,41 @@ function dollarsToCents(value: string): number | null {
   return Math.round(Number(trimmed) * 100);
 }
 
-const TONE: Record<TileState, string> = {
-  review: 'border-amber-400/70 bg-amber-400/10 hover:bg-amber-400/20',
-  confirmed: 'border-emerald-400/70 bg-emerald-400/10 hover:bg-emerald-400/20',
-  decide: 'border-orange-500 bg-orange-500/20 hover:bg-orange-500/30',
-  changed: 'border-amber-300 bg-amber-300/15 hover:bg-amber-300/25',
+const ROW_STATUS: Record<TileState, string> = {
+  review: 'Review',
+  confirmed: 'Confirmed',
+  decide: 'Needs a decision',
+  changed: 'Confirm again',
 };
+
+function groupState(states: TileState[]): TileState {
+  if (states.some((state) => state === 'decide')) return 'decide';
+  if (states.some((state) => state === 'changed')) return 'changed';
+  if (states.length > 0 && states.every((state) => state === 'confirmed')) return 'confirmed';
+  return 'review';
+}
+
+function nextPartyId(current: string, parties: DayTile[]): string | null {
+  const pending = parties.filter((tile) => tile.state !== 'confirmed');
+  if (!pending.length) return null;
+  const start = parties.findIndex((tile) => tile.id === current);
+  for (let i = 1; i <= parties.length; i++) {
+    const tile = parties[(Math.max(start, 0) + i) % parties.length];
+    if (tile.state !== 'confirmed') return tile.id;
+  }
+  return pending[0].id;
+}
 
 export function TipWorksheet({
   date,
   passcode,
   onDirty,
+  readOnly = false,
 }: {
   date: string;
   passcode: string;
   onDirty: (dirty: boolean) => void;
+  readOnly?: boolean;
 }) {
   const month = useTipMonth(date.slice(0, 7), passcode);
   const remote = useTipDecisions(date, date, passcode);
@@ -42,15 +63,20 @@ export function TipWorksheet({
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState<'save' | 'close' | null>(null);
-  const [openTile, setOpenTile] = useState<string | null>(null);
+  const [openGroup, setOpenGroup] = useState<string | null>(null);
+  const [openItem, setOpenItem] = useState<string | null>(null);
   const [clockOpen, setClockOpen] = useState(false);
   const [rulesOpen, setRulesOpen] = useState(false);
+  const [savedNote, setSavedNote] = useState<string | null>(null);
+  const finishRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     setDraft(remote.days[date] ?? emptyDecisions(date));
     setError(null);
     setPending(null);
-    setOpenTile(null);
+    setOpenGroup(null);
+    setOpenItem(null);
+    setSavedNote(null);
   }, [date]);
 
   useEffect(() => {
@@ -69,8 +95,19 @@ export function TipWorksheet({
   }, [month.data, date, draft]);
 
   useEffect(() => {
-    if (openTile && worksheet && !worksheet.tiles.some((tile) => tile.id === openTile)) setOpenTile(null);
-  }, [openTile, worksheet]);
+    if (!worksheet) return;
+    const issues = worksheet.issues.filter((issue) => issue.kind === 'unpooled' || issue.kind === 'unmatched');
+    if (openGroup === 'assign' && issues.length === 0) {
+      setOpenGroup(null);
+      setOpenItem(null);
+    }
+    if (openItem?.startsWith('issue:') && !issues.some((issue) => `issue:${issue.id}` === openItem)) {
+      setOpenItem(issues[0] ? `issue:${issues[0].id}` : null);
+    }
+    if (openItem && !openItem.startsWith('issue:') && !worksheet.tiles.some((tile) => tile.id === openItem)) {
+      setOpenItem(null);
+    }
+  }, [openGroup, openItem, worksheet]);
 
   const dirty = JSON.stringify(draft) !== JSON.stringify(remote.days[date] ?? emptyDecisions(date));
   useEffect(() => {
@@ -95,11 +132,12 @@ export function TipWorksheet({
     );
   }
 
+  const monthFile = month.data;
   const state = classifyDay({
     date,
     monthLoaded: true,
-    lastWorked: latestWorkedDay(month.data.days),
-    dayInFile: Boolean(month.data.days[date]),
+    lastWorked: latestWorkedDay(monthFile.days),
+    dayInFile: Boolean(monthFile.days[date]),
     worksheet,
     decisions: draft.closedAt ? draft : null,
   });
@@ -110,8 +148,14 @@ export function TipWorksheet({
     && tilesLeft.length === 0;
   const assigned = worksheet.cards.find((card) => card.id === 'assigned');
   const worked = new Set(worksheet.staff.filter((person) => person.worked).map((person) => person.id));
-  const active = worksheet.tiles.find((tile) => tile.id === openTile) ?? null;
+  const active = openItem && !openItem.startsWith('issue:')
+    ? worksheet.tiles.find((tile) => tile.id === openItem) ?? null
+    : null;
   const outside = worksheet.issues.filter((issue) => issue.kind === 'unpooled' || issue.kind === 'unmatched');
+  const sourceTiles = worksheet.tiles.filter((tile) => tile.kind !== 'party');
+  const partyTiles = worksheet.tiles.filter((tile) => tile.kind === 'party');
+  const confirmedCount = worksheet.tiles.filter((tile) => tile.state === 'confirmed').length;
+  const progress = `${confirmedCount} of ${worksheet.tiles.length} confirmed`;
 
   let status = 'Ready to close';
   if (state === 'no-data') status = 'No tips recorded yet';
@@ -134,7 +178,7 @@ export function TipWorksheet({
   }
 
   function patchTileCard(cardId: string, next: Partial<CardDecision>) {
-    if (!active) return;
+    if (!active || readOnly) return;
     patch((prev) => {
       const cards = { ...prev.cards };
       for (const id of active.cardIds) {
@@ -151,6 +195,7 @@ export function TipWorksheet({
   }
 
   function assignIssue(issue: TipIssue, choice: { assignPool?: 'bar' | 'cafe'; assignEmployeeId?: string }) {
+    if (readOnly) return;
     patch((prev) => ({
       ...prev,
       issues: {
@@ -168,8 +213,10 @@ export function TipWorksheet({
       setDraft(stored);
       remote.setDays((prev) => ({ ...prev, [stored.date]: stored }));
       setPending(null);
+      setSavedNote(next.closedAt ? 'Closed' : 'Draft saved');
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Save failed');
+      setSavedNote(null);
     } finally {
       setSaving(false);
     }
@@ -185,6 +232,7 @@ export function TipWorksheet({
   }
 
   function request(action: 'save' | 'close') {
+    if (readOnly) return;
     const next = action === 'close' ? closeDraft() : draft;
     if (!next || !passcode) return;
     setPending(action);
@@ -192,7 +240,7 @@ export function TipWorksheet({
   }
 
   function confirmOpenTile() {
-    if (!worksheet || !active) return;
+    if (readOnly || !worksheet || !active) return;
     if (active.state === 'decide' || active.state === 'confirmed') return;
     const cards = active.cardIds
       .map((id) => worksheet.cards.find((card) => card.id === id))
@@ -210,23 +258,65 @@ export function TipWorksheet({
       }
       return { ...prev, cards: nextCards };
     });
-    setOpenTile(null);
+    if (active.kind === 'party') {
+      const remaining = partyTiles.map((tile) => (
+        tile.id === active.id ? { ...tile, state: 'confirmed' as const } : tile
+      ));
+      const next = nextPartyId(active.id, remaining);
+      setOpenGroup('parties');
+      setOpenItem(next);
+      if (!next) window.setTimeout(() => finishRef.current?.focus(), 0);
+      return;
+    }
+    setOpenGroup(null);
+    setOpenItem(null);
+    window.setTimeout(() => finishRef.current?.focus(), 0);
   }
+
+  function advanceAfterAssign(issueId: string) {
+    const remaining = outside.filter((issue) => issue.id !== issueId);
+    if (remaining[0]) {
+      setOpenGroup('assign');
+      setOpenItem(`issue:${remaining[0].id}`);
+      return;
+    }
+    setOpenGroup(null);
+    setOpenItem(null);
+  }
+
+  const saveState = saving
+    ? (pending === 'close' ? 'Closing…' : 'Saving…')
+    : error
+      ? 'Save failed'
+      : dirty
+        ? 'Unsaved'
+        : savedNote ?? (state === 'processed' ? 'Closed' : null);
 
   return (
     <div className="space-y-6">
       <section className="card p-4 sm:p-5 space-y-4">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <p className="text-[11px] uppercase tracking-wide text-muted">Status</p>
-            <p className={`text-lg font-semibold mt-1 ${state === 'processed' ? 'text-accent' : state === 'changed' || tilesLeft.some((tile) => tile.state === 'decide') ? 'text-amber-300' : 'text-foreground'}`}>
+            <p className="text-[11px] uppercase tracking-wide text-muted inline-flex items-center gap-1">
+              Progress
+              <InfoTip label="Progress">Each row is one review group. Confirm a group after its split is right. Unassigned money has to be placed first.</InfoTip>
+            </p>
+            <p className={`text-lg font-semibold mt-1 ${state === 'processed' ? 'text-accent' : state === 'changed' || tilesLeft.some((tile) => tile.state === 'decide') || outside.length ? 'text-amber-300' : 'text-foreground'}`}>
               {status}
             </p>
+            {worksheet.tiles.length > 0 && (
+              <p className="text-sm text-secondary mt-1" aria-live="polite">{progress}</p>
+            )}
           </div>
-          <div className="flex flex-wrap gap-6">
-            <Amount label="Collected" cents={worksheet.totals.collectedCents} />
-            <Amount label="Paid out" cents={worksheet.totals.paidCents} />
-            <Amount label="Waiting" cents={worksheet.totals.waitingCents} />
+          <div className="grid grid-cols-3 gap-4 sm:gap-6 w-full sm:w-auto">
+            <Amount label="Collected" cents={worksheet.totals.collectedCents} tip="Tips and service charges recorded for this business day." />
+            <Amount label="Allocated" cents={worksheet.totals.paidCents} tip="Amounts already placed on people or pools. This is not a payroll payment." />
+            <Amount
+              label="Unassigned"
+              cents={worksheet.totals.waitingCents}
+              tip="Money that still needs a decision before the day can close."
+              alert={worksheet.totals.waitingCents !== 0}
+            />
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -236,93 +326,222 @@ export function TipWorksheet({
           <button type="button" onClick={() => setRulesOpen(true)} className="px-4 py-2 rounded-full text-sm bg-overlay/5 text-foreground">
             How tips are split
           </button>
-          {dirty && state !== 'processed' && (
-            <button type="button" onClick={() => request('save')} disabled={saving} className="px-4 py-2 rounded-full text-sm bg-overlay/5 text-foreground disabled:opacity-40">
-              {saving && pending !== 'close' ? 'Saving…' : 'Save'}
-            </button>
-          )}
-          <button type="button" onClick={() => request('close')} disabled={saving || !canClose} className="px-4 py-2 rounded-full text-sm bg-accent/15 text-accent disabled:opacity-40">
-            {saving && pending === 'close' ? 'Closing…' : state === 'processed' ? 'Closed' : 'Close day'}
-          </button>
-          {!canClose && (state === 'not-closed' || state === 'changed') && (
-            <span className="text-xs text-muted">
-              {worksheet.totals.waitingCents !== 0
-                ? 'Waiting money has to be assigned before the day can close.'
-                : 'Confirm every tile before the day can close.'}
-            </span>
-          )}
+          {saveState && <span className={`text-xs ${error ? 'text-amber-300' : 'text-secondary'}`}>{saveState}</span>}
         </div>
         {state === 'no-data' && (
           <p className="text-sm text-secondary">The nightly has not recorded tips or clock-ins for this day yet, so it stays out of the payroll totals.</p>
         )}
+        {state === 'nothing' && (
+          <p className="text-sm text-secondary">No tips or service charges for this day.</p>
+        )}
         {remote.days[date]?.closedAt && remote.days[date]?.closedFingerprint !== worksheet.fingerprint && (
-          <p className="text-sm text-amber-300">The nightly numbers changed after this day was closed. Review the tiles and close it again.</p>
+          <p className="text-sm text-amber-300">The nightly numbers changed after this day was closed. Review the groups and close it again.</p>
         )}
         {remote.note && <p className="text-sm text-amber-200/90">{remote.note}</p>}
-        {error && <p className="text-sm text-amber-300">{error}</p>}
+        {error && <p className="text-sm text-amber-300" role="alert">{error}</p>}
+        {readOnly && <p className="text-sm text-secondary">Read-only preview. Calculated splits only. Saved adjustments and day closures are not loaded.</p>}
       </section>
 
-      {active ? (
-        <TileDetail
-          key={active.id}
-          tile={active}
-          cards={active.cardIds
-            .map((id) => worksheet.cards.find((card) => card.id === id))
-            .filter((card): card is TipCard => Boolean(card))}
-          issues={worksheet.issues}
-          decisions={draft.cards}
-          rules={month.data.rules}
-          staff={worksheet.staff}
-          worked={worked}
-          onBack={() => setOpenTile(null)}
-          onClock={() => setClockOpen(true)}
-          onConfirm={confirmOpenTile}
-          onPatch={patchTileCard}
-        />
-      ) : (
-        <>
-          {outside.length > 0 && (
-            <div className="space-y-3">
-              {outside.map((issue) => (
-                <OutsideRow key={issue.id} issue={issue} staff={worksheet.staff} onAssign={(choice) => assignIssue(issue, choice)} />
-              ))}
-            </div>
-          )}
-          {worksheet.tiles.length > 0 && (
-            <div className="flex flex-wrap gap-4">
-              {worksheet.tiles.map((tile) => (
-                <button
-                  key={tile.id}
-                  type="button"
-                  onClick={() => setOpenTile(tile.id)}
-                  className={`w-[16.25rem] max-w-full aspect-square rounded-2xl border p-4 flex flex-col items-center justify-center text-center gap-2 transition hover:-translate-y-0.5 ${TONE[tile.state]}`}
-                >
-                  <span className="text-sm sm:text-base font-semibold text-foreground">{tile.title}</span>
-                  <span className="text-3xl sm:text-4xl font-semibold text-foreground tabular-nums">{money(tile.totalCents)}</span>
-                  {tile.parts.length > 0 && (
-                    <span className="text-sm text-secondary">
-                      {tile.parts.map((part) => `${part.label} ${money(part.cents)}`).join(' · ')}
-                    </span>
+      {(outside.length > 0 || worksheet.tiles.length > 0) && (
+        <section className="card overflow-hidden">
+          <h2 className="sr-only">Day groups</h2>
+          <ul className="divide-y divide-border">
+            {outside.length > 0 && (
+              <li>
+                <ChecklistRow
+                  title="Needs assignment"
+                  detail={`${outside.length} ${outside.length === 1 ? 'item' : 'items'}`}
+                  amount={outside.reduce((sum, issue) => sum + issue.cents, 0)}
+                  status="Needs a decision"
+                  tone="decide"
+                  open={openGroup === 'assign'}
+                  onToggle={() => {
+                    const open = openGroup === 'assign';
+                    setOpenGroup(open ? null : 'assign');
+                    setOpenItem(open ? null : `issue:${outside[0].id}`);
+                  }}
+                />
+                {openGroup === 'assign' && (
+                  <ul className="border-t border-border/60 bg-overlay/5">
+                    {outside.map((issue) => {
+                      const id = `issue:${issue.id}`;
+                      const open = openItem === id;
+                      return (
+                        <li key={id}>
+                          <ChecklistRow
+                            title={issue.message}
+                            amount={issue.cents}
+                            status="Needs a decision"
+                            tone="decide"
+                            open={open}
+                            nested
+                            onToggle={() => setOpenItem(open ? null : id)}
+                          />
+                          {open && (
+                            <div className="px-4 pb-4 sm:px-8">
+                              <OutsideRow
+                                issue={issue}
+                                staff={worksheet.staff}
+                                readOnly={readOnly}
+                                onAssign={(choice) => {
+                                  assignIssue(issue, choice);
+                                  advanceAfterAssign(issue.id);
+                                }}
+                              />
+                            </div>
+                          )}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                )}
+              </li>
+            )}
+            {sourceTiles.map((tile) => {
+              const open = openGroup === tile.id;
+              return (
+                <li key={tile.id}>
+                  <ChecklistRow
+                    title={tile.title}
+                    detail={tile.parts.length ? tile.parts.map((part) => `${part.label} ${money(part.cents)}`).join(' · ') : tile.subtitle}
+                    amount={tile.totalCents}
+                    status={ROW_STATUS[tile.state]}
+                    tone={tile.state}
+                    open={open}
+                    onToggle={() => {
+                      setOpenGroup(open ? null : tile.id);
+                      setOpenItem(open ? null : tile.id);
+                    }}
+                  />
+                  {open && (
+                    <TileDetail
+                      key={tile.id}
+                      tile={tile}
+                      cards={tile.cardIds
+                        .map((id) => worksheet.cards.find((card) => card.id === id))
+                        .filter((card): card is TipCard => Boolean(card))}
+                      issues={worksheet.issues}
+                      decisions={draft.cards}
+                      rules={monthFile.rules}
+                      staff={worksheet.staff}
+                      worked={worked}
+                      readOnly={readOnly}
+                      onClock={() => setClockOpen(true)}
+                      onConfirm={confirmOpenTile}
+                      onPatch={patchTileCard}
+                    />
                   )}
-                  <span className="text-sm text-secondary">{tile.subtitle}</span>
-                  <span className="text-xs uppercase tracking-wide text-foreground/80 inline-flex items-center gap-1">
-                    {tile.state === 'confirmed' && <Check className="w-4 h-4" aria-hidden />}
-                    {tile.status}
-                  </span>
-                </button>
-              ))}
-            </div>
-          )}
-          {assigned && assigned.moneyInCents !== 0 && (
-            <p className="text-sm text-secondary">
-              Paid to one person, not pooled: {money(assigned.moneyInCents)}. That amount is in the day totals and does not pay the 10% tip-out.
-            </p>
-          )}
-          {worksheet.people.length > 0 && (
-            <DayTotals people={worksheet.people} staff={worksheet.staff} rules={month.data.rules} />
-          )}
-        </>
+                </li>
+              );
+            })}
+            {partyTiles.length > 0 && (
+              <li>
+                <ChecklistRow
+                  title="Parties"
+                  detail={`${partyTiles.filter((tile) => tile.state === 'confirmed').length} of ${partyTiles.length} confirmed`}
+                  amount={partyTiles.reduce((sum, tile) => sum + tile.totalCents, 0)}
+                  status={ROW_STATUS[groupState(partyTiles.map((tile) => tile.state))]}
+                  tone={groupState(partyTiles.map((tile) => tile.state))}
+                  open={openGroup === 'parties'}
+                  onToggle={() => {
+                    const open = openGroup === 'parties';
+                    setOpenGroup(open ? null : 'parties');
+                    setOpenItem(null);
+                  }}
+                />
+                {openGroup === 'parties' && (
+                  <ul className="border-t border-border/60 bg-overlay/5">
+                    {partyTiles.map((tile) => {
+                      const open = openItem === tile.id;
+                      return (
+                        <li key={tile.id}>
+                          <ChecklistRow
+                            title={tile.title}
+                            detail={tile.subtitle}
+                            amount={tile.totalCents}
+                            status={ROW_STATUS[tile.state]}
+                            tone={tile.state}
+                            open={open}
+                            nested
+                            onToggle={() => setOpenItem(open ? null : tile.id)}
+                          />
+                          {open && (
+                            <TileDetail
+                              key={tile.id}
+                              tile={tile}
+                              cards={tile.cardIds
+                                .map((id) => worksheet.cards.find((card) => card.id === id))
+                                .filter((card): card is TipCard => Boolean(card))}
+                              issues={worksheet.issues}
+                              decisions={draft.cards}
+                              rules={monthFile.rules}
+                              staff={worksheet.staff}
+                              worked={worked}
+                              readOnly={readOnly}
+                              onClock={() => setClockOpen(true)}
+                              onConfirm={confirmOpenTile}
+                              onPatch={patchTileCard}
+                            />
+                          )}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                )}
+              </li>
+            )}
+          </ul>
+        </section>
       )}
+
+      {assigned && assigned.moneyInCents !== 0 && (
+        <p className="text-sm text-secondary">
+          Paid to one person, not pooled: {money(assigned.moneyInCents)}. That amount is in the day totals and does not pay the 10% tip-out.
+        </p>
+      )}
+
+      <section
+        ref={finishRef}
+        tabIndex={-1}
+        className="card p-4 sm:p-5 space-y-4 outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
+      >
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h2 className="text-lg font-semibold text-foreground">Day balance</h2>
+            <p className="text-sm text-secondary mt-1">
+              Collected {money(worksheet.totals.collectedCents)} · Allocated {money(worksheet.totals.paidCents)}
+              {worksheet.totals.waitingCents !== 0 && (
+                <span className="text-amber-300"> · Unassigned {money(worksheet.totals.waitingCents)}</span>
+              )}
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            {!readOnly && dirty && state !== 'processed' && (
+              <button type="button" onClick={() => request('save')} disabled={saving} className="px-4 py-2 rounded-full text-sm bg-overlay/5 text-foreground disabled:opacity-40">
+                {saving && pending !== 'close' ? 'Saving…' : 'Save draft'}
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => request('close')}
+              disabled={readOnly || saving || !canClose}
+              className={`px-4 py-2 rounded-full text-sm disabled:opacity-40 ${canClose && !readOnly ? 'bg-accent text-accent-foreground' : 'bg-overlay/5 text-foreground'}`}
+            >
+              {saving && pending === 'close' ? 'Closing…' : state === 'processed' ? 'Closed' : 'Close day'}
+            </button>
+          </div>
+        </div>
+        {!canClose && (state === 'not-closed' || state === 'changed') && (
+          <p className="text-sm text-amber-300">
+            {outside.length || worksheet.totals.waitingCents !== 0
+              ? 'Unassigned money is still open above.'
+              : `${tilesLeft.length} ${tilesLeft.length === 1 ? 'group' : 'groups'} still need a confirmation.`}
+          </p>
+        )}
+        {worksheet.people.length > 0 && (
+          <DayTotals people={worksheet.people} staff={worksheet.staff} rules={monthFile.rules} />
+        )}
+      </section>
 
       <OnTheClock
         open={clockOpen}
@@ -332,8 +551,48 @@ export function TipWorksheet({
         parties={worksheet.parties}
         daypartHour={worksheet.daypartHour}
       />
-      <TipRulesGuide open={rulesOpen} onClose={() => setRulesOpen(false)} rules={month.data.rules} />
+      <TipRulesGuide open={rulesOpen} onClose={() => setRulesOpen(false)} rules={monthFile.rules} />
     </div>
+  );
+}
+
+function ChecklistRow({
+  title,
+  detail,
+  amount,
+  status,
+  tone,
+  open,
+  nested,
+  onToggle,
+}: {
+  title: string;
+  detail?: string;
+  amount: number;
+  status: string;
+  tone: TileState;
+  open: boolean;
+  nested?: boolean;
+  onToggle: () => void;
+}) {
+  const Icon = tone === 'confirmed' ? Check : tone === 'review' ? Circle : AlertTriangle;
+  const color = tone === 'confirmed' ? 'text-accent' : tone === 'review' ? 'text-secondary' : 'text-amber-300';
+  return (
+    <button
+      type="button"
+      aria-expanded={open}
+      onClick={onToggle}
+      className={`w-full flex items-start gap-3 py-3 text-left hover:bg-overlay/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent/40 ${nested ? 'px-6 sm:px-8' : 'px-4 sm:px-5'}`}
+    >
+      <Icon className={`w-5 h-5 mt-0.5 shrink-0 ${color}`} aria-hidden />
+      <span className="min-w-0 flex-1">
+        <span className="block font-semibold text-foreground">{title}</span>
+        {detail && <span className="block text-sm text-secondary mt-0.5">{detail}</span>}
+        <span className={`block text-xs mt-1 ${color}`}>{status}</span>
+      </span>
+      <span className="tabular-nums font-semibold text-foreground shrink-0">{money(amount)}</span>
+      <ChevronRight className={`w-4 h-4 mt-1 shrink-0 text-secondary transition-transform ${open ? 'rotate-90' : ''}`} aria-hidden />
+    </button>
   );
 }
 
@@ -348,7 +607,7 @@ const DEPT_LABEL: Record<string, string> = {
 
 const DEPT_ORDER = ['bar', 'cafe', 'floor', 'kitchen', 'coordinator', 'other'];
 
-const totalCols = 'grid grid-cols-[minmax(0,1fr)_7.5rem_7.5rem_7.5rem] items-center gap-x-3';
+const totalCols = 'grid grid-cols-[minmax(0,1fr)_4.5rem_4.5rem_4.5rem] sm:grid-cols-[minmax(0,1fr)_7.5rem_7.5rem_7.5rem] items-center gap-x-2 sm:gap-x-3';
 
 function DayTotals({
   people,
@@ -361,8 +620,12 @@ function DayTotals({
 }) {
   const departments = useMemo(() => groupDayTotals(people, staff, rules), [people, staff, rules]);
   return (
-    <section className="card p-4 sm:p-5">
-      <h2 className="text-lg font-semibold text-foreground mb-3">Day totals</h2>
+    <details className="group/totals">
+      <summary className="cursor-pointer text-lg font-semibold text-foreground mb-3 inline-flex items-center gap-1.5 list-none [&::-webkit-details-marker]:hidden">
+        <ChevronRight className="w-4 h-4 shrink-0 transition-transform group-open/totals:rotate-90" />
+        Day totals
+        <InfoTip label="Day totals">Service charge and gratuity after the worksheet split, grouped by department and role. Expand a row to see people.</InfoTip>
+      </summary>
       <div className={`${totalCols} text-xs text-muted pb-2`}>
         <span />
         <span className="text-right">Service charge</span>
@@ -401,7 +664,7 @@ function DayTotals({
           </div>
         </details>
       ))}
-    </section>
+    </details>
   );
 }
 
@@ -480,11 +743,14 @@ function roleHome(person: StaffOption | undefined, rules: TipRules): { dept: str
   return { dept: 'other', role };
 }
 
-function Amount({ label, cents }: { label: string; cents: number }) {
+function Amount({ label, cents, tip, alert }: { label: string; cents: number; tip?: string; alert?: boolean }) {
   return (
     <div>
-      <p className="text-[11px] uppercase tracking-wide text-muted">{label}</p>
-      <p className="text-lg font-semibold text-foreground mt-1 tabular-nums">{money(cents)}</p>
+      <p className="text-[11px] uppercase tracking-wide text-muted inline-flex items-center gap-1">
+        {label}
+        {tip ? <InfoTip label={label}>{tip}</InfoTip> : null}
+      </p>
+      <p className={`text-lg font-semibold mt-1 tabular-nums ${alert ? 'text-amber-300' : 'text-foreground'}`}>{money(cents)}</p>
     </div>
   );
 }
@@ -598,7 +864,7 @@ function TileDetail({
   rules,
   staff,
   worked,
-  onBack,
+  readOnly,
   onClock,
   onConfirm,
   onPatch,
@@ -610,7 +876,7 @@ function TileDetail({
   rules: TipRules;
   staff: StaffOption[];
   worked: Set<string>;
-  onBack: () => void;
+  readOnly: boolean;
   onClock: () => void;
   onConfirm: () => void;
   onPatch: (cardId: string, patch: Partial<CardDecision>) => void;
@@ -627,19 +893,11 @@ function TileDetail({
   const partyDecision = party ? decisions[party.id] : undefined;
 
   return (
-    <section className="card p-4 sm:p-5 space-y-6">
+    <section className="px-4 pb-5 sm:px-5 space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <button type="button" onClick={onBack} className="text-sm text-accent">Back to day</button>
         <button type="button" onClick={onClock} className="text-sm text-secondary hover:text-foreground">Who was on the clock</button>
       </div>
-      <div className="text-center space-y-1">
-        <h2 className="text-2xl font-semibold text-foreground">{tile.title}</h2>
-        <p className="text-3xl font-semibold text-foreground tabular-nums">{money(tile.totalCents)}</p>
-        {tile.parts.length > 0 && (
-          <p className="text-sm text-secondary">
-            {tile.parts.map((part) => `${part.label} ${money(part.cents)}`).join(' · ')}
-          </p>
-        )}
+      <div className="space-y-1">
         {source?.breakdown && <p className="text-sm text-secondary">{source.breakdown}</p>}
       </div>
       {party && <SubtotalBoxes party={party} />}
@@ -654,8 +912,8 @@ function TileDetail({
             title={sectionTitle(card)}
             cents={card.moneyInCents}
             accent={poolAccent(card.id)}
-            actionLabel={openEdit === card.id ? 'Hide changes' : 'Make changes'}
-            onAction={() => setOpenEdit((current) => current === card.id ? null : card.id)}
+            actionLabel={readOnly ? undefined : openEdit === card.id ? 'Hide changes' : 'Make changes'}
+            onAction={readOnly ? undefined : () => setOpenEdit((current) => current === card.id ? null : card.id)}
           />
           <PayoutList card={card} worked={worked} returnedLabel={returnedPhrase(card)} />
           {openEdit === card.id && (
@@ -678,8 +936,8 @@ function TileDetail({
               title={SPLIT_TITLE[split.key]}
               cents={split.cents}
               accent={SPLIT_ACCENT[split.key].bar}
-              actionLabel={openSwap === split.key ? 'Hide list' : 'Swap out employees'}
-              onAction={() => setOpenSwap((current) => current === split.key ? null : split.key)}
+              actionLabel={readOnly ? undefined : openSwap === split.key ? 'Hide list' : 'Swap out employees'}
+              onAction={readOnly ? undefined : () => setOpenSwap((current) => current === split.key ? null : split.key)}
             />
             <p className="text-xs text-muted pl-3">{split.hint}</p>
             {openSwap === split.key && (
@@ -717,10 +975,10 @@ function TileDetail({
           <button
             type="button"
             onClick={onConfirm}
-            disabled={unassigned !== 0 || tile.state === 'decide' || tile.state === 'confirmed'}
-            className="px-4 py-2 rounded-full text-sm bg-accent/15 text-accent disabled:opacity-40"
+            disabled={readOnly || unassigned !== 0 || tile.state === 'decide' || tile.state === 'confirmed'}
+            className="px-4 py-2 rounded-full text-sm bg-accent text-accent-foreground disabled:opacity-40"
           >
-            {tile.state === 'confirmed' ? 'Confirmed' : tile.state === 'changed' ? 'Confirm again' : 'Confirm'}
+            {tile.state === 'confirmed' ? 'Confirmed' : tile.state === 'changed' ? 'Confirm again' : 'Confirm & next'}
           </button>
         </div>
       )}
@@ -752,33 +1010,33 @@ function PayoutList({ card, worked, returnedLabel }: { card: TipCard; worked: Se
 function OutsideRow({
   issue,
   staff,
+  readOnly,
   onAssign,
 }: {
   issue: TipIssue;
   staff: StaffOption[];
+  readOnly: boolean;
   onAssign: (choice: { assignPool?: 'bar' | 'cafe'; assignEmployeeId?: string }) => void;
 }) {
   const [picking, setPicking] = useState(false);
-  const named = issue.message.match(/^(.+?) has /);
-  const payLabel = named ? `Pay ${named[1].split(' ')[0]}` : 'Pay one person';
   return (
-    <div className="rounded-xl border border-orange-500/40 p-4 space-y-3">
+    <div className="rounded-xl border border-amber-400/40 p-4 space-y-3">
       <div className="flex flex-wrap items-baseline justify-between gap-3">
         <p className="text-sm text-foreground">{issue.message}</p>
         <p className="text-sm font-semibold tabular-nums">{money(issue.cents)}</p>
       </div>
       <div className="flex flex-wrap items-center gap-2">
         {issue.employeeId ? (
-          <button type="button" className="px-3 py-1.5 rounded-full text-xs bg-accent/15 text-accent" onClick={() => onAssign({ assignEmployeeId: issue.employeeId })}>
-            {payLabel}
+          <button type="button" disabled={readOnly} className="px-3 py-1.5 rounded-full text-xs bg-accent text-accent-foreground disabled:opacity-40" onClick={() => onAssign({ assignEmployeeId: issue.employeeId })}>
+            Assign
           </button>
         ) : (
-          <button type="button" className="px-3 py-1.5 rounded-full text-xs bg-accent/15 text-accent" onClick={() => setPicking((value) => !value)}>
-            Pay one person
+          <button type="button" disabled={readOnly} className="px-3 py-1.5 rounded-full text-xs bg-accent text-accent-foreground disabled:opacity-40" onClick={() => setPicking((value) => !value)}>
+            Assign
           </button>
         )}
-        <button type="button" className="px-3 py-1.5 rounded-full text-xs bg-overlay/5 text-foreground" onClick={() => onAssign({ assignPool: 'bar' })}>Bar pool</button>
-        <button type="button" className="px-3 py-1.5 rounded-full text-xs bg-overlay/5 text-foreground" onClick={() => onAssign({ assignPool: 'cafe' })}>Cafe pool</button>
+        <button type="button" disabled={readOnly} className="px-3 py-1.5 rounded-full text-xs bg-overlay/5 text-foreground disabled:opacity-40" onClick={() => onAssign({ assignPool: 'bar' })}>Bar pool</button>
+        <button type="button" disabled={readOnly} className="px-3 py-1.5 rounded-full text-xs bg-overlay/5 text-foreground disabled:opacity-40" onClick={() => onAssign({ assignPool: 'cafe' })}>Cafe pool</button>
         <span className="text-xs text-muted">A pool pays the 10% tip-out. Paying the person does not.</span>
       </div>
       {picking && !issue.employeeId && (
@@ -849,23 +1107,35 @@ function AdjustRow({
 }) {
   const [amount, setAmount] = useState((payoutTotal(row) / 100).toFixed(2));
   const [reason, setReason] = useState('');
+  const [blocked, setBlocked] = useState<string | null>(null);
   return (
-    <div className="flex flex-wrap items-center gap-2">
-      <span className="text-sm text-foreground w-40">{row.name}</span>
-      <input value={amount} onChange={(event) => setAmount(event.target.value)} className="w-24 rounded-lg bg-background/40 border border-border px-2 py-1 text-sm" aria-label={`Amount for ${row.name}`} />
-      <input value={reason} placeholder="Reason" onChange={(event) => setReason(event.target.value)} className="flex-1 min-w-[10rem] rounded-lg bg-background/40 border border-border px-2 py-1 text-sm" />
-      <button
-        type="button"
-        className="text-xs text-accent"
-        onClick={() => {
-          const cents = dollarsToCents(amount);
-          if (cents === null || !reason.trim()) return;
-          onOverride(cents, reason.trim());
-        }}
-      >
-        Apply
-      </button>
-      <button type="button" className="text-xs text-secondary" onClick={onRemove}>Remove</button>
+    <div className="space-y-1">
+      <div className="flex flex-wrap items-center gap-2">
+        <span className="text-sm text-foreground w-40">{row.name}</span>
+        <input value={amount} onChange={(event) => { setAmount(event.target.value); setBlocked(null); }} className="w-24 rounded-lg bg-background/40 border border-border px-2 py-1 text-sm" aria-label={`Amount for ${row.name}`} />
+        <input value={reason} placeholder="Reason" onChange={(event) => { setReason(event.target.value); setBlocked(null); }} className="flex-1 min-w-[10rem] rounded-lg bg-background/40 border border-border px-2 py-1 text-sm" />
+        <button
+          type="button"
+          className="text-xs text-accent"
+          onClick={() => {
+            const cents = dollarsToCents(amount);
+            if (cents === null) {
+              setBlocked('Enter a dollar amount.');
+              return;
+            }
+            if (!reason.trim()) {
+              setBlocked('Add a reason.');
+              return;
+            }
+            onOverride(cents, reason.trim());
+            setBlocked(null);
+          }}
+        >
+          Apply
+        </button>
+        <button type="button" className="text-xs text-secondary" onClick={onRemove}>Remove</button>
+      </div>
+      {blocked && <p className="text-xs text-amber-300">{blocked}</p>}
     </div>
   );
 }

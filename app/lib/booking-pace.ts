@@ -1,5 +1,8 @@
 /** Booking pace: deposits toward an event month, cut at the same point last year. */
 
+export const NOT_A_FORECAST =
+  'Parties count first deposits. Dollars include all deposits, not earned revenue. Not a forecast: deposits show neither confirmed attendance nor projected demand.';
+
 export interface PacePayment {
   txnId: string;
   paid: string;
@@ -112,6 +115,35 @@ export function addDays(iso: string, days: number): string {
 export function daysBetween(from: string, to: string): number {
   const ms = parseDay(to).getTime() - parseDay(from).getTime();
   return Math.round(ms / 86400000);
+}
+
+/** A live booking book dated on or after the payment cutoff, with payments through yesterday or today, is current. */
+export function snapshotNotice(input: {
+  dbStatus: string;
+  dbAsOf: string | null;
+  paymentsThrough: string;
+  today: string;
+}): { stale: boolean; text: string } {
+  const bookDate = input.dbAsOf?.slice(0, 10) ?? '';
+  const live = input.dbStatus === 'live';
+  const predates = bookDate !== '' && bookDate < input.paymentsThrough;
+  const old = daysBetween(input.paymentsThrough, input.today) > 1;
+  const stale = !live || bookDate === '' || predates || old;
+  const parts: string[] = [];
+  if (!live) {
+    parts.push(input.dbStatus === 'none'
+      ? 'Booking book unavailable; event dates may be inferred.'
+      : input.dbStatus === 'snapshot'
+        ? 'Saved booking snapshot.'
+        : 'Booking book was not a live export.');
+  } else {
+    parts.push('Booking book at export.');
+  }
+  if (input.dbAsOf) parts.push(`As of ${input.dbAsOf.replace('T', ' ')}.`);
+  if (predates) parts.push('Booking details predate the payment cutoff.');
+  if (old) parts.push('Payments are older than yesterday.');
+  if (stale) parts.unshift('Stale snapshot.');
+  return { stale, text: parts.join(' ') };
 }
 
 export function monthLabel(monthKey: string): string {

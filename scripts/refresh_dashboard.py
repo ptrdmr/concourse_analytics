@@ -5,14 +5,15 @@ refresh_dashboard.py
 One-command data refresh:
   1. Runs the ETL (export_dashboards.py)
   2. Sanity-checks the generated JSON before anything is published
-  3. Commits ONLY public/data/ with a standard message
+  3. Refreshes the optional business review after labor validation
+  4. Commits ONLY public/data/ with a standard message
 
 Usage:
   python scripts/refresh_dashboard.py             # ETL + validate + commit
   python scripts/refresh_dashboard.py --no-etl    # validate + commit existing output
   python scripts/refresh_dashboard.py --no-commit # ETL + validate only
 
-If any check fails, nothing is committed and the problem is printed.
+If a required check fails, nothing is committed and the problem is printed.
 """
 
 import argparse
@@ -244,6 +245,13 @@ def main():
         run_etl()
 
     max_date = validate()
+
+    if not args.no_etl:
+        if __package__:
+            from .publish_business_review import publish
+        else:
+            from publish_business_review import publish
+        publish()
 
     if args.no_commit:
         print('\n--no-commit: skipping commit. public/data is refreshed and valid.')

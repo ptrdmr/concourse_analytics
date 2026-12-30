@@ -13,6 +13,7 @@ import {
   CartesianGrid,
   Legend,
 } from 'recharts';
+import { InfoTip } from '@/components/InfoTip';
 import { formatCompact, formatCurrency, formatPercent } from '@/lib/format';
 import {
   PAYMENT_TYPE_COLORS,
@@ -106,8 +107,10 @@ export function PaymentNamePieChart({
   if (!data.length) {
     return (
       <div className="card p-6 h-full">
-        <h3 className="text-lg font-semibold text-foreground mb-1">{title}</h3>
-        <p className="text-sm text-muted mb-2">{subtitle}</p>
+        <h3 className="text-lg font-semibold text-foreground mb-1 inline-flex items-center gap-1.5">
+          {title}
+          <InfoTip label={title}>{subtitle}</InfoTip>
+        </h3>
         <p className="text-sm text-muted">No payment data for the selected period.</p>
       </div>
     );
@@ -115,8 +118,10 @@ export function PaymentNamePieChart({
 
   return (
     <div className="card p-6 h-full">
-      <h3 className="text-lg font-semibold text-foreground mb-1">{title}</h3>
-      <p className="text-sm text-muted mb-6">{subtitle}</p>
+      <h3 className="text-lg font-semibold text-foreground mb-6 inline-flex items-center gap-1.5">
+        {title}
+        <InfoTip label={title}>{subtitle}</InfoTip>
+      </h3>
       <div className="flex flex-col gap-6">
         {pieData.length > 0 && (
           <div className="h-[240px]">
@@ -175,7 +180,10 @@ export function PaymentTypePieChart({ data }: { data: TypeSlice[] }) {
   if (!data.length || total === 0) {
     return (
       <div className="card p-6">
-        <h3 className="text-lg font-semibold text-foreground mb-2">Payment Mix</h3>
+        <h3 className="text-lg font-semibold text-foreground mb-2 inline-flex items-center gap-1.5">
+          Payment Mix
+          <InfoTip label="Payment Mix">Share of tender by payment type: cash, credit, and stored value.</InfoTip>
+        </h3>
         <p className="text-sm text-muted">No payment data for the selected period.</p>
       </div>
     );
@@ -183,8 +191,10 @@ export function PaymentTypePieChart({ data }: { data: TypeSlice[] }) {
 
   return (
     <div className="card p-6">
-      <h3 className="text-lg font-semibold text-foreground mb-1">Payment Mix</h3>
-      <p className="text-sm text-muted mb-6">Share of tender by payment type</p>
+      <h3 className="text-lg font-semibold text-foreground mb-6 inline-flex items-center gap-1.5">
+        Payment Mix
+        <InfoTip label="Payment Mix">Share of tender by payment type: cash, credit, and stored value.</InfoTip>
+      </h3>
       <div className="flex flex-col lg:flex-row gap-6">
         <div className="h-[280px] flex-1">
           <ResponsiveContainer width="100%" height="100%">
@@ -236,8 +246,10 @@ export function PaymentDailyTrendChart({ data }: { data: DailyPoint[] }) {
 
   return (
     <div className="card p-6">
-      <h3 className="text-lg font-semibold text-foreground mb-1">Daily Payment Trend</h3>
-      <p className="text-sm text-muted mb-6">Payment type mix over the selected range</p>
+      <h3 className="text-lg font-semibold text-foreground mb-6 inline-flex items-center gap-1.5">
+        Daily Payment Trend
+        <InfoTip label="Daily Payment Trend">Stacked cash, credit, and stored value for each day in the selected range.</InfoTip>
+      </h3>
       <div className="h-[320px]">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={data} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>

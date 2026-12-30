@@ -2,6 +2,10 @@
 
 import { useEffect, useMemo, Suspense } from 'react';
 import { Nav } from '@/components/Nav';
+import { InfoTip } from '@/components/InfoTip';
+import Link from 'next/link';
+import { CollectionChange } from '@/components/CollectionChange';
+import { collectionBack, collectionPeriod, leagueChanges } from '@/lib/collection-review';
 import { DateRangePicker } from '@/components/dashboard/DateRangePicker';
 import { LeagueWeeklyChart } from '@/components/leagues/LeagueWeeklyChart';
 import { useLeagues } from '@/hooks/useLeagues';
@@ -37,8 +41,11 @@ export default function LeaguesPage() {
 function LeaguesContent() {
   const { setDataSummary } = useDataContext();
   const { data, loading } = useLeagues();
-  const { get, replaceParams } = useUrlParams();
-  const [dateRange, setDateRange] = useUrlDateRange(getYTD(data?.dataThrough ?? null));
+  const { get, replaceParams, searchParams } = useUrlParams();
+  const [dateRange] = useUrlDateRange(getYTD(data?.dataThrough ?? null));
+  const back = collectionBack(searchParams, dateRange);
+  const comparison = collectionPeriod(dateRange, searchParams);
+  const reset = { bFrom: null, bTo: null };
   const selectedName = get('league');
   const selectedLeague = selectedName ? canonicalLeagueName(selectedName) : null;
 
@@ -105,6 +112,7 @@ function LeaguesContent() {
       <main className="min-h-screen pb-16">
         <Nav />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 text-center">
+          <Link href={back} className="underline">← Back to review</Link>
           <h1 className="text-2xl font-bold mb-2">Leagues</h1>
           <p className="text-secondary">
             No league file yet. Run <code className="text-accent">python scripts/league_export.py --from-published</code> and refresh.
@@ -119,18 +127,27 @@ function LeaguesContent() {
       <Nav />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-foreground mb-2">Leagues</h1>
+          <Link href={back} className="text-sm underline">← Back to review</Link>
+          <h1 className="text-2xl sm:text-3xl font-bold text-foreground mb-2 inline-flex items-center gap-2">
+            Leagues
+            <InfoTip label="Leagues">Lineage is house revenue. Prize fund is held for each league and is not sales. Combined fees are from before a league moved to split pricing.</InfoTip>
+          </h1>
           <p className="text-secondary mb-4">
             Lineage is house revenue. Prize fund is held for each league and is not sales.
           </p>
-          <DateRangePicker value={dateRange} onChange={setDateRange} dataThrough={data.dataThrough} />
+          <DateRangePicker value={dateRange} dataThrough={data.dataThrough}
+            onChange={range => replaceParams({ from: range?.[0], to: range?.[1], back, ...reset })} />
         </div>
 
-        <section className="space-y-4">
-          <h2 className="text-lg font-semibold">Collections for the selected dates</h2>
-          <p className="text-sm text-muted">
-            Before each league moved to split pricing, lineage and prize fund rang as one fee. Those named fees are on the league. Wednesday League Payment is Super Sports. League Payment on any other day stays in the combined total.
-          </p>
+        <CollectionChange window={comparison} change={comparison && leagueChanges(data, comparison)}
+          evidence="#league-collections" back={back} reset={() => replaceParams(reset)} />
+
+        <section id="league-collections" className="space-y-4 scroll-mt-20">
+          <h2 className="text-lg font-semibold inline-flex items-center gap-1.5">
+            Collections for the selected dates
+            <InfoTip label="Collections for the selected dates">Before each league moved to split pricing, lineage and prize fund rang as one fee. Those named fees are on the league. Wednesday League Payment is Super Sports. League Payment on any other day stays in the combined total.</InfoTip>
+          </h2>
+          {weeks.length === 0 ? <p>No league collections recorded for these dates.</p> : <>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
             <TotalTile
               label="Combined league fees (before split)"
@@ -151,13 +168,14 @@ function LeaguesContent() {
             <TotalTile label="Total collected" value={totals.total} />
           </div>
           <LeagueWeeklyChart data={weeks} title="Weekly collections" />
+          </>}
         </section>
 
         <section>
-          <h2 className="text-lg font-semibold mb-1">Leagues</h2>
-          <p className="text-sm text-muted mb-4">
-            Select a league to see its lineage and prize fund for these dates.
-          </p>
+          <h2 className="text-lg font-semibold mb-4 inline-flex items-center gap-1.5">
+            Leagues
+            <InfoTip label="League list">Select a league to see its lineage and prize fund for these dates.</InfoTip>
+          </h2>
           {names.length === 0 ? (
             <p className="text-sm text-muted">No leagues have split pricing yet.</p>
           ) : (
@@ -217,8 +235,9 @@ function LeaguesContent() {
               <TotalTile label="Payments" value={detail.payments} plain />
               <TotalTile label="Voids" value={detail.voidValue} />
             </div>
-            <p className="text-sm text-muted">
-              Payments count how many times the fee was rung, not how many people bowled. Some bowlers pay for a month at a time.
+            <p className="text-sm text-muted inline-flex items-center gap-1.5">
+              Payments
+              <InfoTip label="League payments">Payments count how many times the fee was rung, not how many people bowled. Some bowlers pay for a month at a time.</InfoTip>
             </p>
 
             <LeagueWeeklyChart
@@ -229,7 +248,10 @@ function LeaguesContent() {
 
             <div className="card overflow-hidden">
               <div className="px-4 py-3 border-b border-border">
-                <h3 className="text-sm font-semibold">By date</h3>
+                <h3 className="text-sm font-semibold inline-flex items-center gap-1.5">
+                  By date
+                  <InfoTip label="By date">Each row is one bowling night for this league in the selected dates.</InfoTip>
+                </h3>
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
@@ -306,7 +328,20 @@ function TotalTile({
         : '—';
   return (
     <div className="card p-5">
-      <div className="text-sm text-secondary mb-1">{label}</div>
+      <div className="text-sm text-secondary mb-1 inline-flex items-center gap-1">
+        {label}
+        {label === 'Combined league fees (before split)' && <InfoTip label="Combined league fees">Fees rung before lineage and prize fund were split. Unassigned amounts could not be matched to a league.</InfoTip>}
+        {label === 'Lineage — house revenue' && <InfoTip label="Lineage">House revenue from league bowling. League Payment is included here when it is Super Sports.</InfoTip>}
+        {label === 'Prize fund — held for leagues' && <InfoTip label="Prize fund">Money held for each league. This is not sales.</InfoTip>}
+        {label === 'Total collected' && <InfoTip label="Total collected">Lineage, prize fund, combined fees, and league payments in the selected dates.</InfoTip>}
+        {label === 'Fees before split' && <InfoTip label="Fees before split">Combined lineage and prize-fund fees rung before this league moved to split pricing.</InfoTip>}
+        {label === 'Lineage' && <InfoTip label="Lineage">House revenue from this league after split pricing.</InfoTip>}
+        {label === 'General revenue' && <InfoTip label="General revenue">League Payment treated as house revenue, not a split package.</InfoTip>}
+        {label === 'Prize fund from the package' && <InfoTip label="Prize fund from the package">Prize-fund share of the split weekly package. Held for the league, not sales.</InfoTip>}
+        {label === 'Prize fund general' && <InfoTip label="Prize fund general">Prize-fund amounts rung outside the split package. Held for the league, not sales.</InfoTip>}
+        {label === 'Payments' && <InfoTip label="Payments">How many times the fee was rung, not how many people bowled.</InfoTip>}
+        {label === 'Voids' && <InfoTip label="Voids">Voided league rings in these dates.</InfoTip>}
+      </div>
       <div className={`text-2xl font-bold font-mono ${accent ? 'text-gradient' : ''}`}>{shown}</div>
       {detail && <p className="text-xs text-muted mt-1">{detail}</p>}
     </div>

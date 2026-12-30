@@ -6,6 +6,7 @@ import {
 } from 'recharts';
 import { formatCompact, formatCurrency } from '@/lib/format';
 import { departmentLabel, revenueForDepartments } from '@/lib/departments';
+import { InfoTip } from '@/components/InfoTip';
 
 interface YearData {
   year: number;
@@ -42,7 +43,9 @@ export function HolidayComparisonChart({ years, departments, yearColors }: Props
 
   return (
     <div className="card p-6">
-      <h3 className="text-lg font-semibold text-foreground mb-1">Sales by Year</h3>
+      <h3 className="mb-1 flex items-center gap-2 text-lg font-semibold text-foreground">Sales by Year
+        <InfoTip label="Sales by Year">Holiday sales for each recorded year after the department filter. Weekdays can differ across years.</InfoTip>
+      </h3>
       <p className="text-sm text-muted mb-6">
         {departmentLabel(departments)} — {years.length} years
       </p>

@@ -4,6 +4,7 @@ import {
   LineChart, Line, XAxis, YAxis, CartesianGrid,
   Tooltip, ResponsiveContainer, Legend,
 } from 'recharts';
+import { InfoTip } from '@/components/InfoTip';
 import { formatNumber } from '@/lib/format';
 import { formatPeriodTick, type ChartGrain, type WeeklyPoint } from '@/lib/reservations';
 
@@ -79,8 +80,10 @@ export function ReservationTrendsChart({
 
   return (
     <div className="card p-6">
-      <h3 className="text-lg font-semibold text-foreground mb-1">{heading}</h3>
-      <p className="text-sm text-muted mb-4">{caption}</p>
+      <h3 className="text-lg font-semibold text-foreground mb-4 inline-flex items-center gap-1.5">
+        {heading}
+        <InfoTip label={heading}>{caption} Faded points are incomplete periods.</InfoTip>
+      </h3>
       {data.length === 0 || series.length === 0 ? (
         <p className="text-sm text-muted py-12 text-center">No reservations in this window.</p>
       ) : (

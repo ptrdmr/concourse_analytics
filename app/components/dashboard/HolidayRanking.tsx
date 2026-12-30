@@ -1,6 +1,7 @@
 'use client';
 
 import { formatCompact, formatCurrency } from '@/lib/format';
+import { InfoTip } from '@/components/InfoTip';
 
 interface YearData {
   year: number;
@@ -24,21 +25,27 @@ export function HolidayRanking({ years, yearColors }: Props) {
   return (
     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
       <div className="card p-5">
-        <div className="text-sm text-secondary mb-1">Best Year</div>
+        <div className="mb-1 flex items-center gap-2 text-sm text-secondary">Best Year
+          <InfoTip label="Best Year">Highest sales among recorded occurrences of this holiday for the selected departments.</InfoTip>
+        </div>
         <div className="text-2xl font-bold font-mono text-gradient flex items-center gap-2">
           {formatCompact(best.revenue)}
           <span className="text-base font-normal text-accent">({best.year})</span>
         </div>
       </div>
       <div className="card p-5">
-        <div className="text-sm text-secondary mb-1">Worst Year</div>
+        <div className="mb-1 flex items-center gap-2 text-sm text-secondary">Worst Year
+          <InfoTip label="Worst Year">Lowest sales among recorded occurrences of this holiday for the selected departments.</InfoTip>
+        </div>
         <div className="text-2xl font-bold font-mono flex items-center gap-2">
           {formatCompact(worst.revenue)}
           <span className="text-base font-normal text-muted">({worst.year})</span>
         </div>
       </div>
       <div className="card p-5">
-        <div className="text-sm text-secondary mb-1">Average</div>
+        <div className="mb-1 flex items-center gap-2 text-sm text-secondary">Average
+          <InfoTip label="Average">Mean sales across recorded occurrences of this holiday for the selected departments.</InfoTip>
+        </div>
         <div className="text-2xl font-bold font-mono">
           {formatCompact(avg)}
         </div>

@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
+import { InfoTip } from '@/components/InfoTip';
 import { StaffTimeline } from './StaffTimeline';
 import { clockRange } from './StaffPicker';
 import type { TimelineParty, TimelinePunch } from '@/lib/tips/types';
@@ -68,7 +69,10 @@ export function OnTheClock({
         onClick={(event) => event.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-3">
-          <h2 className="text-lg font-semibold text-foreground">Who was on the clock</h2>
+          <h2 className="text-lg font-semibold text-foreground inline-flex items-center gap-1.5">
+            Who was on the clock
+            <InfoTip label="Who was on the clock">Clock-ins for this business day, grouped by role. The timeline shows who was working when each party ran.</InfoTip>
+          </h2>
           <button type="button" onClick={onClose} className="text-sm text-secondary hover:text-foreground">
             Close
           </button>

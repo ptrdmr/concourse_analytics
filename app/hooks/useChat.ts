@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useCallback, useRef } from 'react';
+import { useState, useCallback, useEffect, useRef } from 'react';
 import { useDataContext } from '@/context/DataContext';
 import { executeToolCall } from '@/lib/query-tools';
 
@@ -11,6 +11,10 @@ export interface ChatMessage {
 
 type ChatStatus = 'idle' | 'thinking' | 'searching';
 
+const AGGREGATE_TOOLS = new Set([
+  'search_items', 'get_item_history', 'compare_periods', 'get_category_breakdown', 'get_top_items',
+]);
+
 export function useChat() {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [status, setStatus] = useState<ChatStatus>('idle');
@@ -18,9 +22,11 @@ export function useChat() {
   const abortRef = useRef<AbortController | null>(null);
   const { summary: dataContext, transactions } = useDataContext();
 
+  useEffect(() => () => abortRef.current?.abort(), [dataContext]);
+
   const send = useCallback(async (userMessage: string) => {
     const trimmed = userMessage.trim();
-    if (!trimmed || status !== 'idle') return;
+    if (!dataContext || !trimmed || status !== 'idle' || abortRef.current) return;
 
     setError(null);
     const userMsg: ChatMessage = { role: 'user', content: trimmed };
@@ -53,6 +59,7 @@ export function useChat() {
         }
 
         const response = await res.json();
+        if (controller.signal.aborted) return;
 
         if (response.type === 'tool_calls') {
           setStatus('searching');
@@ -64,6 +71,7 @@ export function useChat() {
           }>;
 
           const toolResults = toolCalls.map(call => {
+            if (!AGGREGATE_TOOLS.has(call.function.name)) throw new Error('Unsupported data request');
             let args: Record<string, unknown>;
             try {
               args = JSON.parse(call.function.arguments);
@@ -89,7 +97,7 @@ export function useChat() {
         break;
       }
     } catch (err: unknown) {
-      if (err instanceof Error && err.name === 'AbortError') return;
+      if (controller.signal.aborted) return;
       setError(err instanceof Error ? err.message : 'Something went wrong');
       setMessages(prev => {
         if (prev.length > 0 && prev[prev.length - 1].role === 'assistant' && !prev[prev.length - 1].content) {
@@ -98,13 +106,16 @@ export function useChat() {
         return prev;
       });
     } finally {
-      setStatus('idle');
-      abortRef.current = null;
+      if (abortRef.current === controller) {
+        setStatus('idle');
+        abortRef.current = null;
+      }
     }
   }, [messages, status, dataContext, transactions]);
 
   const clear = useCallback(() => {
     abortRef.current?.abort();
+    abortRef.current = null;
     setMessages([]);
     setError(null);
     setStatus('idle');

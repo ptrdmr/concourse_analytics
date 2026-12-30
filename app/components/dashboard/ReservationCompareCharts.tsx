@@ -4,6 +4,7 @@ import {
   LineChart, Line, BarChart, Bar, XAxis, YAxis, CartesianGrid,
   Tooltip, ResponsiveContainer, Legend,
 } from 'recharts';
+import { InfoTip } from '@/components/InfoTip';
 import { formatNumber } from '@/lib/format';
 import { formatPeriodLabel, type AlignedWeekPoint, type ChartGrain } from '@/lib/reservations';
 
@@ -111,12 +112,14 @@ export function ReservationCompareCharts({
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
       <div className="card p-6">
-        <h3 className="text-lg font-semibold text-foreground mb-1">
+        <h3 className="text-lg font-semibold text-foreground mb-1 inline-flex items-center gap-1.5">
           {monthly ? 'Monthly overlay' : 'Weekly overlay'}
+          <InfoTip label={monthly ? 'Monthly overlay' : 'Weekly overlay'}>
+            {monthly ? 'Same calendar month in each year.' : 'Same calendar week in each year.'} Lines are aligned so the same slot in each year sits on one tick.
+          </InfoTip>
         </h3>
         <p className="text-sm text-muted mb-4">
-          {monthly ? 'Same calendar month in each year' : 'Same calendar week in each year'}
-          {currentRange && baselineRange ? ` — ${currentRange} vs ${baselineRange}` : ` — ${currentLabel} vs ${baselineLabel}`}
+          {currentRange && baselineRange ? `${currentRange} vs ${baselineRange}` : `${currentLabel} vs ${baselineLabel}`}
         </p>
         {weekly.length === 0 ? (
           <p className="text-sm text-muted py-12 text-center">No reservations in this window.</p>
@@ -170,8 +173,11 @@ export function ReservationCompareCharts({
       </div>
 
       <div className="card p-6">
-        <h3 className="text-lg font-semibold text-foreground mb-1">Totals by type</h3>
-        <p className="text-sm text-muted mb-4">{currentLabel} vs {baselineLabel} for the selected families</p>
+        <h3 className="text-lg font-semibold text-foreground mb-1 inline-flex items-center gap-1.5">
+          Totals by type
+          <InfoTip label="Totals by type">Period totals for the selected families or types. A tab with two named programs counts in both rows.</InfoTip>
+        </h3>
+        <p className="text-sm text-muted mb-4">{currentLabel} vs {baselineLabel}</p>
         {bars.length === 0 ? (
           <p className="text-sm text-muted py-12 text-center">Nothing selected.</p>
         ) : (

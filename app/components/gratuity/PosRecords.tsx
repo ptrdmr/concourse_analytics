@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { InfoTip } from '@/components/InfoTip';
 import { ServiceChargePanel } from '@/components/gratuity/ServiceChargePanel';
 import { useGratuity } from '@/hooks/useGratuity';
 import { useServiceCharges } from '@/hooks/useServiceCharges';
@@ -175,8 +176,9 @@ export function PosRecords({ initialDate, passcode }: { initialDate: string; pas
   return (
     <div className="space-y-6">
       <div className="card p-4 sm:p-5 space-y-4">
-        <p className="text-sm text-secondary">
-          These are the raw POS records, before the worksheet splits them. Tips are split before and after {daypartHour}:00 by ticket open time.
+        <p className="text-sm text-secondary inline-flex items-center gap-1.5">
+          POS records
+          <InfoTip label="POS records">These are the raw POS records, before the worksheet splits them. Tips are split before and after {daypartHour}:00 by ticket open time. House is the ticket terminal.</InfoTip>
         </p>
         <div className="flex flex-wrap items-center gap-2">
           <TabButton active={view === 'tips'} onClick={() => setView('tips')}>Tips</TabButton>
@@ -247,8 +249,9 @@ export function PosRecords({ initialDate, passcode }: { initialDate: string; pas
               </div>
             </section>
           ))}
-          <p className="text-xs text-muted leading-relaxed max-w-3xl">
-            House is the ticket terminal. Bar amounts are pool shares, not individual sales.
+          <p className="text-xs text-muted leading-relaxed max-w-3xl inline-flex flex-wrap items-center gap-1">
+            Bar amounts are pool shares, not individual sales.
+            <InfoTip label="POS tip amounts">House is the ticket terminal. Bar amounts are pool shares after the POS split, not each person&apos;s own sales.</InfoTip>
             {tipView.day.meta.tipOut > 0 && <> Gratuity-out is {money(tipView.day.meta.tipOut)} and is not subtracted here.</>}
           </p>
         </>

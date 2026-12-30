@@ -4,6 +4,7 @@ import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid,
   Tooltip, ResponsiveContainer, Legend,
 } from 'recharts';
+import { InfoTip } from '@/components/InfoTip';
 import { formatNumber } from '@/lib/format';
 import { GENERAL_LANE, type WeekdayPoint } from '@/lib/reservations';
 
@@ -80,10 +81,10 @@ export function ReservationWeekdayChart({
 
   return (
     <div className="card p-6">
-      <h3 className="text-lg font-semibold text-foreground mb-1">{GENERAL_LANE} by weekday</h3>
-      <p className="text-sm text-muted mb-4">
-        Walk-in / standard-rate lane bookings only — named programs are counted in their own rows
-      </p>
+      <h3 className="text-lg font-semibold text-foreground mb-4 inline-flex items-center gap-1.5">
+        {GENERAL_LANE} by weekday
+        <InfoTip label={`${GENERAL_LANE} by weekday`}>Walk-in or standard-rate lane bookings only. Named programs are counted in their own rows.</InfoTip>
+      </h3>
       <div className="h-[240px]">
         <ResponsiveContainer width="100%" height="100%">
           {compare && compareData ? (

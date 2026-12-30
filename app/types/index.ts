@@ -213,6 +213,10 @@ export interface EmployeeDaily {
   scheduledShifts: number;
   lateMinutes: number;
   noShow: number;
+  /** Complete department sales for this day, when the export stored them. */
+  deptMix?: Record<string, number>;
+  /** Complete item sales for this day, not a truncated ranking. */
+  itemSales?: Record<string, number>;
 }
 
 export interface EmployeeTopItem {
@@ -279,8 +283,11 @@ export interface EmployeeRollup {
   avgHoursPerWeek: number | null;
   avgShiftLength: number | null;
   dailyTrend: Array<{ date: string; sales: number; tips: number; hours: number }>;
+  /** Window totals, or empty when only the all-time profile exists. */
   deptMix: Record<string, number>;
   topItems: EmployeeTopItem[];
+  salesMixScope: 'window' | 'history';
+  topItemsScope: 'window' | 'history';
   bestDay: { date: string; sales: number } | null;
   laborLinked: boolean;
 }

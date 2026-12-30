@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { Calendar } from 'lucide-react';
 import type { DateRange } from '@/lib/date-ranges';
+import { InfoTip } from '@/components/InfoTip';
 
 const MIN_YEAR = 2010;
 const MAX_YEAR = 2030;
@@ -68,6 +69,7 @@ export function ComparisonPeriodPicker({
         <div className="flex items-center gap-2 text-secondary mb-3">
           <Calendar className="w-4 h-4" />
           <span className="text-sm font-medium">Period A</span>
+          <InfoTip label="Period A">Selected period. Change is Period A minus Period B.</InfoTip>
         </div>
         <div className="flex gap-2 flex-wrap">
           <input
@@ -98,6 +100,7 @@ export function ComparisonPeriodPicker({
         <div className="flex items-center gap-2 text-secondary mb-3">
           <Calendar className="w-4 h-4" />
           <span className="text-sm font-medium">Period B</span>
+          <InfoTip label="Period B">Baseline period used for the comparison.</InfoTip>
         </div>
         <div className="flex gap-2 flex-wrap">
           <input

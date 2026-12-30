@@ -26,26 +26,37 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Dashboard pages
 
-The nav groups pages by subject — what the page is about, rather than what it
-does. When adding a page, put it in the group whose question it answers and add
-it to `NAV_GROUPS` in `app/components/Nav.tsx`.
+The nav groups pages by subject. Home is the logo and the Home link. Everything else is under **Reports & tools**. When adding a page, put it in the group whose question it answers and add it to `groups` in `app/components/Nav.tsx`.
 
 | Route | Group | Description |
 |-------|-------|-------------|
-| `/` | — | Overview — department KPIs and summary cards |
-| `/explorer` | Sales & Menu | Data Explorer — filters, trends, top items, calendar |
-| `/dayparts` | Sales & Menu | Item sales by time of day (30-min buckets), day-of-week comparison, item/category filters |
-| `/compare` | Sales & Menu | Side-by-side period comparisons |
-| `/specials` | Sales & Menu | Seasonal packages and specialty cocktails |
-| `/reservations` | Demand & Forecast | Weekly party and lane booking trends, optional year-over-year |
-| `/holidays` | Demand & Forecast | Holiday year-over-year analysis |
-| `/bowling` | Demand & Forecast | Bowling seasonality and forecast |
-| `/employees` | Staff | Employee sales, hours, and wage (from POS + 7shifts) |
-| `/gratuity` | Staff | Tip pool report by daypart and terminal house |
+| `/` | Home | Overview — department KPIs and summary cards |
+| `/explorer` | Sales & menu | Data Explorer — filters, trends, top items, calendar |
+| `/dayparts` | Sales & menu | Time of Day — item sales by time of day (30-min buckets), day-of-week comparison, item/category filters |
+| `/compare` | Sales & menu | Side-by-side period comparisons |
+| `/specials` | Sales & menu | Seasonal packages and specialty cocktails |
+| `/leagues` | Sales & menu | League fee and prize-fund review |
+| `/bowling` | Sales & menu | Bowling activity |
+| `/reservations` | Demand | Weekly party and lane booking trends, optional year-over-year |
+| `/holidays` | Demand | Holiday year-over-year analysis |
+| `/employees` | Staff | Employee sales, hours, and wage (from POS + 7shifts). Page data stays behind the manager passcode |
+| `/gratuity` | Staff | Tip pool report by daypart and terminal house. Worksheet data stays behind the tip passcode |
 | `/payments` | Transactions | Payment tender breakdown and daily trends |
-| `/tickets` | Transactions | Ticket lookup by month and transaction ID |
+| `/tickets` | Transactions | Ticket lookup by month and transaction ID. Ticket files stay behind the manager passcode |
 
-The app reads static JSON from `public/data/`. No database required at request time.
+The app reads static JSON from `public/data/`. The homepage loads `business_review.json`. No database required at request time. Published output is `out/` after the build strips private files. Do not serve the source `public/` directory as a preview.
+
+## Review in this worktree
+
+Use this section for the isolated review. Do not run the nightly, a deploy, or a production refresh from here. Release waits on explicit approval.
+
+Manager reads and the tip worksheet both use `TIP_WORKSHEET_PASSCODE`. If that value is missing, manager access stays unavailable. The rehearsal uses its own literals and does not read site secrets.
+
+```powershell
+node --experimental-strip-types --test C:/Users/PeteD/Documents/coding/concourse-review/tests/review-rollback.test.mjs
+```
+
+Commands, observed results, and limits: [docs/review-rollback.md](docs/review-rollback.md). Publisher and nightly control-flow faults: [docs/review-recovery.md](docs/review-recovery.md). The checkpoint record is [docs/review-acceptance.md](docs/review-acceptance.md).
 
 ---
 

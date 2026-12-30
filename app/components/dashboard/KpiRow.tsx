@@ -2,6 +2,7 @@
 
 import { DollarSign, ShoppingCart, TrendingUp, Package } from 'lucide-react';
 import { formatCompact, formatNumber } from '@/lib/format';
+import { InfoTip } from '@/components/InfoTip';
 
 interface Props {
   kpis: {
@@ -16,10 +17,10 @@ interface Props {
 
 export function KpiRow({ kpis, revenueLabel = 'Sales' }: Props) {
   const cards = [
-    { icon: <DollarSign className="w-5 h-5" />, label: revenueLabel, value: formatCompact(kpis.totalRevenue), accent: true },
-    { icon: <ShoppingCart className="w-5 h-5" />, label: 'Quantity Sold', value: formatNumber(kpis.totalQuantity) },
-    { icon: <TrendingUp className="w-5 h-5" />, label: 'Transactions', value: formatNumber(kpis.totalTransactions) },
-    { icon: <Package className="w-5 h-5" />, label: 'Unique Items', value: String(kpis.uniqueItems) },
+    { icon: <DollarSign className="w-5 h-5" />, label: revenueLabel, value: formatCompact(kpis.totalRevenue), accent: true, tip: 'Sum of filtered item sales in the selected dates.' },
+    { icon: <ShoppingCart className="w-5 h-5" />, label: 'Quantity Sold', value: formatNumber(kpis.totalQuantity), tip: 'Sum of item quantities in the filtered rows.' },
+    { icon: <TrendingUp className="w-5 h-5" />, label: 'Transactions', value: formatNumber(kpis.totalTransactions), tip: 'Sum of item-level ticket counts. A ticket with several items can be counted more than once.' },
+    { icon: <Package className="w-5 h-5" />, label: 'Unique Items', value: String(kpis.uniqueItems), tip: 'Count of distinct item names in the filtered rows.' },
   ];
 
   return (
@@ -29,6 +30,7 @@ export function KpiRow({ kpis, revenueLabel = 'Sales' }: Props) {
           <div className="flex items-center gap-2 text-secondary mb-1.5">
             {c.icon}
             <span className="text-sm">{c.label}</span>
+            <InfoTip label={c.label}>{c.tip}</InfoTip>
           </div>
           <div className={`text-2xl font-bold font-mono ${c.accent ? 'text-gradient' : ''}`}>
             {c.value}

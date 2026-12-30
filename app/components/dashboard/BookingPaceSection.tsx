@@ -13,16 +13,19 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
+import { InfoTip } from '@/components/InfoTip';
 import { useBookingPace } from '@/hooks/useBookingPace';
+import { useUrlParams } from '@/hooks/useUrlFilters';
+import { paceChanges, paceMonths } from '@/lib/reservation-changes';
 import {
+  addDays,
   alignedCompareDate,
   buildPaceSeries,
   compareAsOf,
   daysBetween,
   defaultDayRange,
-  defaultEventMonth,
-  eventMonths,
   historyCoverageFor,
+  snapshotNotice,
   listRows,
   monthEnd,
   monthLabel,
@@ -30,7 +33,6 @@ import {
   paymentsForMonth,
   shortDate,
   targetGaps,
-  yearsForMonth,
   type PaceGrain,
   type PaceListRow,
   type PacePayment,
@@ -165,7 +167,7 @@ function PaceChart({
             )}
             <Legend />
             <Line type="monotone" dataKey={focusKey} name={focusName} stroke={THIS_YEAR} strokeWidth={expanded ? 2.5 : 2} dot={false} connectNulls={false} />
-            <Line type="monotone" dataKey={compareKey} name={compareName} stroke={LAST_YEAR} strokeWidth={expanded ? 2.5 : 2} dot={false} connectNulls={false} />
+            {compareName && <Line type="monotone" dataKey={compareKey} name={compareName} stroke={LAST_YEAR} strokeWidth={expanded ? 2.5 : 2} dot={false} connectNulls={false} />}
             {fullMonth && (
               <Line type="monotone" dataKey={aheadKey} name={aheadName || `${compareName} rest of month`} stroke={LAST_YEAR} strokeWidth={expanded ? 2.5 : 2} strokeDasharray="6 4" dot={false} connectNulls={false} />
             )}
@@ -215,7 +217,7 @@ function seriesPayload(
     });
   }
   return rows
-    .filter((row) => row.value != null)
+    .filter((row) => row.name && row.value != null)
     .map((row) => ({ ...row, payload: point }));
 }
 
@@ -400,12 +402,12 @@ function DayPartiesModal({
             color={THIS_YEAR}
             rows={focus}
           />
-          <PartyDayColumn
+          {lookup.compareName && <PartyDayColumn
             name={lookup.compareName}
             date={point.compareDay}
             color={LAST_YEAR}
             rows={compare}
-          />
+          />}
         </div>
       </div>
     </div>,
@@ -448,27 +450,25 @@ function PartyDayColumn({
   );
 }
 
-export function BookingPaceSection() {
+export function BookingPaceSection({ posThrough }: { posThrough: string | null }) {
   const { data, loading, error } = useBookingPace();
-  const [month, setMonth] = useState<string | null>(null);
+  const { get, replaceParams } = useUrlParams();
+  const month = get('month');
   const [compareYear, setCompareYear] = useState<number | null>(null);
   const [fullMonth, setFullMonth] = useState(true);
   const [grain, setGrain] = useState<PaceGrain>('week');
   const [dayRange, setDayRange] = useState<[string, string] | null>(null);
 
-  const months = useMemo(() => (data ? eventMonths(data.payments) : []), [data]);
-  const focusMonth = month && months.includes(month)
-    ? month
-    : defaultEventMonth(data?.dataThrough ?? null, months);
-  const yearChoices = useMemo(
-    () => (data && focusMonth ? yearsForMonth(data.payments, focusMonth) : []),
-    [data, focusMonth],
-  );
+  const calendar = useMemo(() => data?.payments.length && data.dataThrough
+    ? paceMonths(data.payments, data.dataThrough) : null, [data]);
+  const months = calendar?.choices ?? [];
+  const focusMonth = month && months.includes(month) ? month : calendar?.next;
   const focusYear = focusMonth ? Number(focusMonth.slice(0, 4)) : 0;
-  const otherYears = yearChoices.filter((year) => year !== focusYear);
+  const otherYears = months.filter(key => key.slice(5) === focusMonth?.slice(5) && calendar?.observed.has(key))
+    .map(key => Number(key.slice(0, 4))).filter(year => year < focusYear).reverse();
   const selectedCompare = compareYear != null && otherYears.includes(compareYear)
     ? compareYear
-    : (otherYears.includes(focusYear - 1) ? focusYear - 1 : otherYears[0] ?? null);
+    : (otherYears.includes(focusYear - 1) ? focusYear - 1 : null);
   const dayDefault = data?.dataThrough && focusMonth
     ? defaultDayRange(data.dataThrough, focusMonth)
     : null;
@@ -486,6 +486,7 @@ export function BookingPaceSection() {
     const cutoff = selectedCompare != null ? compareAsOf(asOf, focusMonth, selectedCompare) : null;
     const throughMonth = (year: number) => monthEnd(`${year}-${focusMonth.slice(5, 7)}`);
     let compareThrough = selectedCompare != null ? throughMonth(selectedCompare) : null;
+    if (cutoff && compareThrough && cutoff > compareThrough) compareThrough = cutoff;
     if (grain === 'day' && dayEnd && selectedCompare != null && compareThrough) {
       const alignedEnd = alignedCompareDate(dayEnd, focusMonth, selectedCompare);
       if (alignedEnd > compareThrough) compareThrough = alignedEnd;
@@ -498,6 +499,7 @@ export function BookingPaceSection() {
       : [];
     const focus = paceTotals(focusRows);
     const compare = paceTotals(compareRows);
+    const changes = cutoff ? paceChanges(focusRows, compareRows, addDays(asOf, -6), addDays(cutoff, -6)) : null;
     const seriesOptions = {
       fullMonth: grain === 'day' ? Boolean(dayEnd && dayEnd > asOf) : fullMonth,
       grain,
@@ -537,6 +539,7 @@ export function BookingPaceSection() {
       });
     return {
       asOf,
+      changes,
       cutoff,
       focus,
       compare,
@@ -560,15 +563,21 @@ export function BookingPaceSection() {
   if (error || !data || !view || !focusMonth) {
     return (
       <section className="card p-5">
-        <h2 className="text-lg font-semibold text-foreground">Booking pace</h2>
-        <p className="text-sm text-muted mt-1">Booking pace data is not on this deploy yet.</p>
+        <h2 className="text-lg font-semibold text-foreground inline-flex items-center gap-1.5">
+          Booking pace
+          <InfoTip label="Booking pace">Deposits toward an event month, compared at the same cutoff last year. First deposits count parties; dollar totals are deposits collected.</InfoTip>
+        </h2>
+        <p className="text-sm text-muted mt-1">{error
+          ? 'Booking pace could not be loaded.'
+          : 'No dated payment export is available. Counts and deposits are unknown.'}</p>
       </section>
     );
   }
 
   const focusName = String(focusYear);
-  const compareName = selectedCompare != null ? String(selectedCompare) : 'Last year';
-  const showAhead = grain === 'day' ? Boolean(dayEnd && dayEnd > view.asOf) : fullMonth;
+  const today = new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Los_Angeles' });
+  const compareName = selectedCompare != null ? String(selectedCompare) : '';
+  const showAhead = !!compareName && (grain === 'day' ? Boolean(dayEnd && dayEnd > view.asOf) : fullMonth);
   const plottedRange: [string, string] | null = dayStart && dayEnd ? [dayStart, dayEnd] : null;
 
   function setDayBound(index: 0 | 1, value: string) {
@@ -583,10 +592,15 @@ export function BookingPaceSection() {
     <section className="space-y-4">
       <div className="flex flex-col lg:flex-row lg:items-end gap-4">
         <div className="flex-1">
-          <h2 className="text-lg font-semibold text-foreground">Booking pace</h2>
+          <h2 className="text-lg font-semibold text-foreground inline-flex items-center gap-1.5">
+            Booking pace
+            <InfoTip label="Booking pace">
+              Compare deposits at the same point relative to the event month.
+              {view.cutoff && ` ${compareSentence(focusMonth, compareName, view.asOf, view.cutoff)}`}
+            </InfoTip>
+          </h2>
           <p className="text-sm text-muted mt-1">
-            Deposits taken toward {monthLabel(focusMonth)}, counted on the day they were paid.
-            {view.cutoff ? ` ${compareSentence(focusMonth, compareName, view.asOf, view.cutoff)}` : ''}
+            {monthLabel(focusMonth)} events · Deposits through {view.asOf}
           </p>
         </div>
         <div className="flex flex-wrap gap-3">
@@ -595,7 +609,8 @@ export function BookingPaceSection() {
             <select
               value={focusMonth}
               onChange={(event) => {
-                setMonth(event.target.value);
+                replaceParams({ month: event.target.value });
+                setCompareYear(null);
                 setDayRange(null);
               }}
               className="rounded-lg bg-background/40 border border-border px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-accent/40"
@@ -609,9 +624,11 @@ export function BookingPaceSection() {
             Compare with
             <select
               value={selectedCompare ?? ''}
+              disabled={!otherYears.length}
               onChange={(event) => setCompareYear(Number(event.target.value))}
               className="rounded-lg bg-background/40 border border-border px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-accent/40"
             >
+              {!otherYears.includes(focusYear - 1) && <option value="">{focusYear - 1} unavailable</option>}
               {otherYears.map((year) => (
                 <option key={year} value={year}>{year}</option>
               ))}
@@ -682,26 +699,45 @@ export function BookingPaceSection() {
         </div>
       </div>
 
+      <div className="text-sm text-secondary space-y-1" role="status">
+        {month && month !== focusMonth && <p>Requested month unavailable. Showing {monthLabel(focusMonth)}.</p>}
+        {!calendar?.observed.has(focusMonth) && <p>No event records for this month. Zeros mean no recorded deposits, not confirmed absence of bookings.</p>}
+        {!view.cutoff && <p>No data for this month in {focusYear - 1}. No comparison shown.</p>}
+        {!posThrough ? <p>POS cutoff unavailable; payment freshness is unverified.</p>
+          : posThrough !== view.asOf && <p>Payments through {view.asOf} do not match POS through {posThrough}. Business review pace is unavailable for that cutoff.</p>}
+        <p>{snapshotNotice({
+          dbStatus: data.dbStatus,
+          dbAsOf: data.dbAsOf,
+          paymentsThrough: view.asOf,
+          today,
+        }).text}{' '}{historyFootnote(data.history, selectedCompare, focusMonth)}</p>
+      </div>
       {data.unknownEvent.count > 0 && (
         <p className="text-xs text-muted">
           {formatNumber(data.unknownEvent.count)} deposits ({formatCurrency(data.unknownEvent.amount)}) have no event date, so they are not on this chart.
-          {data.dbStatus !== 'live' ? ' The live booking book could not be read; this is the last saved copy.' : ''}
         </p>
       )}
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <Kpi label="Parties" value={formatNumber(view.focus.events)} compare={view.compare.events} current={view.focus.events} name={compareName} />
-        <Kpi label="Deposit dollars" value={formatCurrency(view.focus.dollars)} compare={view.compare.dollars} current={view.focus.dollars} name={compareName} />
-        <Kpi label={`${compareName} parties`} value={formatNumber(view.compare.events)} />
-        <Kpi label={`${compareName} dollars`} value={formatCurrency(view.compare.dollars)} />
+        <Kpi label="First deposits" value={formatNumber(view.focus.events)} compare={view.cutoff ? view.compare.events : undefined} current={view.focus.events} name={compareName} tip="One count per party when its first deposit is paid for this event month." />
+        <Kpi label="Deposit dollars" value={money(view.focus.dollars)} compare={view.cutoff ? view.compare.dollars : undefined} current={view.focus.dollars} name={compareName} tip="All deposits collected for this event month, including later payments. Not earned revenue." />
+        {view.cutoff && <>
+          <Kpi label={`${compareName} first deposits`} value={formatNumber(view.compare.events)} />
+          <Kpi label={`${compareName} dollars`} value={money(view.compare.dollars)} />
+        </>}
       </div>
+
+      {view.changes && view.cutoff && (
+        <PaceExplanation changes={view.changes} asOf={view.asOf} cutoff={view.cutoff}
+          events={view.focus.events - view.compare.events} dollars={view.focus.dollars - view.compare.dollars} />
+      )}
 
       {view.targets.length > 0 && (
         <div className="card overflow-x-auto">
-          <h3 className="text-sm font-medium text-foreground px-4 pt-4">Where we&apos;re aiming</h3>
-          <p className="text-xs text-muted px-4 pt-1 pb-2">
-            {compareName}, counted on the day the deposit was paid. To match is how far {focusName} still is from that year. This year is not projected.
-          </p>
+          <h3 className="text-sm font-medium text-foreground px-4 pt-4 inline-flex items-center gap-1.5">
+            Earlier years&apos; recorded deposits
+            <InfoTip label="Earlier years' recorded deposits">“To match” is the gap between {focusName} deposits and each year’s recorded total at the date shown.</InfoTip>
+          </h3>
           <table className="w-full text-sm">
             <thead>
               <tr className="text-left text-xs text-muted border-b border-border">
@@ -729,6 +765,10 @@ export function BookingPaceSection() {
         </div>
       )}
 
+      <div className="flex items-center gap-1.5">
+        <h3 className="text-sm font-medium text-foreground">Pace charts</h3>
+        <InfoTip label="Pace charts">Each line is a running total by paid date. Click a chart to enlarge it. On the daily first-deposit chart, hover a day, then click it to list parties booked that day.</InfoTip>
+      </div>
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
         <PaceChartCard
           title="Cumulative deposit dollars"
@@ -745,7 +785,7 @@ export function BookingPaceSection() {
           formatAxis={(value) => (value >= 1000 ? `$${Math.round(value / 1000)}k` : formatCurrency(value))}
         />
         <PaceChartCard
-          title="Cumulative parties"
+          title="Cumulative first deposits"
           data={view.series}
           focusKey="focusEvents"
           compareKey="compareEvents"
@@ -765,19 +805,24 @@ export function BookingPaceSection() {
         />
       </div>
       <p className="text-xs text-muted -mt-2">
-        {seriesFootnote(grain, fullMonth, view.asOf, plottedRange, compareName, focusMonth)}
-        {' '}{historyFootnote(data.history, selectedCompare, focusMonth)}
+        {compareName ? seriesFootnote(grain, fullMonth, view.asOf, plottedRange, compareName, focusMonth) : 'Cumulative totals by payment date.'}
       </p>
 
       <div className="card overflow-x-auto">
+        <div className="px-4 pt-4 pb-1 flex items-center gap-1.5">
+          <h3 className="text-sm font-medium text-foreground">By reservation group</h3>
+          <InfoTip label="By reservation group">First deposits and deposit dollars for this event month, split by reservation family. Comparison columns use the same cutoff.</InfoTip>
+        </div>
         <table className="w-full text-sm">
           <thead>
             <tr className="text-left text-xs text-muted border-b border-border">
               <th className="px-4 py-3 font-medium">Group</th>
-              <th className="px-4 py-3 font-medium text-right">{focusName} parties</th>
+              <th className="px-4 py-3 font-medium text-right">{focusName} first deposits</th>
               <th className="px-4 py-3 font-medium text-right">{focusName} dollars</th>
-              <th className="px-4 py-3 font-medium text-right">{compareName} parties</th>
-              <th className="px-4 py-3 font-medium text-right">{compareName} dollars</th>
+              {compareName && <>
+                <th className="px-4 py-3 font-medium text-right">{compareName} first deposits</th>
+                <th className="px-4 py-3 font-medium text-right">{compareName} dollars</th>
+              </>}
             </tr>
           </thead>
           <tbody>
@@ -789,8 +834,10 @@ export function BookingPaceSection() {
                 </td>
                 <td className="px-4 py-2.5 text-right font-mono">{formatNumber(group.focus.events)}</td>
                 <td className="px-4 py-2.5 text-right font-mono">{formatCurrency(group.focus.dollars)}</td>
-                <td className="px-4 py-2.5 text-right font-mono text-secondary">{formatNumber(group.compare.events)}</td>
-                <td className="px-4 py-2.5 text-right font-mono text-secondary">{formatCurrency(group.compare.dollars)}</td>
+                {compareName && <>
+                  <td className="px-4 py-2.5 text-right font-mono text-secondary">{formatNumber(group.compare.events)}</td>
+                  <td className="px-4 py-2.5 text-right font-mono text-secondary">{formatCurrency(group.compare.dollars)}</td>
+                </>}
               </tr>
             ))}
           </tbody>
@@ -798,6 +845,10 @@ export function BookingPaceSection() {
       </div>
 
       <div className="card overflow-x-auto max-h-[32rem] overflow-y-auto">
+        <div className="px-4 pt-4 pb-1 flex items-center gap-1.5">
+          <h3 className="text-sm font-medium text-foreground">Deposit list</h3>
+          <InfoTip label="Deposit list">Each row is a deposit paid toward this event month. Status is booked, happened, not redeemed, cancelled, or no date.</InfoTip>
+        </div>
         <table className="w-full text-sm">
           <thead className="sticky top-0 bg-card">
             <tr className="text-left text-xs text-muted border-b border-border">
@@ -825,6 +876,33 @@ export function BookingPaceSection() {
       </div>
       <p className="text-xs text-muted">A star marks a party whose booked date, close-out, and typed name disagree.</p>
     </section>
+  );
+}
+
+const dollarsFormatter = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+const money = (value: number) => dollarsFormatter.format(value);
+
+function PaceExplanation({ changes, asOf, cutoff, events, dollars }: {
+  changes: ReturnType<typeof paceChanges>;
+  asOf: string;
+  cutoff: string;
+  events: number;
+  dollars: number;
+}) {
+  const { parties, cents, recent, previousRecent } = changes;
+  return (
+    <div className="card p-4 text-sm space-y-1">
+      <h3 className="font-semibold">Change through {asOf} vs {cutoff}</h3>
+      <p>First deposits, not confirmed bookings: {events > 0 ? '+' : ''}{formatNumber(events)}. {parties
+        ? `Largest count change: ${parties.type} (${formatNumber(parties.current)} vs ${formatNumber(parties.previous)}).`
+        : 'Counts unchanged by type.'}</p>
+      <p>Deposits: {dollars >= 0.005 ? '+' : ''}{money(Math.round(dollars * 100) / 100)}. {cents
+        ? `Largest dollar change: ${cents.type} (${money(cents.current / 100)} vs ${money(cents.previous / 100)}).`
+        : 'Deposits unchanged by type.'}</p>
+      <p className="text-secondary">In the seven days ending at each cutoff: {recent.parties} first payments
+        {' '}and {money(recent.cents / 100)} in total deposits vs {previousRecent.parties} and {money(previousRecent.cents / 100)}.
+        {' '}These differences describe payment timing, not the cause of the change.</p>
+    </div>
   );
 }
 
@@ -894,17 +972,22 @@ function Kpi({
   compare,
   current,
   name,
+  tip,
 }: {
   label: string;
   value: string;
   compare?: number;
   current?: number;
   name?: string;
+  tip?: string;
 }) {
   const change = compare != null && current != null ? pctChange(compare, current) : null;
   return (
     <div className="card p-5">
-      <div className="text-sm text-secondary mb-1">{label}</div>
+      <div className="text-sm text-secondary mb-1 inline-flex items-center gap-1">
+        {label}
+        {tip ? <InfoTip label={label}>{tip}</InfoTip> : null}
+      </div>
       <div className="text-2xl font-bold font-mono text-gradient">{value}</div>
       {change != null && (
         <div className={`text-xs font-mono mt-1 ${change >= 0 ? 'text-accent' : 'text-red-400'}`}>

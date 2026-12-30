@@ -4,6 +4,7 @@ import { useState, useMemo } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { formatCompact } from '@/lib/format';
 import type { Transaction } from '@/types';
+import { InfoTip } from '@/components/InfoTip';
 
 export interface DailyData {
   date: string;
@@ -98,9 +99,9 @@ export function RevenueCalendarCard({ dailyRevenue, dateRange, departmentLabel, 
 
   return (
     <div className="card p-6">
-      <div className="flex items-center justify-between gap-4 mb-1">
+      <div className="mb-1 flex items-center gap-2">
         <h3 className="text-lg font-semibold text-foreground">Sales by Day</h3>
-        <span className="text-xs text-muted/80 shrink-0">Click to expand</span>
+        <InfoTip label="Sales by Day">Calendar of recorded daily sales for the current department filter across all dates, not only the selected period.</InfoTip>
       </div>
       <p className="text-sm text-muted mb-4">{subtitle} — click a day for details</p>
 

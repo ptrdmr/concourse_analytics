@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build && node scripts/strip_private_data.mjs && node scripts/pack_tip_data.mjs",
+    "build": "next build && node scripts/strip_private_data.mjs && node scripts/pack_tip_data.mjs && node scripts/pack_manager_data.mjs",
     "start": "next start",
     "lint": "next lint",
     "etl": "python scripts/export_dashboards.py",
@@ -12,7 +12,8 @@
     "employees": "python scripts/build_employees.py",
     "refresh": "python scripts/refresh_dashboard.py",
     "specialty": "python scripts/generate_specialty_cocktails_json.py",
-    "test:tips": "node --experimental-strip-types --test app/lib/tips/engine.test.ts"
+    "test:tips": "node --experimental-strip-types --test app/lib/tips/engine.test.ts",
+    "test:manager-data": "node --experimental-strip-types --test tests/manager-data.test.mjs"
   },
   "dependencies": {
     "@netlify/blobs": "^10.0.11",

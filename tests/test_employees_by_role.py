@@ -56,6 +56,20 @@ class ByRoleTests(unittest.TestCase):
         merged['2026-06-15']['byRole']['Line']['hours'] = 0
         self.assertEqual(labor['2026-06-15']['byRole']['Line']['hours'], 6)
 
+    def test_labor_overlay_keeps_daily_sales_mix(self):
+        pos = {'2026-06-15': {'sales': 10, 'deptMix': {'Cafe': 10}, 'itemSales': {'Nachos': 10}}}
+        labor = {'2026-06-15': {'hours': 4, 'laborCost': 60, 'byRole': {'Line': {'hours': 4, 'laborCost': 60}}}}
+        merged = merge_days(pos, labor)
+        merged['2026-06-15']['deptMix']['Cafe'] = 0
+        self.assertEqual(pos['2026-06-15']['deptMix']['Cafe'], 10)
+        self.assertEqual(merged['2026-06-15']['itemSales'], {'Nachos': 10.0})
+        self.assertNotIn('deptMix', labor['2026-06-15'])
+
+    def test_merge_does_not_invent_sales_mix(self):
+        merged = merge_days({'2026-06-15': {'sales': 10}}, {'2026-06-15': {'hours': 1}})
+        self.assertNotIn('deptMix', merged['2026-06-15'])
+        self.assertNotIn('itemSales', merged['2026-06-15'])
+
 
 if __name__ == '__main__':
     unittest.main()

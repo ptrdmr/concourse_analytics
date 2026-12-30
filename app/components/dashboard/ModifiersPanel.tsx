@@ -3,6 +3,7 @@
 import { useState, useMemo } from 'react';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import { formatCurrency, formatNumber } from '@/lib/format';
+import { InfoTip } from '@/components/InfoTip';
 
 export interface ModifierData {
   name: string;
@@ -65,9 +66,12 @@ export function ModifiersPanel({ modifiers }: Props) {
 
   return (
     <div className="card p-6">
-      <h3 className="text-lg font-semibold text-foreground mb-1">Modifiers</h3>
+      <div className="mb-1 flex items-center gap-2">
+        <h3 className="text-lg font-semibold text-foreground">Modifiers</h3>
+        <InfoTip label="Modifiers">Full modifier export of food add-ons. This table is not limited by the explorer date range.</InfoTip>
+      </div>
       <p className="text-sm text-muted mb-4">
-        Food department add-ons (toppings, extras) — {modifiers.length} unique modifiers
+        {modifiers.length} unique modifiers
       </p>
       <div className="overflow-x-auto">
         <table className="w-full text-sm">

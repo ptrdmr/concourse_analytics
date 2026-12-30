@@ -1,6 +1,6 @@
 # run_nightly.ps1
 # Orchestrates: git pull -> DB pull -> ETL -> specialty JSON -> 7shifts labor
-#               -> employee merge -> POS lane book to the leads chart
+#               -> employee merge -> business review -> POS lane book to the leads chart
 #               -> git add public/data -> commit -> push -> daily review email
 #               -> week / month / quarter / year review emails, when one just ended
 #
@@ -288,6 +288,9 @@ try {
             }
         }
     }
+
+    # Use the validated labor files or the restored snapshot.
+    Invoke-OptionalStep 'Business review' "$Python scripts/publish_business_review.py" | Out-Null
 
     # Leads chart. Non-fatal: a down leads site must not stop the sales publish.
     # The 10-minute task is the usual publisher. This 05:30 post is the backup.

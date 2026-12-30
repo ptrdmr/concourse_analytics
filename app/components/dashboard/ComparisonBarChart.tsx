@@ -6,6 +6,7 @@ import {
 } from 'recharts';
 import { formatCompact, formatCurrency } from '@/lib/format';
 import type { PeriodData, PeriodGranularity } from '@/lib/aggregate-by-period';
+import { InfoTip } from '@/components/InfoTip';
 
 interface ChartPoint {
   slot: string;
@@ -71,7 +72,10 @@ export function ComparisonBarChart({ dataA, dataB, granularity }: Props) {
 
   return (
     <div className="card p-6">
-      <h3 className="text-lg font-semibold text-foreground mb-1">Sales by Period</h3>
+      <div className="mb-1 flex items-center gap-2">
+        <h3 className="text-lg font-semibold text-foreground">Sales by Period</h3>
+        <InfoTip label="Sales by Period">Pairs active Period A and Period B intervals by position at the chosen grouping.</InfoTip>
+      </div>
       <p className="text-sm text-muted mb-6">
         Period A vs Period B — {granularity} granularity
       </p>

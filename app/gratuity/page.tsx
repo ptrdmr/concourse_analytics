@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { Nav } from '@/components/Nav';
+import { InfoTip } from '@/components/InfoTip';
 import { PosRecords } from '@/components/gratuity/PosRecords';
 import { TipLock } from '@/components/gratuity/TipLock';
 import { TipPayroll } from '@/components/gratuity/TipPayroll';
@@ -119,22 +120,32 @@ export default function GratuityPage() {
     return () => document.removeEventListener('click', onClick, true);
   }, [dirty]);
 
+  function changeDate(next: string): boolean {
+    if (next === selectedDate) return true;
+    if (dirty && !window.confirm('You have unsaved changes. Leave this day anyway?')) return false;
+    setDirty(false);
+    setSelectedDate(next);
+    return true;
+  }
+
+  function leaveDay(next: Section) {
+    if (next === section) return;
+    if (section === 'day' && dirty && !window.confirm('You have unsaved changes. Leave this day anyway?')) return;
+    if (section === 'day') setDirty(false);
+    setSection(next);
+  }
+
   return (
     <main className="min-h-screen pb-16">
       <Nav />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h1 className="text-2xl sm:text-3xl font-bold text-gradient">Gratuity</h1>
-            <p className="text-secondary text-sm mt-1">
-              {!passcode
-                ? 'Unlock to review tips.'
-                : section === 'day'
-                  ? 'Open a tile to review it. Confirm every tile, then close the day.'
-                  : section === 'payroll'
-                    ? 'Pick a pay period. Totals include only days that have been closed.'
-                    : 'The POS records the worksheet is built from.'}
-            </p>
+            <h1 className="text-2xl sm:text-3xl font-bold text-gradient inline-flex items-center gap-2">
+              Gratuity
+              <InfoTip label="Gratuity">Day is the worksheet for one business day. Payroll totals only closed days. POS records are the raw tips and service charges before the worksheet splits them.</InfoTip>
+            </h1>
+            {!passcode && <p className="text-secondary text-sm mt-1">Unlock to review tips.</p>}
           </div>
           {passcode && <TipLock unlocked checking={false} error={null} idleDiscarded={false} dev={DEV} onUnlock={unlock} onLock={() => lock(false)} />}
         </div>
@@ -154,9 +165,9 @@ export default function GratuityPage() {
         {passcode && (
         <>
         <div className="flex flex-wrap items-center gap-2">
-          <SectionButton active={section === 'day'} onClick={() => setSection('day')}>Day</SectionButton>
-          <SectionButton active={section === 'payroll'} onClick={() => setSection('payroll')}>Payroll</SectionButton>
-          <SectionButton active={section === 'records'} onClick={() => setSection('records')}>POS records</SectionButton>
+          <SectionButton active={section === 'day'} onClick={() => leaveDay('day')}>Reconcile day</SectionButton>
+          <SectionButton active={section === 'payroll'} onClick={() => leaveDay('payroll')}>Payroll</SectionButton>
+          <SectionButton active={section === 'records'} onClick={() => leaveDay('records')}>POS records</SectionButton>
         </div>
 
         {section === 'day' && (
@@ -165,7 +176,7 @@ export default function GratuityPage() {
               <span className="text-sm text-secondary">Date</span>
               <button
                 type="button"
-                onClick={() => setSelectedDate(shiftIso(selectedDate, -1))}
+                onClick={() => changeDate(shiftIso(selectedDate, -1))}
                 className="p-2 rounded-lg bg-overlay/5 text-secondary hover:text-foreground"
                 aria-label="Previous day"
               >
@@ -174,12 +185,12 @@ export default function GratuityPage() {
               <input
                 type="date"
                 value={selectedDate}
-                onChange={(event) => setSelectedDate(event.target.value)}
+                onChange={(event) => event.target.value && changeDate(event.target.value)}
                 className="rounded-lg bg-background/40 border border-border px-3 py-2 text-sm text-foreground"
               />
               <button
                 type="button"
-                onClick={() => setSelectedDate(shiftIso(selectedDate, 1))}
+                onClick={() => changeDate(shiftIso(selectedDate, 1))}
                 className="p-2 rounded-lg bg-overlay/5 text-secondary hover:text-foreground"
                 aria-label="Next day"
               >
@@ -192,7 +203,7 @@ export default function GratuityPage() {
 
         {section === 'day' && <TipWorksheet date={selectedDate} passcode={passcode} onDirty={setDirty} />}
         {section === 'payroll' && (
-          <TipPayroll passcode={passcode} onOpenDay={(day) => { setSelectedDate(day); setSection('day'); }} />
+          <TipPayroll passcode={passcode} onOpenDay={(day) => { if (changeDate(day)) setSection('day'); }} />
         )}
         {section === 'records' && <PosRecords initialDate={selectedDate} passcode={passcode} />}
         </>

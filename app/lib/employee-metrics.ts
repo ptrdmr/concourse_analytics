@@ -1,5 +1,4 @@
 import type { EmployeeDaily, EmployeePeriod, EmployeeProfile, EmployeeRankings, EmployeeRollup, EmployeeTopItem } from '@/types';
-import { isRevenueDepartment } from '@/lib/departments';
 
 export function dayTips(d: EmployeeDaily): number {
   return d.gratuity + d.serviceChargeVip + d.serviceChargeParty + d.serviceChargeOther;
@@ -42,40 +41,103 @@ export function filterEmployeeDays(
     .sort(([a], [b]) => a.localeCompare(b));
 }
 
+function money(value: number): number {
+  return Math.round(value * 100) / 100;
+}
+
+function close(actual: number, expected: number): boolean {
+  return Math.abs(actual - expected) <= Math.max(0.05, Math.abs(expected) * 0.001);
+}
+
+function sumRecord(values: Record<string, number> | undefined): number {
+  return Object.values(values ?? {}).reduce((sum, value) => sum + (Number.isFinite(value) ? value : 0), 0);
+}
+
+function salesEntries(entries: Array<[string, EmployeeDaily]>): Array<[string, EmployeeDaily]> {
+  return entries.filter(([, day]) => day.sales > 0);
+}
+
+function historyCovers(profile: EmployeeProfile, entries: Array<[string, EmployeeDaily]>): boolean {
+  if (salesEntries(entries).length === 0) return false;
+  const included = new Set(entries.map(([date]) => date));
+  return Object.entries(profile.days).every(([date, day]) => day.sales <= 0 || included.has(date));
+}
+
+function deptFromDays(entries: Array<[string, EmployeeDaily]>): Record<string, number> | null {
+  const active = salesEntries(entries);
+  if (active.length === 0) return null;
+  const mix: Record<string, number> = {};
+  for (const [, day] of active) {
+    if (!day.deptMix || Object.keys(day.deptMix).length === 0) return null;
+    if (!close(sumRecord(day.deptMix), day.sales)) return null;
+    for (const [dept, amount] of Object.entries(day.deptMix)) {
+      mix[dept] = (mix[dept] ?? 0) + amount;
+    }
+  }
+  return Object.fromEntries(Object.entries(mix).map(([dept, amount]) => [dept, money(amount)]));
+}
+
+function itemsFromDays(entries: Array<[string, EmployeeDaily]>): EmployeeTopItem[] | null {
+  const active = salesEntries(entries);
+  if (active.length === 0) return null;
+  const totals = new Map<string, number>();
+  for (const [, day] of active) {
+    if (!day.itemSales || Object.keys(day.itemSales).length === 0) return null;
+    if (!close(sumRecord(day.itemSales), day.sales)) return null;
+    for (const [name, amount] of Object.entries(day.itemSales)) {
+      totals.set(name, (totals.get(name) ?? 0) + amount);
+    }
+  }
+  return [...totals.entries()]
+    .map(([name, revenue]) => ({ name, revenue: money(revenue) }))
+    .sort((a, b) => b.revenue - a.revenue)
+    .slice(0, 10);
+}
+
 function mergeTopItems(items: EmployeeTopItem[]): EmployeeTopItem[] {
   const map = new Map<string, number>();
   for (const item of items) {
     map.set(item.name, (map.get(item.name) ?? 0) + item.revenue);
   }
   return [...map.entries()]
-    .map(([name, revenue]) => ({ name, revenue: Math.round(revenue * 100) / 100 }))
+    .map(([name, revenue]) => ({ name, revenue: money(revenue) }))
     .sort((a, b) => b.revenue - a.revenue)
     .slice(0, 10);
 }
 
-function mergeDeptMix(entries: Array<[string, EmployeeDaily]>, profile: EmployeeProfile): Record<string, number> {
-  const inPeriod = entries.length > 0;
-  if (!inPeriod) return profile.deptMix;
-  const totalSales = entries.reduce((s, [, d]) => s + d.sales, 0);
-  if (totalSales <= 0) return profile.deptMix;
-  const heldInPeriod = entries.some(([, day]) => (day.nonRevenueCollected ?? 0) !== 0);
-  const mix: Record<string, number> = {};
-  for (const [dept, amt] of Object.entries(profile.deptMix)) {
-    if (heldInPeriod && !isRevenueDepartment(dept)) continue;
-    mix[dept] = amt;
-  }
-  return mix;
+function salesBreakdown(
+  profile: EmployeeProfile,
+  entries: Array<[string, EmployeeDaily]>,
+): Pick<EmployeeRollup, 'deptMix' | 'topItems' | 'salesMixScope' | 'topItemsScope'> {
+  const dailyMix = deptFromDays(entries);
+  const covered = historyCovers(profile, entries);
+  const windowSales = entries.reduce((sum, [, day]) => sum + day.sales, 0);
+  const deptMix = dailyMix
+    ?? (covered && close(sumRecord(profile.deptMix), windowSales)
+      ? Object.fromEntries(Object.entries(profile.deptMix).map(([dept, amount]) => [dept, money(amount)]))
+      : null);
+  const dailyItems = itemsFromDays(entries);
+  const topItems = dailyItems
+    ?? (covered && profile.topItems.length > 0 ? mergeTopItems(profile.topItems) : null);
+  return {
+    deptMix: deptMix ?? {},
+    topItems: topItems ?? [],
+    salesMixScope: deptMix ? 'window' : 'history',
+    topItemsScope: topItems ? 'window' : 'history',
+  };
 }
 
 export function rollupEmployee(
   profile: EmployeeProfile,
-  period: EmployeePeriod,
+  period: EmployeePeriod | [string, string],
   dataRange: [string, string],
   laborDateRange: [string, string] = ['', ''],
 ): EmployeeRollup {
-  const [start, end] = periodBounds(dataRange, period);
+  const [start, end] = Array.isArray(period) ? period : periodBounds(dataRange, period);
   const entries = filterEmployeeDays(profile.days, start, end);
-  const laborBounds = intersectPeriod(start, end, laborDateRange[0], laborDateRange[1]);
+  const laborBounds = Array.isArray(period) && profile.sevenShiftsUserId == null
+    ? null
+    : intersectPeriod(start, end, laborDateRange[0], laborDateRange[1]);
   const laborPeriodStart = laborBounds?.[0] ?? '';
   const laborPeriodEnd = laborBounds?.[1] ?? '';
   const laborEntries = laborBounds
@@ -178,8 +240,7 @@ export function rollupEmployee(
     avgHoursPerWeek: hours > 0 ? hours / weeks : null,
     avgShiftLength: shiftCount > 0 ? hours / shiftCount : null,
     dailyTrend,
-    deptMix: mergeDeptMix(entries, profile),
-    topItems: mergeTopItems(profile.topItems),
+    ...salesBreakdown(profile, entries),
     bestDay,
     laborLinked: profile.sevenShiftsUserId != null && hours > 0,
   };
@@ -268,22 +329,18 @@ export function computeRoleAverages(
   };
 }
 
-export function workPatternGrid(
+/** Hours by weekday. Clock time is not in this file, so hours stay on the worked day. */
+export function weekdayHours(
   days: Record<string, EmployeeDaily>,
   start: string,
   end: string,
-): number[][] {
-  // rows: Sun-Sat, cols: dayparts (4am-11, 11-3, 3-8, 8-4)
-  const grid = Array.from({ length: 7 }, () => [0, 0, 0, 0]);
-  for (const [date, d] of filterEmployeeDays(days, start, end)) {
-    if (d.hours <= 0) continue;
-    const dow = new Date(`${date}T12:00:00`).getDay();
-    // Without punch times in JSON, distribute hours evenly across dayparts worked
-    // Use tickets as proxy: more activity -> spread across evening slots
-    const slot = d.tickets > 20 ? 2 : d.tickets > 5 ? 1 : 0;
-    grid[dow][slot] += d.hours;
+): number[] {
+  const hours = [0, 0, 0, 0, 0, 0, 0];
+  for (const [date, day] of filterEmployeeDays(days, start, end)) {
+    if (day.hours <= 0) continue;
+    hours[new Date(`${date}T12:00:00`).getDay()] += day.hours;
   }
-  return grid;
+  return hours;
 }
 
 export function allRoles(employees: EmployeeProfile[]): string[] {

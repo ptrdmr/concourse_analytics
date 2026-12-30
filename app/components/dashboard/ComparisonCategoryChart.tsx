@@ -5,6 +5,7 @@ import {
   Tooltip, ResponsiveContainer, Legend,
 } from 'recharts';
 import { formatCurrency } from '@/lib/format';
+import { InfoTip } from '@/components/InfoTip';
 
 interface CategoryEntry {
   category: string;
@@ -64,7 +65,10 @@ export function ComparisonCategoryChart({ dataA, dataB, colors, title = 'Sales b
 
   return (
     <div className="card p-6">
-      <h3 className="text-lg font-semibold text-foreground mb-1">{title}</h3>
+      <div className="mb-1 flex items-center gap-2">
+        <h3 className="text-lg font-semibold text-foreground">{title}</h3>
+        <InfoTip label={title}>Period A versus Period B for up to 12 departments or categories in the current filters.</InfoTip>
+      </div>
       <p className="text-sm text-muted mb-6">{subtitle}</p>
       <div className="h-[320px]">
         <ResponsiveContainer width="100%" height="100%">

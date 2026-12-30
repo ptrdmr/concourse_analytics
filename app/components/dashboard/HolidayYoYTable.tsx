@@ -3,6 +3,7 @@
 import { useMemo } from 'react';
 import { formatCurrency, formatNumber, formatPercent } from '@/lib/format';
 import { revenueForDepartments } from '@/lib/departments';
+import { InfoTip } from '@/components/InfoTip';
 
 interface YearData {
   year: number;
@@ -47,8 +48,9 @@ export function HolidayYoYTable({ years, departments }: Props) {
   return (
     <div className="card overflow-hidden">
       <div className="p-4 border-b border-border">
-        <h3 className="text-lg font-semibold text-foreground">Year-over-Year</h3>
-        <p className="text-sm text-muted">Sales and transactions by year with YoY change</p>
+        <h3 className="flex items-center gap-2 text-lg font-semibold text-foreground">Year-over-Year
+          <InfoTip label="Year-over-Year">Sales follow the department filter. Transaction counts are venue-wide. Percents compare each row with the previous available row, which may skip a year.</InfoTip>
+        </h3>
       </div>
       <div className="overflow-x-auto">
         <table className="w-full text-sm">

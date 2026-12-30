@@ -2,6 +2,7 @@
 
 import { useState, useMemo, useEffect, Suspense } from 'react';
 import { Nav } from '@/components/Nav';
+import { InfoTip } from '@/components/InfoTip';
 import { DateRangePicker } from '@/components/dashboard/DateRangePicker';
 import { DayShapeChart } from '@/components/dashboard/DayShapeChart';
 import { DaypartHeatmap } from '@/components/dashboard/DaypartHeatmap';
@@ -15,7 +16,6 @@ import {
   type IntradayFilters,
 } from '@/hooks/useIntraday';
 import { getYTD } from '@/lib/date-ranges';
-import type { DateRange } from '@/lib/date-ranges';
 import { useUrlDateRange, useUrlDepartments } from '@/hooks/useUrlFilters';
 import { DepartmentPills, NonRevenueNotice } from '@/components/dashboard/DepartmentPills';
 import { BUNDLED_NON_REVENUE, departmentLabel, isNonRevenueSelection, nonRevenueNames } from '@/lib/departments';
@@ -28,6 +28,7 @@ import {
   buildLaborDayShape,
   countDaysByDow,
   countDaysByDowFromData,
+  explainTimedPeak,
   topItemsForSlot,
   getDayLabel,
 } from '@/lib/intraday';
@@ -58,7 +59,7 @@ export default function DaypartsPage() {
       <main className="min-h-screen pb-16">
         <Nav />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 text-center text-muted animate-pulse">
-          Loading dayparts...
+          Loading Time of Day…
         </div>
       </main>
     }>
@@ -75,13 +76,13 @@ function DaypartsContent() {
   const [selectedDepts, setSelectedDepts] = useUrlDepartments();
   const dataThrough = useDataThrough();
   const [dateRange, setDateRange] = useUrlDateRange(getYTD(dataThrough));
-  const [daysOfWeek, setDaysOfWeek] = useState<number[]>([]);
+  const [daysOfWeek, setDaysOfWeek] = useState<number[]>(ALL_DOW);
   const [resolution, setResolution] = useState<TimeResolution>(60);
   const [metric, setMetric] = useState<IntradayMetric>('quantity');
   const [categories, setCategories] = useState<string[]>([]);
   const [selectedItems, setSelectedItems] = useState<string[]>([]);
   const [selectedSlot, setSelectedSlot] = useState<number | null>(null);
-  const [showLabor, setShowLabor] = useState(true);
+  const [showLabor, setShowLabor] = useState(false);
 
   const { laborDays, available: laborAvailable } = useIntradayLabor();
 
@@ -158,7 +159,14 @@ function DaypartsContent() {
     singleDay,
   ]);
 
-  const canShowLaborToggle = laborAvailable && singleSeriesView && daysOfWeek.length > 0;
+  const laborCount = useMemo(() => Object.entries(laborDays).filter(([date, day]) =>
+    (!dateRange || (date >= dateRange[0] && date <= dateRange[1])) &&
+    daysOfWeek.includes(new Date(date + 'T12:00:00').getDay()) && Object.keys(day.slots).length
+  ).length, [laborDays, dateRange, daysOfWeek]);
+  const canShowLaborToggle = laborAvailable && singleSeriesView && laborCount === laborDayCount &&
+    laborSeries.some(point => (metric === 'revenue' ? point.avgCost : point.avgHeadcount) > 0);
+  const activeDays = useMemo(() => new Set(filteredSales.map(r => r.date)).size, [filteredSales]);
+  const matchingDays = Object.values(dayCountsByDow).reduce((sum, count) => sum + count, 0);
 
   const heatmapCells = useMemo(() => {
     return buildHeatmap(filteredSales, resolution, dayCountsByDow);
@@ -169,8 +177,17 @@ function DaypartsContent() {
     [filteredSales, selectedSlot, resolution, effectiveDayCount],
   );
 
+  const timedFinding = useMemo(() => explainTimedPeak({
+    series: dayShapeSeries,
+    metric,
+    labor: laborSeries,
+    laborRecordedDays: laborCount,
+    laborExpectedDays: laborDayCount,
+    singleClock: singleSeriesView,
+  }), [dayShapeSeries, metric, laborSeries, laborCount, laborDayCount, singleSeriesView]);
+
   const summaryText = useMemo(() => {
-    if (!isReady) return '';
+    if (!isReady || !filteredSales.length) return '';
     let peakSlot: string | undefined;
     let peakValue: number | undefined;
     for (const series of dayShapeSeries) {
@@ -189,11 +206,11 @@ function DaypartsContent() {
       dayCount,
       peakSlot,
       peakValue,
-    });
-  }, [isReady, dayShapeSeries, selectedDepts, dateRange, metric, dayCount]);
+    }) + `\n${timedFinding.peak}\n${timedFinding.staffing}`;
+  }, [isReady, filteredSales, dayShapeSeries, selectedDepts, dateRange, metric, dayCount, timedFinding]);
 
   useEffect(() => {
-    if (summaryText) setDataSummary(summaryText);
+    setDataSummary(summaryText);
   }, [summaryText, setDataSummary]);
 
   const allDaysSelected =
@@ -214,7 +231,7 @@ function DaypartsContent() {
       <main className="min-h-screen pb-16">
         <Nav />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 text-center text-muted animate-pulse">
-          Loading dayparts data...
+          Loading Time of Day…
         </div>
       </main>
     );
@@ -237,10 +254,10 @@ function DaypartsContent() {
       <Nav />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-gradient">Dayparts</h1>
-          <p className="text-sm text-muted mt-1">
-            Item sales throughout the business day — peak hours and staffing patterns
-          </p>
+          <h1 className="text-2xl sm:text-3xl font-bold">Time of Day <InfoTip label="Time of Day">
+            The business day starts at 4 AM. Only items with a recorded time appear here.
+            Adjustments and untimed activity are excluded, so totals may differ from POS net sales.
+          </InfoTip></h1>
         </div>
 
         {/* Department */}
@@ -259,10 +276,13 @@ function DaypartsContent() {
 
         {/* Day of week */}
         <div className="space-y-2">
-          <p className="text-xs text-muted uppercase tracking-wide">Day of week</p>
+          <p className="text-xs text-muted uppercase tracking-wide">Day of week <InfoTip label="Day of week">
+            Choose weekdays within the date range. For example, select Saturday to see a typical Saturday and compare staffing at the same time.
+          </InfoTip></p>
           <div className="flex flex-wrap gap-2">
             <button
               onClick={selectAllDays}
+              aria-pressed={allDaysSelected}
               className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
                 allDaysSelected
                   ? 'bg-accent/20 text-accent border border-accent/40'
@@ -275,6 +295,7 @@ function DaypartsContent() {
               <button
                 key={dow}
                 onClick={() => toggleDay(dow)}
+                aria-pressed={daysOfWeek.includes(dow)}
                 className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
                   daysOfWeek.includes(dow)
                     ? 'bg-accent/20 text-accent border border-accent/40'
@@ -303,7 +324,7 @@ function DaypartsContent() {
                         .sort((a, b) => [1, 2, 3, 4, 5, 6, 0].indexOf(a) - [1, 2, 3, 4, 5, 6, 0].indexOf(b))
                         .map(d => getDayLabel(d))
                         .join(', ')
-                } · ${dayCount} matching days`}
+                } · ${matchingDays} matching calendar days`}
           </p>
         </div>
 
@@ -313,6 +334,7 @@ function DaypartsContent() {
             {RESOLUTION_OPTIONS.map(opt => (
               <button
                 key={opt.value}
+                aria-pressed={resolution === opt.value}
                 onClick={() => { setResolution(opt.value); setSelectedSlot(null); }}
                 className={`px-3 py-1 rounded-full text-xs font-medium transition-colors ${
                   resolution === opt.value
@@ -323,11 +345,13 @@ function DaypartsContent() {
                 {opt.label}
               </button>
             ))}
+            <InfoTip label="Time intervals">Shorter intervals reveal brief rushes. Longer intervals combine more activity, so their peak values can be higher.</InfoTip>
           </div>
           <div className="flex gap-1.5">
             {(['quantity', 'revenue'] as IntradayMetric[]).map(m => (
               <button
                 key={m}
+                aria-pressed={metric === m}
                 onClick={() => setMetric(m)}
                 className={`px-3 py-1 rounded-full text-xs font-medium transition-colors capitalize ${
                   metric === m
@@ -343,13 +367,14 @@ function DaypartsContent() {
             <button
               type="button"
               onClick={() => setShowLabor(prev => !prev)}
+              aria-pressed={showLabor}
               className={`px-3 py-1 rounded-full text-xs font-medium transition-colors ${
                 showLabor
                   ? 'bg-[#f97316]/20 text-[#f97316] border border-[#f97316]/40'
                   : 'bg-overlay/5 text-muted hover:text-secondary border border-transparent'
               }`}
             >
-              {showLabor ? 'Labor overlay on' : 'Labor overlay off'}
+              {showLabor ? 'Hide venue labor' : 'Show venue labor'}
             </button>
           )}
         </div>
@@ -376,18 +401,39 @@ function DaypartsContent() {
 
         {isReady && daysOfWeek.length === 0 && !loading && (
           <div className="card p-8 text-center text-muted">
-            Select one or more days of the week, or click All, to view daypart patterns.
+            Select one or more days of the week, or click All, to view hourly patterns.
           </div>
         )}
 
         {isReady && daysOfWeek.length > 0 && filteredSales.length === 0 && !loading && (
           <div className="card p-8 text-center text-muted">
-            No sales data for the selected filters. Try expanding the date range or changing department.
+            No timed activity available for these filters. Missing data doesn’t establish zero sales.
           </div>
         )}
 
         {isReady && daysOfWeek.length > 0 && filteredSales.length > 0 && (
           <div className="space-y-6">
+            <aside className="grid gap-4 rounded-xl border border-border bg-card p-4 text-sm sm:grid-cols-3">
+              <div>
+                <p className="text-secondary">Peak timed {metric === 'quantity' ? 'quantity' : 'sales'} <InfoTip label="Peak activity">
+                  The time interval with the highest average for your filters, not the busiest individual sale. Only items with a recorded time count.
+                </InfoTip></p>
+                <strong>{timedFinding.peakValue}</strong>
+              </div>
+              <div>
+                <p className="text-secondary">Venue staffing at peak <InfoTip label="Staffing at peak">
+                  Staffing covers the whole venue, not just the selected items or departments. We compare the same clock time only when labor records cover every matching date.
+                </InfoTip></p>
+                <strong>{timedFinding.staffingValue}</strong>
+              </div>
+              <div>
+                <p className="text-secondary">Days with activity <InfoTip label="Days with activity">
+                  Counts dates with at least one matching timed item. All selected calendar days count toward the average. A missing entry does not prove zero sales.
+                </InfoTip></p>
+                <strong>{activeDays} of {matchingDays} days</strong>
+                {activeDays < matchingDays && <p className="text-xs text-secondary">Gaps can lower the average.</p>}
+              </div>
+            </aside>
             <DayShapeChart
               series={dayShapeSeries}
               metric={metric}

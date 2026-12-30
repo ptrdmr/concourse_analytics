@@ -64,12 +64,37 @@ def load_json(path: str) -> dict:
         return json.load(f)
 
 
+def _sales_breakdown(day: dict) -> dict:
+    """Copy a day's own department and item sales. Never invent either."""
+    copied: dict = {}
+    dept = day.get('deptMix')
+    if isinstance(dept, dict):
+        amounts = {
+            str(name): float(amount)
+            for name, amount in dept.items()
+            if isinstance(amount, (int, float))
+        }
+        if amounts:
+            copied['deptMix'] = amounts
+    items = day.get('itemSales')
+    if isinstance(items, dict):
+        amounts = {
+            str(name): float(amount)
+            for name, amount in items.items()
+            if isinstance(amount, (int, float))
+        }
+        if amounts:
+            copied['itemSales'] = amounts
+    return copied
+
+
 def merge_days(pos_days: dict, labor_days: dict) -> dict[str, dict]:
     all_dates = sorted(set(pos_days.keys()) | set(labor_days.keys()))
     merged: dict[str, dict] = {}
     for day in all_dates:
         out = dict(EMPTY_DAY)
-        for key, val in (pos_days.get(day) or {}).items():
+        prior = pos_days.get(day) or {}
+        for key, val in prior.items():
             if key in out:
                 out[key] = val
         labor = labor_days.get(day) or {}
@@ -83,6 +108,10 @@ def merge_days(pos_days: dict, labor_days: dict) -> dict[str, dict]:
                 name: {'hours': parts.get('hours', 0), 'laborCost': parts.get('laborCost', 0)}
                 for name, parts in by_role.items()
             }
+        # Labor has no sales mix. Keep the sales day's own breakdown.
+        breakdown = _sales_breakdown(labor) or _sales_breakdown(prior)
+        if breakdown:
+            out.update(breakdown)
         if any(out[k] for k in out if isinstance(out[k], (int, float)) and out[k]):
             merged[day] = out
     return merged

@@ -2,12 +2,13 @@
 
 import { useMemo, useState, useCallback, useEffect } from 'react';
 import { Nav } from '@/components/Nav';
+import { InfoTip } from '@/components/InfoTip';
 import { useTicketMonths, useTicketDetail } from '@/hooks/useTickets';
 import type { Ticket, TicketLineItem } from '@/types';
 import { X, Receipt, ChevronDown, ChevronUp } from 'lucide-react';
-import { buildTicketsSummary } from '@/lib/build-data-summary';
+import { ManagerReview, type ReviewFilters } from '@/components/ManagerReview';
+import { monthRange, refundAmount } from '@/lib/manager-review';
 import { isRevenueDepartment } from '@/lib/departments';
-import { useDataContext } from '@/context/DataContext';
 
 const PAGE_SIZE = 50;
 
@@ -86,6 +87,7 @@ function TicketReceipt({ ticket, onClose }: { ticket: Ticket; onClose: () => voi
             <span id="receipt-title" className="font-semibold text-sm">
               Receipt
             </span>
+            <InfoTip label="Receipt">Product, modifier, and package lines make the subtotal. Held marks non-revenue departments. Total is the ticket total from POS.</InfoTip>
           </div>
           <button
             type="button"
@@ -209,22 +211,31 @@ function TicketReceipt({ ticket, onClose }: { ticket: Ticket; onClose: () => voi
 type SortKey = 'date' | 'total';
 
 export default function TicketsPage() {
-  const { setDataSummary } = useDataContext();
+  return (
+    <>
+      <Nav />
+      <ManagerReview title="Ticket Lookup" report={TicketsReport} />
+    </>
+  );
+}
+
+function TicketsReport({ range, refunds }: ReviewFilters) {
   const { months, loading: monthsLoading } = useTicketMonths();
   const [selectedMonth, setSelectedMonth] = useState<string | null>(null);
+  const reviewMonths = months.filter(month => monthRange(month, range));
+  const resolvedMonth = selectedMonth ?? (range ? reviewMonths[0] : months[months.length - 1]) ?? null;
+  const [from, to] = monthRange(resolvedMonth ?? '', range) ?? ['', ''];
 
-  const resolvedMonth =
-    selectedMonth ?? (months.length > 0 ? months[months.length - 1] : null);
-
-  const { tickets: monthTickets, loading: detailLoading } = useTicketDetail(resolvedMonth);
+  const { tickets: monthTickets, loading: detailLoading, error: detailError } = useTicketDetail(resolvedMonth);
 
   const [txnSearch, setTxnSearch] = useState('');
   const [deptFilter, setDeptFilter] = useState('All');
   const [userFilter, setUserFilter] = useState('');
   const [terminalFilter, setTerminalFilter] = useState('All');
-  const [dateFrom, setDateFrom] = useState('');
-  const [dateTo, setDateTo] = useState('');
-  const [sortKey, setSortKey] = useState<SortKey>('date');
+  const [dateFrom, setDateFrom] = useState(from);
+  const [dateTo, setDateTo] = useState(to);
+  const [refundsOnly, setRefundsOnly] = useState(refunds);
+  const [sortKey, setSortKey] = useState<SortKey>(refunds ? 'total' : 'date');
   const [sortDir, setSortDir] = useState<'asc' | 'desc'>('desc');
   const [visible, setVisible] = useState(PAGE_SIZE);
   const [selected, setSelected] = useState<Ticket | null>(null);
@@ -234,11 +245,11 @@ export default function TicketsPage() {
     setDeptFilter('All');
     setUserFilter('');
     setTerminalFilter('All');
-    setDateFrom('');
-    setDateTo('');
+    setDateFrom(from);
+    setDateTo(to);
     setVisible(PAGE_SIZE);
     setSelected(null);
-  }, [resolvedMonth]);
+  }, [resolvedMonth, from, to]);
 
   const enriched = useMemo(
     () =>
@@ -278,7 +289,7 @@ export default function TicketsPage() {
   }, [enriched]);
 
   const filtered = useMemo(() => {
-    let rows = enriched;
+    let rows = refundsOnly ? enriched.filter(r => refundAmount(r.ticket) !== null) : enriched;
     const q = txnSearch.trim().toLowerCase();
     if (q) {
       rows = rows.filter((r) => r.ticket.txnId.toLowerCase().includes(q));
@@ -306,12 +317,14 @@ export default function TicketsPage() {
         const db = `${b.ticket.date}T${b.ticket.time || '00:00'}`;
         cmp = da.localeCompare(db);
       } else {
-        cmp = a.ticket.total - b.ticket.total;
+        cmp = refundsOnly
+          ? (refundAmount(a.ticket) ?? 0) - (refundAmount(b.ticket) ?? 0)
+          : a.ticket.total - b.ticket.total;
       }
       return sortDir === 'asc' ? cmp : -cmp;
     });
     return sorted;
-  }, [enriched, txnSearch, deptFilter, userFilter, terminalFilter, dateFrom, dateTo, sortKey, sortDir]);
+  }, [enriched, refundsOnly, txnSearch, deptFilter, userFilter, terminalFilter, dateFrom, dateTo, sortKey, sortDir]);
 
   const pageRows = useMemo(() => filtered.slice(0, visible), [filtered, visible]);
 
@@ -325,21 +338,6 @@ export default function TicketsPage() {
       return key;
     });
   }, []);
-
-  const summaryText = useMemo(() => {
-    if (monthsLoading || detailLoading) return '';
-    return buildTicketsSummary({
-      month: resolvedMonth,
-      monthLabel: resolvedMonth ? formatMonthLabel(resolvedMonth) : '',
-      ticketCount: monthTickets.length,
-      filteredCount: filtered.length,
-      departments: departments.filter((d) => d !== 'All'),
-    });
-  }, [monthsLoading, detailLoading, resolvedMonth, monthTickets.length, filtered.length, departments]);
-
-  useEffect(() => {
-    if (summaryText) setDataSummary(summaryText);
-  }, [summaryText, setDataSummary]);
 
   if (monthsLoading) {
     return (
@@ -355,10 +353,9 @@ export default function TicketsPage() {
   if (months.length === 0) {
     return (
       <main className="min-h-screen pb-16">
-        <Nav />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
           <h1 className="text-2xl font-bold text-gradient">Ticket Lookup</h1>
-          <p className="text-secondary mt-2">No ticket month files found. Run the export script to generate data.</p>
+          <p className="text-secondary mt-2">No ticket months available. Lock and unlock to retry.</p>
         </div>
       </main>
     );
@@ -368,14 +365,11 @@ export default function TicketsPage() {
 
   return (
     <main className="min-h-screen pb-16">
-      <Nav />
-
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-gradient">Ticket Lookup</h1>
-          <p className="text-secondary text-sm mt-1">
-            Choose a month, then search by transaction ID, department, or server. Click a row for the full receipt.
-          </p>
+          <h1 className="flex items-center gap-2 text-2xl font-bold text-gradient sm:text-3xl">Ticket Lookup
+            <InfoTip label="Ticket Lookup">Choose a month, then search by transaction ID, department, or server. Click a row for the full receipt. Department is the most common department on the ticket lines.</InfoTip>
+          </h1>
         </div>
 
         <div className="card p-4 sm:p-5">
@@ -386,13 +380,46 @@ export default function TicketsPage() {
               onChange={(e) => setSelectedMonth(e.target.value)}
               className="rounded-lg bg-background/40 border border-border px-3 py-2.5 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-accent/40"
             >
+              {!resolvedMonth && <option value="" disabled>No month in review range</option>}
               {months.map((ym) => (
                 <option key={ym} value={ym}>
-                  {formatMonthLabel(ym)}
+                  {formatMonthLabel(ym)}{reviewMonths.includes(ym) ? ' · Review' : ''}
                 </option>
               ))}
             </select>
           </label>
+          {range && (
+            <div className="mt-3 flex flex-wrap gap-3 text-sm">
+              <span>Available review months (one at a time):</span>
+              {reviewMonths.length === 0 && <span>None available.</span>}
+              {reviewMonths.map(month => (
+                <button key={month} type="button" aria-pressed={month === resolvedMonth}
+                  className="text-accent underline aria-pressed:font-bold"
+                  onClick={() => {
+                    setSelectedMonth(month);
+                    const bounds = monthRange(month, range);
+                    if (bounds) {
+                      setDateFrom(bounds[0]);
+                      setDateTo(bounds[1]);
+                      setVisible(PAGE_SIZE);
+                    }
+                  }}>
+                  {formatMonthLabel(month)}
+                </button>
+              ))}
+              {resolvedMonth && !from && <span>Outside review dates.</span>}
+            </div>
+          )}
+          <div className="mt-3 flex items-center gap-2 text-sm">
+            <label className="flex items-center gap-2">
+              <input type="checkbox" checked={refundsOnly} onChange={e => {
+                setRefundsOnly(e.target.checked);
+                setVisible(PAGE_SIZE);
+              }} />
+              Refund tickets only
+            </label>
+            <InfoTip label="Refund tickets only">Shows tickets whose POS type is Refund. Adjustment-only sales are excluded.</InfoTip>
+          </div>
         </div>
 
         {detailLoading && (
@@ -404,7 +431,8 @@ export default function TicketsPage() {
           </div>
         )}
 
-        {!detailLoading && resolvedMonth && (
+        {detailError && <p role="alert">Tickets unavailable for this month. Lock and unlock to retry.</p>}
+        {!detailLoading && !detailError && resolvedMonth && (
           <>
             <div className="card p-4 sm:p-5 space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -413,8 +441,8 @@ export default function TicketsPage() {
                   <input
                     type="date"
                     value={dateFrom}
-                    min={dateRange.min}
-                    max={dateTo || dateRange.max}
+                    min={from || dateRange.min}
+                    max={dateTo || to || dateRange.max}
                     onChange={(e) => {
                       setDateFrom(e.target.value);
                       setVisible(PAGE_SIZE);
@@ -427,8 +455,8 @@ export default function TicketsPage() {
                   <input
                     type="date"
                     value={dateTo}
-                    min={dateFrom || dateRange.min}
-                    max={dateRange.max}
+                    min={dateFrom || from || dateRange.min}
+                    max={to || dateRange.max}
                     onChange={(e) => {
                       setDateTo(e.target.value);
                       setVisible(PAGE_SIZE);
@@ -502,6 +530,7 @@ export default function TicketsPage() {
               <p className="text-xs text-muted">
                 Showing {Math.min(visible, filtered.length)} of {filtered.length.toLocaleString()} matches in{' '}
                 {loadingMonthLabel}
+                {refundsOnly && ` · Refunded $${filtered.reduce((sum, r) => sum + (refundAmount(r.ticket) ?? 0), 0).toFixed(2)}`}
                 {filtered.length !== enriched.length
                   ? ` (${enriched.length.toLocaleString()} tickets in month)`
                   : ''}
@@ -536,7 +565,7 @@ export default function TicketsPage() {
                           onClick={() => toggleSort('total')}
                           className="inline-flex items-center gap-1 ml-auto hover:text-accent transition-colors"
                         >
-                          Total
+                          {refundsOnly ? 'Refund amount' : 'Total'}
                           {sortKey === 'total' ? (
                             sortDir === 'desc' ? (
                               <ChevronDown className="w-4 h-4" />
@@ -565,7 +594,9 @@ export default function TicketsPage() {
                         <td className="px-4 py-2.5 text-secondary whitespace-nowrap">
                           {row.date} {row.time}
                         </td>
-                        <td className="px-4 py-2.5 text-right font-mono tabular-nums">{row.total.toFixed(2)}</td>
+                        <td className="px-4 py-2.5 text-right font-mono tabular-nums">
+                          {(refundsOnly ? refundAmount(row) ?? 0 : row.total).toFixed(2)}
+                        </td>
                         <td className="px-4 py-2.5 max-w-[140px] truncate" title={primaryDept}>
                           {primaryDept || '—'}
                         </td>

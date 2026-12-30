@@ -3,6 +3,7 @@
 import { useMemo, Suspense, useEffect } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { Nav } from '@/components/Nav';
+import { InfoTip } from '@/components/InfoTip';
 import { usePayments } from '@/hooks/useTransactions';
 import {
   PaymentDailyTrendChart,
@@ -19,7 +20,11 @@ import {
   PAYMENT_TYPE_LABELS,
 } from '@/lib/payments';
 import { formatCurrency, formatNumber } from '@/lib/format';
-import { useUrlPaymentsState } from '@/hooks/useUrlFilters';
+import { useUrlPaymentsState, useUrlParams } from '@/hooks/useUrlFilters';
+import { CollectionChange } from '@/components/CollectionChange';
+import { collectionBack, collectionPeriod, tenderChanges } from '@/lib/collection-review';
+import type { Span } from '@/lib/review';
+import Link from 'next/link';
 import { buildPaymentsSummary } from '@/lib/build-data-summary';
 import { useDataContext } from '@/context/DataContext';
 import { useLeagues } from '@/hooks/useLeagues';
@@ -42,7 +47,10 @@ function PaymentsContent() {
   const { payments, loading } = usePayments();
   const { data: leagues } = useLeagues();
 
-  const defaultRangeEnd = getYesterday();
+  const { get, replaceParams, searchParams } = useUrlParams();
+  const dateBounds = useMemo(() => getPaymentDateBounds(payments), [payments]);
+  const yesterday = getYesterday();
+  const defaultRangeEnd = dateBounds && dateBounds.max < yesterday ? dateBounds.max : yesterday;
   const defaultRangeStart = (() => {
     const start = new Date(defaultRangeEnd + 'T00:00:00');
     start.setDate(start.getDate() - 6);
@@ -54,15 +62,19 @@ function PaymentsContent() {
     dayDate,
     rangeStart,
     rangeEnd,
-    setMode,
-    setDayDate,
-    setRange,
   } = useUrlPaymentsState({
-    mode: 'day',
-    dayDate: defaultRangeEnd,
+    mode: get('from') && get('to') ? 'range' : 'day',
+    dayDate: get('to') || defaultRangeEnd,
     rangeStart: defaultRangeStart,
     rangeEnd: defaultRangeEnd,
   });
+  const period: Span = mode === 'day' ? [dayDate, dayDate] : [rangeStart, rangeEnd];
+  const back = collectionBack(searchParams, period);
+  const comparison = collectionPeriod(period, searchParams);
+  const reset = { bFrom: null, bTo: null };
+  const setMode = (mode: 'day' | 'range') => replaceParams({ mode, back, ...reset });
+  const setDayDate = (date: string) => replaceParams({ mode: 'day', date, back, ...reset });
+  const setRange = (from: string, to: string) => replaceParams({ mode: 'range', from, to, back, ...reset });
 
   const filtered = useMemo(
     () => filterPayments(payments, mode, dayDate, rangeStart, rangeEnd),
@@ -110,8 +122,6 @@ function PaymentsContent() {
     return prizeFundInRange(leagues, rangeStart, rangeEnd);
   }, [leagues, mode, dayDate, rangeStart, rangeEnd]);
 
-  const dateBounds = useMemo(() => getPaymentDateBounds(payments), [payments]);
-
   const canGoPrevDay = dateBounds ? dayDate > dateBounds.min : false;
   const canGoNextDay = dateBounds ? dayDate < dateBounds.max : false;
 
@@ -122,7 +132,7 @@ function PaymentsContent() {
   }, [mode, dayDate, rangeStart, rangeEnd]);
 
   const summaryText = useMemo(() => {
-    if (loading || !payments.length) return '';
+    if (loading || !byName.length) return '';
     const base = buildPaymentsSummary({
       periodLabel,
       cashAmount: cashKpi.amount,
@@ -137,7 +147,7 @@ function PaymentsContent() {
   }, [loading, payments.length, periodLabel, cashKpi, creditKpi, totalAmount, byName, prizeFundCollected]);
 
   useEffect(() => {
-    if (summaryText) setDataSummary(summaryText);
+    setDataSummary(summaryText);
   }, [summaryText, setDataSummary]);
 
   if (loading) {
@@ -153,6 +163,7 @@ function PaymentsContent() {
       <main className="min-h-screen pb-16">
         <Nav />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12 text-center">
+          <Link href={back} className="underline">← Back to review</Link>
           <h2 className="text-2xl font-bold text-foreground mb-2">Payments</h2>
           <p className="text-secondary">
             No payment data available. Run <code className="text-accent">python scripts/export_dashboards.py</code> to generate.
@@ -168,9 +179,13 @@ function PaymentsContent() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6 sm:space-y-8">
         <div>
-          <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-2">Payments</h2>
+          <Link href={back} className="text-sm underline">← Back to review</Link>
+          <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-2 inline-flex items-center gap-2">
+            Payments
+            <InfoTip label="Payments">POS tender is money received, not net sales. Cash, card, and stored value are counted by payment name. Totals can include funds held for leagues.</InfoTip>
+          </h2>
           <p className="text-secondary">
-            How customers paid for the selected period. Totals reflect tender rung in at the POS.
+            POS tender is money received, not net sales. It can include funds held for leagues.
           </p>
           {prizeFundCollected > 0 && (
             <p className="text-sm text-muted mt-2">
@@ -266,9 +281,16 @@ function PaymentsContent() {
           <p className="text-xs text-muted mt-3">Showing {periodLabel}</p>
         </div>
 
+        <CollectionChange window={comparison} change={comparison && tenderChanges(payments, comparison)}
+          evidence="#payment-detail" back={back} reset={() => replaceParams(reset)} />
+
+        {filtered.length > 0 && <>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="card p-5 sm:p-6">
-            <p className="text-sm text-secondary mb-1">Cash</p>
+            <p className="text-sm text-secondary mb-1 inline-flex items-center gap-1">
+              Cash
+              <InfoTip label="Cash">Cash tender only. Checks and stored value are listed separately in Cash & Check.</InfoTip>
+            </p>
             <p className="text-3xl sm:text-4xl font-bold text-gradient">
               {formatCurrency(cashKpi.amount)}
             </p>
@@ -281,7 +303,10 @@ function PaymentsContent() {
             />
           </div>
           <div className="card p-5 sm:p-6">
-            <p className="text-sm text-secondary mb-1">Credit / Card</p>
+            <p className="text-sm text-secondary mb-1 inline-flex items-center gap-1">
+              Credit / Card
+              <InfoTip label="Credit / Card">All card and credit tenders combined, including each card brand.</InfoTip>
+            </p>
             <p className="text-3xl sm:text-4xl font-bold text-gradient">
               {formatCurrency(creditKpi.amount)}
             </p>
@@ -297,7 +322,10 @@ function PaymentsContent() {
 
         <div className="card p-5 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="text-sm text-secondary">Total Tender</p>
+            <p className="text-sm text-secondary inline-flex items-center gap-1">
+              Total Tender
+              <InfoTip label="Total Tender">Sum of every tender in the selected period, including cash, card, check, and stored value.</InfoTip>
+            </p>
             <p className="text-xl font-bold text-foreground">{formatCurrency(totalAmount)}</p>
           </div>
           <p className="text-sm text-muted">{periodLabel}</p>
@@ -317,10 +345,13 @@ function PaymentsContent() {
         </div>
 
         {mode === 'range' && <PaymentDailyTrendChart data={dailyTrend} />}
+        </>}
 
-        <div className="card p-6">
-          <h3 className="text-lg font-semibold text-foreground mb-1">Payment Detail</h3>
-          <p className="text-sm text-muted mb-6">Breakdown by card brand or tender name</p>
+        <div id="payment-detail" className="card p-6 scroll-mt-20">
+          <h3 className="text-lg font-semibold text-foreground mb-1 inline-flex items-center gap-1.5">
+            Payment Detail
+            <InfoTip label="Payment Detail">Breakdown by card brand or tender name. Payments count how many times that tender was used.</InfoTip>
+          </h3>
           {byName.length === 0 ? (
             <p className="text-secondary text-sm">No payments for the selected period.</p>
           ) : (

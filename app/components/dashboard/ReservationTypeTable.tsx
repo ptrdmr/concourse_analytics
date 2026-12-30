@@ -1,5 +1,6 @@
 'use client';
 
+import { InfoTip } from '@/components/InfoTip';
 import { formatNumber } from '@/lib/format';
 import {
   RESERVATION_GROUPS,
@@ -50,14 +51,14 @@ export function ReservationTypeTable({
   return (
     <div className="card overflow-hidden">
       <div className="p-4 border-b border-border">
-        <h3 className="text-lg font-semibold text-foreground">
+        <h3 className="text-lg font-semibold text-foreground inline-flex items-center gap-1.5">
           {compare ? `${currentLabel} vs ${baselineLabel}` : 'Weekly matrix'}
+          <InfoTip label={compare ? `${currentLabel} vs ${baselineLabel}` : 'Weekly matrix'}>
+            {compare
+              ? 'Type totals for each year. Click a type to isolate it on the chart.'
+              : 'Counts per type per Monday week. Click a type to isolate it.'}
+          </InfoTip>
         </h3>
-        <p className="text-sm text-muted">
-          {compare
-            ? 'Type totals for each year. Click a type to isolate it on the chart.'
-            : 'Distinct tabs per type per Monday week. Click a type to isolate it.'}
-        </p>
       </div>
       <div className="overflow-x-auto">
         <table className="w-full text-sm">

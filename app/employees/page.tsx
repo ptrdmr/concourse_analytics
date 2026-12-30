@@ -2,12 +2,15 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { Nav } from '@/components/Nav';
+import { InfoTip } from '@/components/InfoTip';
+import { ManagerReview, type ReviewFilters } from '@/components/ManagerReview';
 import { useEmployees } from '@/hooks/useEmployees';
 import { EmployeeRoster, type RosterSortKey } from '@/components/employees/EmployeeRoster';
 import { EmployeeSnapshot } from '@/components/employees/EmployeeSnapshot';
 import {
   allRoles,
   computeEmployeeRankings,
+  intersectPeriod,
   rollupEmployee,
 } from '@/lib/employee-metrics';
 import type { EmployeePeriod } from '@/types';
@@ -28,8 +31,20 @@ const SORT_OPTIONS: { value: RosterSortKey; label: string }[] = [
 ];
 
 export default function EmployeesPage() {
+  return (
+    <>
+      <Nav />
+      <ManagerReview title="Employees" report={EmployeesReport} />
+    </>
+  );
+}
+
+function EmployeesReport({ range }: ReviewFilters) {
   const { employees, dateRange, laborDateRange, loading, available } = useEmployees();
-  const [period, setPeriod] = useState<EmployeePeriod>(90);
+  const [period, setPeriod] = useState<EmployeePeriod | 'review'>(range ? 'review' : 90);
+  const scope = useMemo(() => period === 'review' && range
+    ? intersectPeriod(...range, ...dateRange) : null, [period, range, dateRange]);
+  const matched = scope && intersectPeriod(...scope, ...laborDateRange);
   const [search, setSearch] = useState('');
   const [roleFilter, setRoleFilter] = useState('All');
   const [sortKey, setSortKey] = useState<RosterSortKey>('sales');
@@ -38,8 +53,10 @@ export default function EmployeesPage() {
   const roles = useMemo(() => allRoles(employees), [employees]);
 
   const rollups = useMemo(() => {
+    const bounds = period === 'review' ? scope : period;
+    if (!bounds) return [];
     return employees
-      .map((e) => rollupEmployee(e, period, dateRange, laborDateRange))
+      .map((e) => rollupEmployee(e, bounds, dateRange, laborDateRange))
       .filter((r) => {
         if (search.trim()) {
           const q = search.trim().toLowerCase();
@@ -48,9 +65,10 @@ export default function EmployeesPage() {
         if (roleFilter !== 'All') {
           if (!r.roles.some((x) => x.toLowerCase() === roleFilter.toLowerCase())) return false;
         }
-        return r.sales > 0 || r.totalTips > 0 || r.hours > 0;
+        return r.sales > 0 || r.totalTips > 0 || r.hours > 0 ||
+          (period === 'review' && (r.sales !== 0 || r.totalTips !== 0 || r.tickets > 0));
       });
-  }, [employees, period, dateRange, laborDateRange, search, roleFilter]);
+  }, [employees, period, scope, dateRange, laborDateRange, search, roleFilter]);
 
   useEffect(() => {
     if (rollups.length === 0) {
@@ -105,13 +123,10 @@ export default function EmployeesPage() {
   if (!available) {
     return (
       <main className="min-h-screen pb-16">
-        <Nav />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
           <h1 className="text-2xl font-bold text-gradient">Employees</h1>
           <p className="text-secondary mt-2">
-            No employee data found. Run <code className="text-accent">npm run etl</code>,{' '}
-            <code className="text-accent">npm run labor</code>, then{' '}
-            <code className="text-accent">npm run employees</code>.
+            Employee data is unavailable. Lock and unlock to retry.
           </p>
         </div>
       </main>
@@ -120,14 +135,12 @@ export default function EmployeesPage() {
 
   return (
     <main className="min-h-screen pb-16">
-      <Nav />
-
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-gradient">Employees</h1>
-          <p className="text-secondary text-sm mt-1">
-            Per-employee snapshot: POS sales & tips (gratuity + VIP/party service charges) with 7shifts hours & wage.
-          </p>
+          <h1 className="text-2xl sm:text-3xl font-bold text-gradient inline-flex items-center gap-2">
+            Employees
+            <InfoTip label="Employees">Per-employee snapshot of POS sales and tips (gratuity plus VIP and party service charges) with 7shifts hours and wage. Rankings compare people in the current roster filter.</InfoTip>
+          </h1>
         </div>
 
         <div className="card p-4 sm:p-5">
@@ -138,10 +151,11 @@ export default function EmployeesPage() {
                 value={String(period)}
                 onChange={(e) => {
                   const v = e.target.value;
-                  setPeriod(v === 'all' ? 'all' : (Number(v) as EmployeePeriod));
+                  setPeriod(v === 'review' || v === 'all' ? v : (Number(v) as EmployeePeriod));
                 }}
                 className="rounded-lg bg-background/40 border border-border px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-accent/40"
               >
+                {range && <option value="review">Review · {formatRangeLabel(...range)}</option>}
                 {PERIODS.map((p) => (
                   <option key={String(p.value)} value={String(p.value)}>
                     {p.label}
@@ -194,19 +208,52 @@ export default function EmployeesPage() {
             {dateRange[0] && dateRange[1] ? (
               <>
                 {' '}
-                · POS {formatRangeLabel(dateRange[0], dateRange[1])}
+                · POS coverage {formatRangeLabel(dateRange[0], dateRange[1])}
               </>
             ) : null}
             {laborDateRange[0] && laborDateRange[1] ? (
               <>
                 {' '}
-                · 7shifts {formatRangeLabel(laborDateRange[0], laborDateRange[1])}
+                · 7shifts coverage {formatRangeLabel(laborDateRange[0], laborDateRange[1])}
               </>
             ) : null}
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-[minmax(280px,360px)_1fr] gap-6 items-start">
+        {period === 'review' && (
+          <details open className="card p-4 space-y-2 text-sm">
+            <summary className="cursor-pointer font-semibold">Review staff · {scope ? formatRangeLabel(...scope) : 'No POS coverage'}</summary>
+            {scope && <>
+              <p className="text-secondary inline-flex flex-wrap items-center gap-1">
+                {matched ? `Matched hours: ${formatRangeLabel(...matched)}.` : 'No overlapping 7shifts coverage.'}
+                {' '}A dash means no linked hours recorded.
+                <InfoTip label="Review staff">Sales mix and top items follow this window only when the file supports it. Otherwise they stay under All-time POS profile.</InfoTip>
+              </p>
+              <div className="max-h-80 overflow-auto">
+              <table className="w-full text-right tabular-nums">
+                <thead><tr><th className="text-left">Staff</th><th>POS sales</th><th>Matched hours</th></tr></thead>
+                <tbody>
+                  {[...rollups].sort((a, b) => sortKey === 'name'
+                    ? a.displayName.localeCompare(b.displayName)
+                    : (b[sortKey] ?? -Infinity) - (a[sortKey] ?? -Infinity)).map(r => (
+                    <tr key={r.employeeId} className="border-t border-border">
+                      <td className="text-left py-2">
+                        <a href="#staff-detail" className="text-accent underline"
+                          onClick={() => setSelectedId(r.employeeId)}>{r.displayName}</a>
+                      </td>
+                      <td>{r.sales.toLocaleString('en-US', { style: 'currency', currency: 'USD' })}</td>
+                      <td>{r.laborLinked ? r.hours.toFixed(2) : '—'}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              </div>
+              {!rollups.length && <p>No matching staff activity.</p>}
+            </>}
+          </details>
+        )}
+
+        <div id="staff-detail" className="grid lg:grid-cols-[minmax(280px,360px)_1fr] gap-6 items-start">
           <EmployeeRoster
             rollups={rollups}
             selectedId={selectedId}

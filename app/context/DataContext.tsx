@@ -40,7 +40,20 @@ const DataContext = createContext<DataContextValue>({
   loadModifierTransactions: () => {},
 });
 
-export function DataContextProvider({ children }: { children: ReactNode }) {
+// Only reviewed aggregate report builders may publish chat context. Reservations
+// shares its page with manager booking details, so the whole route is excluded.
+const CHAT_REPORTS = new Map([
+  ['/', 'Business Overview'],
+  ['/bowling', 'Bowling Forecast'],
+  ['/compare', 'Period Comparison'],
+  ['/dayparts', 'Dayparts'],
+  ['/explorer', 'Data Explorer'],
+  ['/holidays', 'Holiday Analysis'],
+  ['/payments', 'Payments'],
+  ['/specials', 'Specials'],
+]);
+
+export function DataContextProvider({ children, path }: { children: ReactNode; path: string }) {
   const [summary, setSummary] = useState('');
   const [transactions, setTransactions] = useState<Transaction[]>([]);
   const [transactionsLoading, setTransactionsLoading] = useState(false);
@@ -55,8 +68,9 @@ export function DataContextProvider({ children }: { children: ReactNode }) {
   const modifierFetchingRef = useRef(false);
 
   const setDataSummary = useCallback((s: string) => {
-    setSummary(prev => (prev === s ? prev : s));
-  }, []);
+    const report = CHAT_REPORTS.get(path);
+    setSummary(report && s.startsWith(`Dashboard: ${report}\n`) ? s : '');
+  }, [path]);
 
   const loadTransactions = useCallback(() => {
     if (transactionsLoadedRef.current || transactionsFetchingRef.current) return;

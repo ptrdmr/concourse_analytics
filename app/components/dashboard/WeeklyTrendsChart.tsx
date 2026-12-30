@@ -5,6 +5,7 @@ import {
   Tooltip, ResponsiveContainer,
 } from 'recharts';
 import { formatCompact, formatCurrency, formatNumber } from '@/lib/format';
+import { InfoTip } from '@/components/InfoTip';
 
 interface WeekData {
   week: string;
@@ -38,11 +39,10 @@ export function WeeklyTrendsChart({ data }: Props) {
 
   return (
     <div className="card p-6">
-      <div className="flex items-center justify-between gap-4 mb-1">
+      <div className="mb-6 flex items-center gap-2">
         <h3 className="text-lg font-semibold text-foreground">Weekly Trends</h3>
-        <span className="text-xs text-muted/80 shrink-0">Click to expand</span>
+        <InfoTip label="Weekly Trends">Last 52 Monday-start weeks in the current filters. The line is sales; bars are summed item-level ticket counts.</InfoTip>
       </div>
-      <p className="text-sm text-muted mb-6">Sales and transaction volume over time</p>
       <div className="h-[300px]">
         <ResponsiveContainer width="100%" height="100%">
           <ComposedChart data={displayData}>

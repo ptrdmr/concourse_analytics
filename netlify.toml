@@ -12,6 +12,9 @@
 [functions."tip-data"]
   included_files = ["netlify/tip-data/**"]
 
+[functions."manager-data"]
+  included_files = ["netlify/manager-data/**"]
+
 [[redirects]]
   from = "/api/*"
   to = "/.netlify/functions/:splat"

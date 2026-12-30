@@ -13,6 +13,7 @@ import {
 } from 'recharts';
 import { formatCurrency } from '@/lib/format';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
+import { InfoTip } from '@/components/InfoTip';
 
 interface ItemData {
   name: string;
@@ -92,7 +93,9 @@ export function SpecialtyCocktailsPanel({ items, colors }: Props) {
   if (loading) {
     return (
       <div className="card p-6">
-        <h3 className="text-lg font-semibold text-foreground mb-1">Specialty Cocktails</h3>
+        <h3 className="mb-1 flex items-center gap-2 text-lg font-semibold text-foreground">Specialty Cocktails
+          <InfoTip label="Specialty Cocktails">Bar sales whose names match the current specialty cocktail list.</InfoTip>
+        </h3>
         <p className="text-sm text-muted">Loading...</p>
       </div>
     );
@@ -100,8 +103,10 @@ export function SpecialtyCocktailsPanel({ items, colors }: Props) {
 
   return (
     <div className="card p-6">
-      <h3 className="text-lg font-semibold text-foreground mb-1">Specialty Cocktails</h3>
-      <p className="text-sm text-muted mb-6">Current featured drinks</p>
+      <div className="mb-6 flex items-center gap-2">
+        <h3 className="text-lg font-semibold text-foreground">Specialty Cocktails</h3>
+        <InfoTip label="Specialty Cocktails">Bar sales in the selected dates whose names match the current specialty cocktail list.</InfoTip>
+      </div>
 
       {specialtyItems.length === 0 ? (
         <p className="text-secondary text-sm py-8">

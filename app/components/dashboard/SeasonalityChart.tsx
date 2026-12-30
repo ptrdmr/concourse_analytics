@@ -3,18 +3,17 @@
 import { useMemo, useState } from 'react';
 import {
   LineChart, Line, XAxis, YAxis, CartesianGrid,
-  Tooltip, ResponsiveContainer, Legend,
+  Tooltip, ResponsiveContainer,
 } from 'recharts';
-import { formatCompact, formatCurrency } from '@/lib/format';
+import { formatCompact } from '@/lib/format';
+import type { bowlingWeeks } from '@/lib/bowling-activity';
+import { InfoTip } from '@/components/InfoTip';
 
-interface SeasonalityData {
-  byYearWeek: Record<string, Array<{ week: number; revenue: number }>>;
-  yearColors: string[];
-  years: number[];
-}
+const yearColors = ['#0d9488', '#d97706', '#818cf8', '#db2777', '#0284c7'];
+const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
 
 interface Props {
-  data: SeasonalityData;
+  data: ReturnType<typeof bowlingWeeks>;
 }
 
 function CustomTooltip({ active, payload, label }: { active?: boolean; payload?: Array<{ dataKey: string; value: number; color: string }>; label?: string }) {
@@ -23,13 +22,13 @@ function CustomTooltip({ active, payload, label }: { active?: boolean; payload?:
     <div className="bg-card border border-border-hover rounded-lg px-4 py-3 shadow-xl">
       <p className="text-xs text-muted mb-2">Week {label}</p>
       {payload
-        .filter(p => p.value > 0)
+        .filter(p => Number.isFinite(p.value))
         .sort((a, b) => b.value - a.value)
         .map(p => (
           <p key={p.dataKey} className="text-sm">
             <span className="inline-block w-3 h-3 rounded-full mr-2" style={{ background: p.color }} />
             <span className="text-secondary">{p.dataKey}: </span>
-            <span className="text-foreground font-mono">{formatCurrency(p.value)}</span>
+            <span className="text-foreground font-mono">{usd.format(p.value)}</span>
           </p>
         ))}
     </div>
@@ -43,7 +42,7 @@ export function SeasonalityChart({ data }: Props) {
 
   const chartData = useMemo(() => {
     const weeks: Record<number, Record<string, number>> = {};
-    for (let w = 1; w <= 52; w++) {
+    for (let w = 1; w <= 53; w++) {
       weeks[w] = { week: w };
     }
 
@@ -69,16 +68,20 @@ export function SeasonalityChart({ data }: Props) {
 
   return (
     <div className="card p-6">
-      <h3 className="text-lg font-semibold text-foreground mb-1">Bowling Sales Seasonality</h3>
-      <p className="text-sm text-muted mb-4">Weekly sales by year — 52-week overlay</p>
+      <div className="mb-1 flex items-center gap-2">
+        <h3 className="text-lg font-semibold text-foreground">Weekly bowling net sales</h3>
+        <InfoTip label="Weekly bowling net sales">Verified Monday–Sunday weeks through the selected end date. ISO week 53 is plotted separately.</InfoTip>
+      </div>
+      <p className="text-sm text-secondary mb-4">Gaps indicate incomplete coverage.</p>
 
       <div className="flex flex-wrap gap-2 mb-6">
         {data.years.map((year, i) => {
           const active = visibleYears.has(year);
-          const color = data.yearColors[i % data.yearColors.length];
+          const color = yearColors[i % yearColors.length];
           return (
             <button
               key={year}
+              aria-pressed={active}
               onClick={() => toggleYear(year)}
               className={`flex items-center gap-2 px-3 py-1.5 rounded-full text-sm font-medium transition-all ${
                 active ? 'bg-overlay/10 text-foreground' : 'bg-overlay/5 text-muted'
@@ -104,7 +107,7 @@ export function SeasonalityChart({ data }: Props) {
               fontSize={11}
               axisLine={false}
               tickLine={false}
-              interval={3}
+              ticks={[1, 14, 27, 40, 53]}
             />
             <YAxis
               stroke="#525252"
@@ -118,13 +121,13 @@ export function SeasonalityChart({ data }: Props) {
               visibleYears.has(year) && (
                 <Line
                   key={year}
-                  type="monotone"
+                  type="linear"
                   dataKey={String(year)}
-                  stroke={data.yearColors[i % data.yearColors.length]}
+                  stroke={yearColors[i % yearColors.length]}
                   strokeWidth={year === data.years[data.years.length - 1] ? 2.5 : 1.5}
-                  dot={false}
+                  dot={{ r: 1.5 }}
                   activeDot={{ r: 4, stroke: '#000', strokeWidth: 2 }}
-                  connectNulls
+                  isAnimationActive={false}
                 />
               )
             ))}

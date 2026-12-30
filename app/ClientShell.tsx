@@ -2,22 +2,21 @@
 
 import { type ReactNode } from 'react';
 import { usePathname } from 'next/navigation';
-import { DataContextProvider } from '@/context/DataContext';
+import { DataContextProvider, useDataContext } from '@/context/DataContext';
 import { ChatWidget } from '@/components/ChatWidget';
-import { BookingPaceSection } from '@/components/dashboard/BookingPaceSection';
+
+function AggregateChat() {
+  const { summary } = useDataContext();
+  // Reset messages, pending requests and unsent drafts when the report scope changes.
+  return summary ? <ChatWidget key={summary} /> : null;
+}
 
 export function ClientShell({ children }: { children: ReactNode }) {
-  const path = usePathname();
-  const onReservations = path === '/reservations' || path === '/reservations/';
+  const path = usePathname().replace(/\/$/, '') || '/';
   return (
-    <DataContextProvider>
+    <DataContextProvider key={path} path={path}>
       {children}
-      {onReservations && (
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 pb-16">
-          <BookingPaceSection />
-        </div>
-      )}
-      <ChatWidget />
+      <AggregateChat />
     </DataContextProvider>
   );
 }

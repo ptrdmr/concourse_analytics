@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import type { ServiceChargeTab } from '@/types';
+import { InfoTip } from '@/components/InfoTip';
 import { TYPE_COLORS } from '@/lib/reservations';
 
 function money(value: number): string {
@@ -165,7 +166,10 @@ export function ServiceChargePanel({ tabs }: { tabs: ServiceChargeTab[] }) {
       </div>
 
       <section className="space-y-3">
-        <h2 className="text-lg sm:text-xl font-semibold text-foreground">By party type</h2>
+        <h2 className="text-lg sm:text-xl font-semibold text-foreground inline-flex items-center gap-1.5">
+          By party type
+          <InfoTip label="By party type">Service charges grouped by the reservation type on the tab. Select a type to filter the party list.</InfoTip>
+        </h2>
         <div className="card p-4 sm:p-5 overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
@@ -215,7 +219,10 @@ export function ServiceChargePanel({ tabs }: { tabs: ServiceChargeTab[] }) {
 
       <section className="space-y-3">
         <div className="flex items-baseline justify-between gap-3">
-          <h2 className="text-lg sm:text-xl font-semibold text-foreground">Parties</h2>
+          <h2 className="text-lg sm:text-xl font-semibold text-foreground inline-flex items-center gap-1.5">
+            Parties
+            <InfoTip label="Parties">Each row is a tab with a service charge. The party name is the POS account, with the event date removed.</InfoTip>
+          </h2>
           {typeFilter && <span className="text-sm text-secondary">{typeFilter}</span>}
         </div>
         {!groups.length ? (
@@ -246,7 +253,10 @@ export function ServiceChargePanel({ tabs }: { tabs: ServiceChargeTab[] }) {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-lg sm:text-xl font-semibold text-foreground">By server</h2>
+        <h2 className="text-lg sm:text-xl font-semibold text-foreground inline-flex items-center gap-1.5">
+          By server
+          <InfoTip label="By server">Service charges credited to the server who owned the tab, not to the tip pool.</InfoTip>
+        </h2>
         <div className="card p-4 sm:p-5 max-w-xl">
           <table className="w-full text-sm">
             <thead>
@@ -270,8 +280,6 @@ export function ServiceChargePanel({ tabs }: { tabs: ServiceChargeTab[] }) {
       </section>
 
       <p className="text-xs text-muted leading-relaxed max-w-3xl">
-        Service charges are credited to the server who owned the tab, not to the tip pool.
-        The party name is the POS account on the tab, with the event date removed.
         Cancelled tabs are excluded.
         {summary.noAccount > 0 && (
           <>

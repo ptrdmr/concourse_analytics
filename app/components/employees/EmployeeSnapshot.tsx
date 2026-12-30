@@ -2,12 +2,13 @@
 
 import type { ReactNode } from 'react';
 import type { EmployeeProfile, EmployeeRankings, EmployeeRollup } from '@/types';
-import { computeRoleAverages, workPatternGrid } from '@/lib/employee-metrics';
+import { computeRoleAverages, weekdayHours } from '@/lib/employee-metrics';
 import { formatCurrency, formatNumber, formatPercent } from '@/lib/format';
 import { MetricTile, formatMetricCurrency, formatMetricNumber, formatMetricPercent } from './MetricTile';
 import { TrendSparkline } from './TrendSparkline';
 import { SalesMixBar } from './SalesMixBar';
 import { WorkPatternHeatmap } from './WorkPatternHeatmap';
+import { InfoTip } from '@/components/InfoTip';
 import { AlertCircle, Award, Clock, DollarSign, Info, TrendingUp, Wallet } from 'lucide-react';
 
 interface Props {
@@ -28,20 +29,61 @@ function RankBadge({ rank, percentile, label }: { rank: number | null; percentil
   );
 }
 
+function HistoryProfile({
+  profile,
+  mix,
+  items,
+}: {
+  profile: EmployeeProfile;
+  mix: boolean;
+  items: boolean;
+}) {
+  const hasMix = mix && Object.values(profile.deptMix).some((value) => value > 0);
+  const hasItems = items && profile.topItems.length > 0;
+  if (!hasMix && !hasItems) return null;
+  return (
+    <details className="mt-4 pt-4 border-t border-border">
+      <summary className="cursor-pointer text-sm font-medium">All-time POS profile</summary>
+      <p className="text-xs text-muted mt-2 inline-flex items-center gap-1">
+        Not the selected dates.
+        <InfoTip label="All-time POS profile">This is the full POS history. It is not stored by day, so it is not applied to this window.</InfoTip>
+      </p>
+      {hasMix && (
+        <div className="mt-3">
+          <SalesMixBar deptMix={profile.deptMix} />
+        </div>
+      )}
+      {hasItems && (
+        <div className="mt-3 space-y-2">
+          {profile.topItems.map((item) => (
+            <div key={item.name} className="flex justify-between gap-2 text-sm">
+              <span className="text-secondary truncate">{item.name}</span>
+              <span className="font-mono tabular-nums shrink-0">{formatCurrency(item.revenue)}</span>
+            </div>
+          ))}
+        </div>
+      )}
+    </details>
+  );
+}
+
 function SectionHeader({
   title,
   icon,
   subtitle,
+  tip,
 }: {
   title: string;
   icon: ReactNode;
   subtitle?: string;
+  tip?: string;
 }) {
   return (
     <div className="mb-3">
       <h3 className="text-sm font-semibold text-foreground flex items-center gap-2">
         {icon}
         {title}
+        {tip ? <InfoTip label={title}>{tip}</InfoTip> : null}
       </h3>
       {subtitle ? <p className="text-xs text-muted mt-1">{subtitle}</p> : null}
     </div>
@@ -52,9 +94,11 @@ export function EmployeeSnapshot({ rollup, profile, rankings, allRollups }: Prop
   const roleAvg = computeRoleAverages(allRollups, rankings.roleLabel);
   const hasLaborWindow = Boolean(rollup.laborPeriodStart && rollup.laborPeriodEnd);
   const laborClamped = hasLaborWindow && rollup.laborPeriodStart > rollup.periodStart;
-  const pattern = hasLaborWindow
-    ? workPatternGrid(profile.days, rollup.laborPeriodStart, rollup.laborPeriodEnd)
-    : workPatternGrid(profile.days, rollup.periodStart, rollup.periodEnd);
+  const pattern = weekdayHours(
+    profile.days,
+    hasLaborWindow ? rollup.laborPeriodStart : rollup.periodStart,
+    hasLaborWindow ? rollup.laborPeriodEnd : rollup.periodEnd,
+  );
   const tenureYears = rollup.hiredAt
     ? Math.max(0, (Date.now() - new Date(rollup.hiredAt).getTime()) / (365.25 * 86400000))
     : null;
@@ -94,6 +138,7 @@ export function EmployeeSnapshot({ rollup, profile, rankings, allRollups }: Prop
           title="Sales"
           icon={<DollarSign className="w-4 h-4 text-accent" />}
           subtitle={`${rollup.periodStart} → ${rollup.periodEnd}`}
+          tip="POS sales owned by this employee in the selected dates. Collected for others is money held, not sales."
         />
         <div className="grid grid-cols-2 lg:grid-cols-3 gap-3">
           <MetricTile label="Total sales" value={formatMetricCurrency(rollup.sales)} accent />
@@ -109,13 +154,20 @@ export function EmployeeSnapshot({ rollup, profile, rankings, allRollups }: Prop
             <TrendSparkline data={rollup.dailyTrend} metric="sales" />
           </div>
           <div>
-            <h4 className="text-sm font-medium mb-3">Sales mix</h4>
-            <SalesMixBar deptMix={rollup.deptMix} />
+            <h4 className="text-sm font-medium mb-3 inline-flex items-center gap-1.5">
+              Sales mix · selected dates
+              <InfoTip label="Sales mix">Share of this employee&apos;s POS sales by department in the selected dates, when the file supports that window.</InfoTip>
+            </h4>
+            {rollup.salesMixScope === 'window' ? (
+              <SalesMixBar deptMix={rollup.deptMix} />
+            ) : (
+              <p className="text-sm text-muted">Not available for this date window.</p>
+            )}
           </div>
         </div>
-        {rollup.topItems.length > 0 && (
+        {rollup.topItemsScope === 'window' && rollup.topItems.length > 0 && (
           <div className="mt-4 pt-4 border-t border-border">
-            <h4 className="text-sm font-medium mb-3">Top items (all-time POS profile)</h4>
+            <h4 className="text-sm font-medium mb-3">Top items in this window</h4>
             <div className="space-y-2">
               {rollup.topItems.map((item) => (
                 <div key={item.name} className="flex justify-between gap-2 text-sm">
@@ -126,6 +178,7 @@ export function EmployeeSnapshot({ rollup, profile, rankings, allRollups }: Prop
             </div>
           </div>
         )}
+        <HistoryProfile profile={profile} mix={rollup.salesMixScope === 'history'} items={rollup.topItemsScope === 'history'} />
       </div>
 
       <div className="card p-4 sm:p-5">
@@ -133,6 +186,7 @@ export function EmployeeSnapshot({ rollup, profile, rankings, allRollups }: Prop
           title="Tips"
           icon={<Wallet className="w-4 h-4 text-[#f97316]" />}
           subtitle={`${rollup.periodStart} → ${rollup.periodEnd}`}
+          tip="Tips include gratuity plus VIP and party service charges. VIP and party charges are attributed to the ticket owner, not tip-pool recipients."
         />
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
           <MetricTile label="Total tips" value={formatMetricCurrency(rollup.totalTips)} accent />
@@ -150,9 +204,6 @@ export function EmployeeSnapshot({ rollup, profile, rankings, allRollups }: Prop
           <h4 className="text-sm font-medium mb-3">Tips trend</h4>
           <TrendSparkline data={rollup.dailyTrend} metric="tips" />
         </div>
-        <p className="text-[10px] text-muted mt-2">
-          VIP and party service charges are attributed to the ticket owner (POS server), not tip-pool recipients.
-        </p>
       </div>
 
       <div className="card p-4 sm:p-5">
@@ -164,6 +215,7 @@ export function EmployeeSnapshot({ rollup, profile, rankings, allRollups }: Prop
               ? `7shifts data: ${rollup.laborPeriodStart} → ${rollup.laborPeriodEnd}`
               : 'No 7shifts labor data in this period'
           }
+          tip="Hours, wage, and efficiency use 7shifts. Blended ratios use only sales and tips that overlap the labor window."
         />
         {laborClamped && (
           <p className="mb-4 text-xs text-sky-300/90 flex items-start gap-2 rounded-lg border border-sky-400/20 bg-sky-400/5 px-3 py-2">
@@ -224,8 +276,11 @@ export function EmployeeSnapshot({ rollup, profile, rankings, allRollups }: Prop
         </div>
         {hasLaborWindow && (
           <div className="mt-4 pt-4 border-t border-border">
-            <h4 className="text-sm font-medium mb-3">Work pattern</h4>
-            <WorkPatternHeatmap grid={pattern} />
+            <h4 className="text-sm font-medium mb-3 inline-flex items-center gap-1.5">
+              Work pattern
+              <InfoTip label="Work pattern">Hours by weekday in the labor window. Darker cells mean more hours that weekday.</InfoTip>
+            </h4>
+            <WorkPatternHeatmap hours={pattern} />
           </div>
         )}
       </div>

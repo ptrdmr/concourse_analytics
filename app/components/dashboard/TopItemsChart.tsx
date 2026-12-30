@@ -6,6 +6,7 @@ import {
 } from 'recharts';
 import { formatCurrency } from '@/lib/format';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
+import { InfoTip } from '@/components/InfoTip';
 
 interface ItemData {
   name: string;
@@ -46,8 +47,10 @@ export function TopItemsChart({ items, colors }: Props) {
 
   return (
     <div className="card p-6">
-      <h3 className="text-lg font-semibold text-foreground mb-1">Top 20 Items by Sales</h3>
-      <p className="text-sm text-muted mb-6">Highest sales-generating items</p>
+      <div className="mb-6 flex items-center gap-2">
+        <h3 className="text-lg font-semibold text-foreground">Top 20 Items by Sales</h3>
+        <InfoTip label="Top 20 items">Highest sales items in the current filters for the selected dates.</InfoTip>
+      </div>
       <div className="h-[520px]">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={items} layout="vertical" margin={{ left: leftMargin, right: 10 }}>

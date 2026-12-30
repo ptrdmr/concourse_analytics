@@ -4,6 +4,7 @@ import { useCallback, useEffect } from 'react';
 import { X } from 'lucide-react';
 import { formatCurrency, formatNumber } from '@/lib/format';
 import type { Transaction } from '@/types';
+import { InfoTip } from '@/components/InfoTip';
 
 interface Props {
   date: string;
@@ -59,7 +60,9 @@ export function DayDetailModal({ date, items, totalRevenue, colors, onClose }: P
       >
         <div className="flex items-start justify-between gap-4 p-6 border-b border-[var(--color-border)]">
           <div>
-            <h2 className="text-xl font-semibold text-foreground">{formatDateLabel(date)}</h2>
+            <h2 className="flex items-center gap-2 text-xl font-semibold text-foreground">{formatDateLabel(date)}
+              <InfoTip label="Day detail">Item rows recorded for this date in the current filters. Transaction counts are item-level and can overlap across items.</InfoTip>
+            </h2>
             <p className="mt-1 text-sm text-accent font-mono">{formatCurrency(totalRevenue)} total sales</p>
             <p className="mt-0.5 text-sm text-muted">{formatNumber(items.length)} item types · {formatNumber(items.reduce((s, r) => s + r.transactions, 0))} transactions</p>
           </div>

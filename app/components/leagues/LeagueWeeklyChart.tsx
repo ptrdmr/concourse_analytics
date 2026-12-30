@@ -10,6 +10,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
+import { InfoTip } from '@/components/InfoTip';
 import { formatCompact, formatCurrency } from '@/lib/format';
 import type { WeekStack } from '@/lib/leagues';
 
@@ -59,8 +60,10 @@ export function LeagueWeeklyChart({
     : 'Monday-start weeks in the selected dates';
   return (
     <div className="card p-6">
-      <h3 className="text-lg font-semibold text-foreground mb-1">{title}</h3>
-      <p className="text-sm text-muted mb-6">{caption}</p>
+      <h3 className="text-lg font-semibold text-foreground mb-6 inline-flex items-center gap-1.5">
+        {title}
+        <InfoTip label={title}>{caption}</InfoTip>
+      </h3>
       {data.length === 0 ? (
         <p className="text-sm text-muted">No league collections in this date range.</p>
       ) : (

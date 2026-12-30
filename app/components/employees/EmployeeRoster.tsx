@@ -2,6 +2,7 @@
 
 import type { EmployeeRollup } from '@/types';
 import { formatCurrency } from '@/lib/format';
+import { InfoTip } from '@/components/InfoTip';
 import { ChevronRight } from 'lucide-react';
 
 export type RosterSortKey = 'sales' | 'tipsPerHour' | 'salesPerHour' | 'hours' | 'name';
@@ -54,7 +55,10 @@ export function EmployeeRoster({ rollups, selectedId, sortKey, onSelect }: Props
   return (
     <div className="card overflow-hidden">
       <div className="px-4 py-3 border-b border-border bg-overlay/[0.03]">
-        <h2 className="text-sm font-semibold text-foreground">Team roster</h2>
+        <h2 className="text-sm font-semibold text-foreground inline-flex items-center gap-1.5">
+          Team roster
+          <InfoTip label="Team roster">People with sales, tips, or hours in the selected period. The number on the right follows the roster sort. Held amounts are collections for others, not sales.</InfoTip>
+        </h2>
         <p className="text-xs text-muted mt-0.5">{sorted.length} employees in period</p>
       </div>
       <div className="max-h-[520px] overflow-y-auto divide-y divide-border/80">

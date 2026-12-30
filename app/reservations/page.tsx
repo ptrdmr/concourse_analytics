@@ -1,8 +1,13 @@
 'use client';
 
-import { useEffect, useMemo, useState, Suspense } from 'react';
+import { useMemo, useState, Suspense } from 'react';
 import { Search, X } from 'lucide-react';
 import { Nav } from '@/components/Nav';
+import { InfoTip } from '@/components/InfoTip';
+import { ManagerAccess } from '@/components/ManagerAccess';
+import { BookingPaceSection } from '@/components/dashboard/BookingPaceSection';
+import { NOT_A_FORECAST } from '@/lib/booking-pace';
+import { largestTypeChange } from '@/lib/reservation-changes';
 import { DateRangePicker } from '@/components/dashboard/DateRangePicker';
 import { ReservationComparePicker } from '@/components/dashboard/ReservationComparePicker';
 import { ReservationTrendsChart } from '@/components/dashboard/ReservationTrendsChart';
@@ -11,8 +16,7 @@ import { ReservationWeekdayChart } from '@/components/dashboard/ReservationWeekd
 import { ReservationTypeTable } from '@/components/dashboard/ReservationTypeTable';
 import { useSummary } from '@/hooks/useTransactions';
 import { useReservations } from '@/hooks/useReservations';
-import { useUrlReservationsState } from '@/hooks/useUrlFilters';
-import { useDataContext } from '@/context/DataContext';
+import { useUrlParams, useUrlReservationsState } from '@/hooks/useUrlFilters';
 import {
   compareYearOptions,
   defaultCompareYear,
@@ -27,7 +31,6 @@ import {
   RESERVATION_GROUPS,
   TYPE_COLORS,
   alignWeeklyCompare,
-  buildReservationSummary,
   chartMode,
   fillWeeklySlots,
   formatPctChange,
@@ -74,9 +77,9 @@ function ReservationKpis({
       { label: 'Named programs', a: totals.named, b: totalsB.named, caption: '' },
       { label: 'General Lane', a: totals.generalLane, b: totalsB.generalLane, caption: '' },
       {
-        label: 'Top type',
+        label: 'Current top type',
         a: totals.topType?.count ?? 0,
-        b: totalsB.topType?.count ?? 0,
+        b: totals.topType ? totalsB.byType[totals.topType.name] ?? 0 : 0,
         caption: totals.topType?.name ?? '',
       },
     ];
@@ -84,7 +87,13 @@ function ReservationKpis({
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {cards.map((c) => (
           <div key={c.label} className="card p-5">
-            <div className="text-sm text-secondary mb-1">{c.label}</div>
+            <div className="text-sm text-secondary mb-1 inline-flex items-center gap-1">
+              {c.label}
+              {c.label === 'Bookings' && <InfoTip label="Bookings">{fullSelection ? 'Distinct POS tabs in this window. A tab can include more than one reservation type.' : 'Sum of the selected type counts. A tab with two selected types is counted twice.'}</InfoTip>}
+              {c.label === 'Named programs' && <InfoTip label="Named programs">Reservation types other than General Lane, such as parties and packages.</InfoTip>}
+              {c.label === 'General Lane' && <InfoTip label="General Lane">Walk-in or standard-rate lane bookings, not named programs.</InfoTip>}
+              {c.label === 'Current top type' && <InfoTip label="Current top type">The type with the most counts in the current window, shown against the same type in the comparison year.</InfoTip>}
+            </div>
             <div className="grid grid-cols-2 gap-2 text-sm">
               <div>
                 <div className="text-xs text-muted">{currentLabel}</div>
@@ -128,7 +137,14 @@ function ReservationKpis({
     <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
       {single.map((c) => (
         <div key={c.label} className="card p-5">
-          <div className="text-sm text-secondary mb-1">{c.label}</div>
+          <div className="text-sm text-secondary mb-1 inline-flex items-center gap-1">
+            {c.label}
+            {c.label === 'Bookings' && <InfoTip label="Bookings">{fullSelection ? 'Distinct POS tabs in this window. A tab can include more than one reservation type.' : 'Sum of the selected type counts. A tab with two selected types is counted twice.'}</InfoTip>}
+            {c.label === 'Named programs' && <InfoTip label="Named programs">Reservation types other than General Lane, such as parties and packages.</InfoTip>}
+            {c.label === 'General Lane' && <InfoTip label="General Lane">Walk-in or standard-rate lane bookings, not named programs.</InfoTip>}
+            {c.label === 'Week over week' && <InfoTip label="Week over week">Change in distinct tabs versus the prior complete Monday week. Incomplete weeks are left out.</InfoTip>}
+            {c.label === 'Top type' && <InfoTip label="Top type">The selected type with the most counts in this window.</InfoTip>}
+          </div>
           <div className={`text-2xl font-bold font-mono ${
             c.tone === 'gradient' ? 'text-gradient' : c.tone === 'up' ? 'text-accent' : 'text-red-400'
           }`}>
@@ -142,19 +158,55 @@ function ReservationKpis({
 }
 
 function ReservationsContent() {
-  const { setDataSummary } = useDataContext();
+  const { get, replaceParams } = useUrlParams();
+  const pace = get('view') === 'pace';
   const { summary } = useSummary();
-  const { data, loading } = useReservations();
+  const through = summary?.dateRange?.[1] ?? null;
+  return (
+    <main className="min-h-screen pb-16">
+      <Nav />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+        <h1 className="text-2xl sm:text-3xl font-bold text-gradient inline-flex items-center gap-2">
+          Reservations
+          <InfoTip label="Reservations">Completed shows finished POS visits. Booked · Manager shows deposits toward upcoming event months. Those two views answer different questions.</InfoTip>
+        </h1>
+        <div role="group" aria-label="Reservation view" className="flex flex-wrap gap-2">
+          {(['Completed', 'Booked · Manager'] as const).map((label, i) => (
+            <button key={label} type="button" aria-pressed={pace === (i === 1)}
+              className="rounded-lg px-4 py-2 text-sm bg-overlay/5 text-secondary aria-pressed:bg-accent/20 aria-pressed:text-accent"
+              onClick={() => replaceParams({ view: i ? 'pace' : null })}>
+              {label}
+            </button>
+          ))}
+        </div>
+        {pace ? (
+          <section>
+            <h2 className="text-lg font-semibold inline-flex items-center gap-1.5">
+              Booked by event month
+              <InfoTip label="Booked by event month">{NOT_A_FORECAST} Cancelled bookings are excluded.</InfoTip>
+            </h2>
+            <p className="text-sm text-secondary">Deposits only · Not a forecast</p>
+            <ManagerAccess title="Booking pace">
+              <BookingPaceSection posThrough={through} />
+            </ManagerAccess>
+          </section>
+        ) : <CompletedReservations posThrough={through} />}
+      </div>
+    </main>
+  );
+}
 
-  const dataThrough = summary?.dateRange?.[1] ?? data?.dateRange?.[1] ?? null;
-  const dataStart = summary?.dateRange?.[0] ?? data?.dateRange?.[0] ?? null;
+function CompletedReservations({ posThrough }: { posThrough: string | null }) {
+  const { data, loading } = useReservations();
+  const dataThrough = data?.dateRange?.[1] || posThrough;
+  const dataStart = data?.dateRange?.[0] || null;
   const defaults = useMemo(() => ({
     periodA: getLast90Days(dataThrough),
     vsYear: defaultCompareYear(dataThrough),
   }), [dataThrough]);
 
   const {
-    compare,
+    compare: requestedCompare,
     periodA,
     vsYear,
     setCompare,
@@ -170,6 +222,9 @@ function ReservationsContent() {
     : null;
   const rangeA = resolveRange(periodA, fallbackRange);
   const rangeB = rangeA ? shiftRangeToYear(rangeA, vsYear) : null;
+  const covered = (range: DateRange | null) => Boolean(range && fallbackRange &&
+    range[0] >= fallbackRange[0] && range[1] <= fallbackRange[1] && range[0] <= range[1]);
+  const compare = requestedCompare && covered(rangeA) && covered(rangeB) && rangeA?.[1] !== rangeB?.[1];
   const grain = usesMonthlyGrain(rangeA) ? 'month' : 'week';
   const currentYearLabel = rangeA ? rangeA[1].slice(0, 4) : 'Current';
   const yearChips = useMemo(() => {
@@ -260,21 +315,7 @@ function ReservationsContent() {
   }));
   const showGeneralLane = types.includes(GENERAL_LANE);
 
-  const summaryText = useMemo(
-    () => buildReservationSummary({
-      range: rangeA,
-      compare,
-      rangeB: compare ? rangeB : undefined,
-      totals,
-      totalsB: compare ? totalsB : undefined,
-      vsYear: compare ? vsYear : undefined,
-    }),
-    [rangeA, rangeB, compare, totals, totalsB, vsYear],
-  );
-
-  useEffect(() => {
-    if (summaryText) setDataSummary(summaryText);
-  }, [summaryText, setDataSummary]);
+  const change = compare ? largestTypeChange(totals.byType, totalsB.byType) : null;
 
   const loadingScreen = loading && !data?.rows?.length;
 
@@ -296,14 +337,17 @@ function ReservationsContent() {
     );
   }
 
+  if (!fallbackRange || !rows.length) return <p role="status">Completed reservation counts are unavailable.</p>;
   return (
-    <main className="min-h-screen pb-16">
-      <Nav />
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6 sm:space-y-8">
+      <section className="space-y-6">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-gradient">Reservations</h1>
+          <h2 className="text-lg font-semibold inline-flex items-center gap-1.5">
+            Completed reservations
+            <InfoTip label="Completed reservations">Finished POS visits, not deposits, not confirmed future bookings, and not projected demand. A tab can include multiple types, so type counts may exceed distinct tabs.</InfoTip>
+          </h2>
           <p className="text-sm text-muted mt-1">
-            Realized party and lane bookings by week — one tab, one reservation
+            Completed POS tabs through {dataThrough}. Not a forecast.
+            {posThrough && dataThrough && dataThrough < posThrough && ` Counts lag POS sales through ${posThrough}.`}
           </p>
         </div>
 
@@ -313,7 +357,7 @@ function ReservationsContent() {
           dataThrough={dataThrough}
           trailing={
             <ReservationComparePicker
-              compare={compare}
+              compare={requestedCompare}
               onCompareChange={setCompare}
               years={yearChips}
               vsYear={vsYear}
@@ -323,7 +367,7 @@ function ReservationsContent() {
           footnote={
             compare && rangeB
               ? `vs ${vsYear}: ${rangeB[0]} to ${rangeB[1]}`
-              : null
+              : requestedCompare ? `Choose two different periods within ${fallbackRange.join(' to ')} to compare.` : null
           }
         />
 
@@ -371,6 +415,11 @@ function ReservationsContent() {
           </div>
         </div>
 
+        {!covered(rangeA) ? <p role="status">Select dates within {fallbackRange.join(' to ')}.</p> : <>
+        {change && <p className="text-sm text-secondary">
+          Largest type change: {change.type}, {formatNumber(change.current)} vs {formatNumber(change.previous)} in {vsYear}
+          {' '}({change.current > change.previous ? '+' : ''}{formatNumber(change.current - change.previous)}).
+        </p>}
         <ReservationKpis
           compare={compare}
           totals={totals}
@@ -428,8 +477,8 @@ function ReservationsContent() {
           baselineLabel={String(vsYear)}
           onTypeClick={(type) => setSearch(type)}
         />
-      </div>
-    </main>
+        </>}
+      </section>
   );
 }
 

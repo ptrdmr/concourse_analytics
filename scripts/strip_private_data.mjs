@@ -1,31 +1,32 @@
-import { access, rm } from 'node:fs/promises';
+import { readdir, rm } from 'node:fs/promises';
 import { join } from 'node:path';
 
 const data = join(process.cwd(), 'out', 'data');
-const targets = [
-  join(data, 'tips'),
-  join(data, 'punches.json'),
-  join(data, 'gratuity.json'),
-  join(data, 'service_charges.json'),
-];
+// Publish only dashboard aggregates. New exports, temporary copies, ticket
+// indexes, booking snapshots and employee intermediates stay private by default.
+const publicFiles = new Set([
+  'bowling_forecast.json', 'bowling_seasonality.json', 'business_review.json',
+  'holiday_analysis.json', 'labor.json', 'labor_intraday.json', 'leagues.json',
+  'modifier_transactions.json', 'modifiers.json', 'packages.json', 'payments.json',
+  'reservation_counts.json', 'specialty_cocktails.json', 'summary.json', 'transactions.json',
+]);
 
-for (const target of targets) {
+async function privateEntries(dir = data) {
+  const targets = [];
+  for (const entry of await readdir(dir, { withFileTypes: true })) {
+    const path = join(dir, entry.name);
+    if (entry.isDirectory() && (dir === data ? entry.name === 'intraday' : !entry.name.startsWith('_'))) {
+      targets.push(...await privateEntries(path));
+      continue;
+    }
+    const allowed = dir === data ? publicFiles.has(entry.name) : /^(index|\d{4})\.json$/.test(entry.name);
+    if (!entry.isFile() || !allowed) targets.push(path);
+  }
+  return targets;
+}
+
+for (const target of await privateEntries()) {
   await rm(target, { recursive: true, force: true });
 }
-
-const left = [];
-for (const target of targets) {
-  try {
-    await access(target);
-    left.push(target);
-  } catch {
-    // Removed, which is what we want.
-  }
-}
-
-if (left.length) {
-  console.error(`Private tip data is still in the published site: ${left.join(', ')}`);
-  process.exit(1);
-}
-
-console.log('Removed private tip data from the published site.');
+if ((await privateEntries()).length) throw new Error('Private data remains in the published site');
+console.log('Removed private data from the published site.');

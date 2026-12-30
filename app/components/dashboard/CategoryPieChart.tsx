@@ -2,6 +2,7 @@
 
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from 'recharts';
 import { formatCompact, formatCurrency, formatPercent } from '@/lib/format';
+import { InfoTip } from '@/components/InfoTip';
 
 interface CategoryData {
   category: string;
@@ -41,11 +42,10 @@ export function CategoryPieChart({ data, colors, onCategoryClick }: Props) {
 
   return (
     <div className="card p-6">
-      <div className="flex items-center justify-between gap-4 mb-1">
+      <div className="mb-6 flex items-center gap-2">
         <h3 className="text-lg font-semibold text-foreground">Sales by Category</h3>
-        <span className="text-xs text-muted/80 shrink-0">Click to expand</span>
+        <InfoTip label="Item mix">Top 12 categories by sales in the current filters. Percents use the full filtered total.</InfoTip>
       </div>
-      <p className="text-sm text-muted mb-6">Top categories by total sales</p>
       <div className="flex flex-col lg:flex-row gap-6">
         <div className="h-[300px] flex-1">
           <ResponsiveContainer width="100%" height="100%">

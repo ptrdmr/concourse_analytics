@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import { addDays, buildWorksheet, classifyDay, latestWorkedDay, payPeriodOf } from '@/lib/tips/engine';
 import type { DayDecisions, DayState, TipMonthFile } from '@/lib/tips/types';
+import { InfoTip } from '@/components/InfoTip';
 import { useTipDecisions, useTipMonths } from '@/hooks/useTipFacts';
 
 const RANGE_CAP = 62;
@@ -205,6 +206,10 @@ export function TipPayroll({ onOpenDay, passcode }: { onOpenDay: (day: string) =
   return (
     <div className="space-y-4">
       <div className="card p-4 sm:p-5 space-y-4">
+        <h2 className="text-lg font-semibold text-foreground inline-flex items-center gap-1.5">
+          Payroll
+          <InfoTip label="Payroll">Totals include only days that have been closed. Copy and CSV stay off until every day in the range is processed.</InfoTip>
+        </h2>
         <div className="flex flex-wrap items-center gap-2">
           <button type="button" onClick={() => applyPeriod('this')} className="px-4 py-2 rounded-full text-sm bg-accent/15 text-accent">
             This pay period
