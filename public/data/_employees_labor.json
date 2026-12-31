@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-30T04:37:44.838727-08:00",
+  "generatedAt": "2026-12-31T04:37:43.300587-08:00",
   "timezone": "America/Los_Angeles",
   "dateRange": [
-    "2025-12-31",
-    "2026-12-30"
+    "2026-01-01",
+    "2026-12-31"
   ],
   "roles": {
     "1918014": "Maintenace",
@@ -1501,20 +1501,6 @@
       "hiredAt": "2024-01-22T21:40:12+00:00",
       "active": false,
       "days": {
-        "2025-12-31": {
-          "hours": 9.27,
-          "laborCost": 278.0,
-          "punches": 1,
-          "scheduledShifts": 0,
-          "lateMinutes": 0,
-          "noShow": 0,
-          "byRole": {
-            "Role 0": {
-              "hours": 9.27,
-              "laborCost": 278.0
-            }
-          }
-        },
         "2026-01-01": {
           "hours": 6.68,
           "laborCost": 200.5,
@@ -7091,6 +7077,20 @@
               "laborCost": 149.97
             }
           }
+        },
+        "2026-12-30": {
+          "hours": 7.28,
+          "laborCost": 160.23,
+          "punches": 1,
+          "scheduledShifts": 0,
+          "lateMinutes": 0,
+          "noShow": 0,
+          "byRole": {
+            "Front Desk": {
+              "hours": 7.28,
+              "laborCost": 160.23
+            }
+          }
         }
       }
     },
@@ -8503,6 +8503,20 @@
             "Front Desk": {
               "hours": 7.5,
               "laborCost": 150.0
+            }
+          }
+        },
+        "2026-12-30": {
+          "hours": 6.33,
+          "laborCost": 126.67,
+          "punches": 1,
+          "scheduledShifts": 0,
+          "lateMinutes": 0,
+          "noShow": 0,
+          "byRole": {
+            "Front Desk": {
+              "hours": 6.33,
+              "laborCost": 126.67
             }
           }
         }
@@ -10846,6 +10860,20 @@
               "laborCost": 125.62
             }
           }
+        },
+        "2026-12-30": {
+          "hours": 6.58,
+          "laborCost": 111.26,
+          "punches": 1,
+          "scheduledShifts": 0,
+          "lateMinutes": 0,
+          "noShow": 0,
+          "byRole": {
+            "Bartender": {
+              "hours": 6.58,
+              "laborCost": 111.26
+            }
+          }
         }
       }
     },
@@ -12410,6 +12438,20 @@
               "laborCost": 166.0
             }
           }
+        },
+        "2026-12-30": {
+          "hours": 6.38,
+          "laborCost": 153.2,
+          "punches": 1,
+          "scheduledShifts": 0,
+          "lateMinutes": 0,
+          "noShow": 0,
+          "byRole": {
+            "Line": {
+              "hours": 6.38,
+              "laborCost": 153.2
+            }
+          }
         }
       }
     },
@@ -13927,6 +13969,20 @@
               "laborCost": 208.0
             }
           }
+        },
+        "2026-12-30": {
+          "hours": 6.55,
+          "laborCost": 196.5,
+          "punches": 1,
+          "scheduledShifts": 0,
+          "lateMinutes": 0,
+          "noShow": 0,
+          "byRole": {
+            "Kitchen Manager": {
+              "hours": 6.55,
+              "laborCost": 196.5
+            }
+          }
         }
       }
     },
@@ -15323,6 +15379,20 @@
             "Prep/Pizza": {
               "hours": 4.85,
               "laborCost": 116.4
+            }
+          }
+        },
+        "2026-12-30": {
+          "hours": 6.98,
+          "laborCost": 167.6,
+          "punches": 1,
+          "scheduledShifts": 0,
+          "lateMinutes": 0,
+          "noShow": 0,
+          "byRole": {
+            "Prep/Pizza": {
+              "hours": 6.98,
+              "laborCost": 167.6
             }
           }
         }
@@ -16722,6 +16792,20 @@
               "laborCost": 142.0
             }
           }
+        },
+        "2026-12-30": {
+          "hours": 9.02,
+          "laborCost": 216.4,
+          "punches": 2,
+          "scheduledShifts": 0,
+          "lateMinutes": 0,
+          "noShow": 0,
+          "byRole": {
+            "Line": {
+              "hours": 9.02,
+              "laborCost": 216.4
+            }
+          }
         }
       }
     },
@@ -16735,20 +16819,6 @@
       "hiredAt": "2024-01-22T21:40:21+00:00",
       "active": true,
       "days": {
-        "2025-12-31": {
-          "hours": 8.02,
-          "laborCost": 176.37,
-          "punches": 1,
-          "scheduledShifts": 0,
-          "lateMinutes": 0,
-          "noShow": 0,
-          "byRole": {
-            "Maintenace": {
-              "hours": 8.02,
-              "laborCost": 176.37
-            }
-          }
-        },
         "2026-01-01": {
           "hours": 7.32,
           "laborCost": 160.97,
@@ -19548,6 +19618,20 @@
               "laborCost": 111.83
             }
           }
+        },
+        "2026-12-30": {
+          "hours": 7.48,
+          "laborCost": 164.63,
+          "punches": 1,
+          "scheduledShifts": 0,
+          "lateMinutes": 0,
+          "noShow": 0,
+          "byRole": {
+            "Mechanic": {
+              "hours": 7.48,
+              "laborCost": 164.63
+            }
+          }
         }
       }
     },
@@ -19873,6 +19957,20 @@
             "Bartender": {
               "hours": 9.13,
               "laborCost": 154.35
+            }
+          }
+        },
+        "2026-12-30": {
+          "hours": 6.57,
+          "laborCost": 110.98,
+          "punches": 1,
+          "scheduledShifts": 0,
+          "lateMinutes": 0,
+          "noShow": 0,
+          "byRole": {
+            "Bartender": {
+              "hours": 6.57,
+              "laborCost": 110.98
             }
           }
         }
@@ -23937,6 +24035,20 @@
               "laborCost": 172.5
             }
           }
+        },
+        "2026-12-30": {
+          "hours": 6.27,
+          "laborCost": 156.67,
+          "punches": 1,
+          "scheduledShifts": 0,
+          "lateMinutes": 0,
+          "noShow": 0,
+          "byRole": {
+            "Mechanic": {
+              "hours": 6.27,
+              "laborCost": 156.67
+            }
+          }
         }
       }
     },
@@ -23950,20 +24062,6 @@
       "hiredAt": "2024-01-22T21:40:24+00:00",
       "active": true,
       "days": {
-        "2025-12-31": {
-          "hours": 8.12,
-          "laborCost": 284.08,
-          "punches": 1,
-          "scheduledShifts": 0,
-          "lateMinutes": 0,
-          "noShow": 0,
-          "byRole": {
-            "Maintenace": {
-              "hours": 8.12,
-              "laborCost": 284.08
-            }
-          }
-        },
         "2026-01-01": {
           "hours": 8.22,
           "laborCost": 287.58,
@@ -27533,6 +27631,20 @@
               "laborCost": 558.83
             }
           }
+        },
+        "2026-12-30": {
+          "hours": 8.25,
+          "laborCost": 288.75,
+          "punches": 1,
+          "scheduledShifts": 0,
+          "lateMinutes": 0,
+          "noShow": 0,
+          "byRole": {
+            "Mechanic": {
+              "hours": 8.25,
+              "laborCost": 288.75
+            }
+          }
         }
       }
     },
@@ -27545,20 +27657,6 @@
       "hiredAt": "2024-01-22T21:40:24+00:00",
       "active": false,
       "days": {
-        "2025-12-31": {
-          "hours": 6.58,
-          "laborCost": 138.25,
-          "punches": 1,
-          "scheduledShifts": 0,
-          "lateMinutes": 0,
-          "noShow": 0,
-          "byRole": {
-            "Maintenace": {
-              "hours": 6.58,
-              "laborCost": 138.25
-            }
-          }
-        },
         "2026-01-01": {
           "hours": 5.23,
           "laborCost": 109.9,
@@ -27880,20 +27978,6 @@
       "hiredAt": "2024-01-22T21:40:24+00:00",
       "active": true,
       "days": {
-        "2025-12-31": {
-          "hours": 9.7,
-          "laborCost": 242.5,
-          "punches": 1,
-          "scheduledShifts": 0,
-          "lateMinutes": 0,
-          "noShow": 0,
-          "byRole": {
-            "Maintenace": {
-              "hours": 9.7,
-              "laborCost": 242.5
-            }
-          }
-        },
         "2026-01-01": {
           "hours": 8.3,
           "laborCost": 207.5,
@@ -31503,6 +31587,20 @@
             "Maintenace": {
               "hours": 8.02,
               "laborCost": 216.45
+            }
+          }
+        },
+        "2026-12-30": {
+          "hours": 7.92,
+          "laborCost": 213.75,
+          "punches": 1,
+          "scheduledShifts": 0,
+          "lateMinutes": 0,
+          "noShow": 0,
+          "byRole": {
+            "Maintenace": {
+              "hours": 7.92,
+              "laborCost": 213.75
             }
           }
         }
@@ -35752,6 +35850,20 @@
               "laborCost": 96.05
             }
           }
+        },
+        "2026-12-30": {
+          "hours": 7.42,
+          "laborCost": 126.08,
+          "punches": 1,
+          "scheduledShifts": 0,
+          "lateMinutes": 0,
+          "noShow": 0,
+          "byRole": {
+            "Cafe Front": {
+              "hours": 7.42,
+              "laborCost": 126.08
+            }
+          }
         }
       }
     },
@@ -37693,6 +37805,20 @@
             "Front Desk": {
               "hours": 4.12,
               "laborCost": 78.22
+            }
+          }
+        },
+        "2026-12-30": {
+          "hours": 7.1,
+          "laborCost": 134.9,
+          "punches": 1,
+          "scheduledShifts": 0,
+          "lateMinutes": 0,
+          "noShow": 0,
+          "byRole": {
+            "Prep/Pizza": {
+              "hours": 7.1,
+              "laborCost": 134.9
             }
           }
         }
@@ -45408,6 +45534,20 @@
               "laborCost": 132.33
             }
           }
+        },
+        "2026-12-30": {
+          "hours": 8.43,
+          "laborCost": 168.67,
+          "punches": 1,
+          "scheduledShifts": 0,
+          "lateMinutes": 0,
+          "noShow": 0,
+          "byRole": {
+            "Front Desk": {
+              "hours": 8.43,
+              "laborCost": 168.67
+            }
+          }
         }
       }
     },
@@ -48760,6 +48900,20 @@
               "laborCost": 129.25
             }
           }
+        },
+        "2026-12-30": {
+          "hours": 5.93,
+          "laborCost": 139.43,
+          "punches": 1,
+          "scheduledShifts": 0,
+          "lateMinutes": 0,
+          "noShow": 0,
+          "byRole": {
+            "Janitorial": {
+              "hours": 5.93,
+              "laborCost": 139.43
+            }
+          }
         }
       }
     },
@@ -50983,6 +51137,20 @@
               "laborCost": 100.27
             }
           }
+        },
+        "2026-12-30": {
+          "hours": 8.28,
+          "laborCost": 139.99,
+          "punches": 1,
+          "scheduledShifts": 0,
+          "lateMinutes": 0,
+          "noShow": 0,
+          "byRole": {
+            "Scoretech": {
+              "hours": 8.28,
+              "laborCost": 139.99
+            }
+          }
         }
       }
     },
@@ -51790,6 +51958,20 @@
             "Cafe Front": {
               "hours": 6.0,
               "laborCost": 101.4
+            }
+          }
+        },
+        "2026-12-30": {
+          "hours": 6.18,
+          "laborCost": 104.5,
+          "punches": 1,
+          "scheduledShifts": 0,
+          "lateMinutes": 0,
+          "noShow": 0,
+          "byRole": {
+            "Cafe Front": {
+              "hours": 6.18,
+              "laborCost": 104.5
             }
           }
         }
@@ -54123,6 +54305,20 @@
               "laborCost": 113.51
             }
           }
+        },
+        "2026-12-30": {
+          "hours": 6.15,
+          "laborCost": 103.94,
+          "punches": 1,
+          "scheduledShifts": 0,
+          "lateMinutes": 0,
+          "noShow": 0,
+          "byRole": {
+            "Scoretech": {
+              "hours": 6.15,
+              "laborCost": 103.94
+            }
+          }
         }
       }
     },
@@ -55301,6 +55497,20 @@
               "laborCost": 86.75
             }
           }
+        },
+        "2026-12-30": {
+          "hours": 5.13,
+          "laborCost": 86.75,
+          "punches": 1,
+          "scheduledShifts": 0,
+          "lateMinutes": 0,
+          "noShow": 0,
+          "byRole": {
+            "Cafe Front": {
+              "hours": 5.13,
+              "laborCost": 86.75
+            }
+          }
         }
       }
     },
@@ -56427,6 +56637,20 @@
             "Dish/Prep": {
               "hours": 6.22,
               "laborCost": 105.06
+            }
+          }
+        },
+        "2026-12-30": {
+          "hours": 7.2,
+          "laborCost": 121.68,
+          "punches": 1,
+          "scheduledShifts": 0,
+          "lateMinutes": 0,
+          "noShow": 0,
+          "byRole": {
+            "Dish/Prep": {
+              "hours": 7.2,
+              "laborCost": 121.68
             }
           }
         }
